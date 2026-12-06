@@ -1,0 +1,2528 @@
+{
+  "Homer": {
+    "bio": "Greek poet credited with the Iliad and the Odyssey, the oldest long stories of the Trojan War and the voyage home. Tradition places him in Ionia, on the Aegean coast of what is now Turkey.",
+    "placeName": "Izmir",
+    "lat": 38.4237,
+    "lng": 27.1428
+  },
+  "Sappho": {
+    "bio": "Greek lyric poet of Lesbos, remembered for short poems of love, friendship, and the life of women. Only fragments of her work survive, many of them addressed to the women around her.",
+    "placeName": "Mytilene",
+    "lat": 39.1067,
+    "lng": 26.5573
+  },
+  "Virgil": {
+    "bio": "Roman poet of the Aeneid, which gives Rome a Trojan founder, and of the Georgics and Eclogues. He was born near Mantua and became the poet of Augustus's Rome.",
+    "placeName": "Mantua",
+    "lat": 45.1564,
+    "lng": 10.7914
+  },
+  "Ovid": {
+    "bio": "Roman poet of the Metamorphoses and the Art of Love. Augustus banished him to Tomis on the Black Sea, and the exile poems are the last of his work.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Horace": {
+    "bio": "Roman poet of the Odes, Satires, and Epistles, and the author of the claim that a poem can outlast bronze. A freedman's son, he wrote under the patronage of Maecenas in Rome.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Sophocles": {
+    "bio": "Athenian tragedian of Oedipus the King, Antigone, and Electra. He wrote for the theatre of classical Athens and was a public figure in the city as well as a playwright.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Aeschylus": {
+    "bio": "Athenian tragedian of the Oresteia, the only complete tragic trilogy that survives from ancient Greece. He fought at Marathon and wrote plays in which the gods press hard on human choices.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Euripides": {
+    "bio": "Athenian tragedian of Medea, The Bacchae, and Hippolytus. His plays give the sharpest voice to women, outsiders, and people the city would rather not hear.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Aristophanes": {
+    "bio": "Athenian comic playwright of Lysistrata, The Clouds, and The Birds. His comedies mock politicians, philosophers, and the war with Sparta in front of the same audiences who voted for them.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Dante Alighieri": {
+    "bio": "Florentine poet of the Divine Comedy, a journey through Hell, Purgatory, and Paradise written in Italian rather than Latin. Political exile from Florence shaped the poem's anger and its hope.",
+    "placeName": "Florence",
+    "lat": 43.7696,
+    "lng": 11.2558
+  },
+  "Petrarch": {
+    "bio": "Italian poet of the Canzoniere, love poems to Laura that set the pattern for the European sonnet. He spent much of his life around Avignon and called himself a restorer of classical Latin.",
+    "placeName": "Avignon",
+    "lat": 43.9493,
+    "lng": 4.8055
+  },
+  "Giovanni Boccaccio": {
+    "bio": "Florentine writer of the Decameron, one hundred stories told by young people sheltering from the plague outside the city. The book made prose fiction in Italian a serious art.",
+    "placeName": "Florence",
+    "lat": 43.7696,
+    "lng": 11.2558
+  },
+  "Geoffrey Chaucer": {
+    "bio": "English poet of The Canterbury Tales, a pilgrimage of storytellers riding from London toward Canterbury. He wrote in the English of the court and the street, not in French or Latin.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Christine de Pizan": {
+    "bio": "Venetian-born writer who made her living by the pen at the French court. The Book of the City of Ladies answers the slander of women with a catalog of their learning and courage.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "William Shakespeare": {
+    "bio": "English playwright and poet of Hamlet, King Lear, and the sonnets. Born in Stratford-upon-Avon, he wrote for the London stage and became the central figure of English drama.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Christopher Marlowe": {
+    "bio": "English playwright of Doctor Faustus and Tamburlaine, whose blank verse opened the way for the Elizabethan stage. He was killed in a Deptford tavern at twenty-nine.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Miguel de Cervantes": {
+    "bio": "Spanish novelist of Don Quixote, the story of a gentleman who tries to live by the rules of old romances. Soldier, captive in Algiers, and tax collector, he wrote the book that novelists still answer.",
+    "placeName": "Madrid",
+    "lat": 40.4168,
+    "lng": -3.7038
+  },
+  "Lope de Vega": {
+    "bio": "Spanish playwright who claimed to have written more than a thousand plays and who set the form of the Spanish comedia. Madrid was the city of his stage, his scandals, and his late priesthood.",
+    "placeName": "Madrid",
+    "lat": 40.4168,
+    "lng": -3.7038
+  },
+  "François Rabelais": {
+    "bio": "French writer of Gargantua and Pantagruel, comic chronicles of giants that mix learning, obscenity, and an argument for a generous education. He trained as a physician and published much of the work from Lyon.",
+    "placeName": "Lyon",
+    "lat": 45.764,
+    "lng": 4.8357
+  },
+  "Molière": {
+    "bio": "French comic playwright and actor of Tartuffe, The Misanthrope, and The Miser. He led a company under Louis XIV and died hours after playing the title role in The Imaginary Invalid.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Jean Racine": {
+    "bio": "French tragedian of Phèdre and Andromaque, plays in which desire collides with duty inside a strict classical form. He wrote for the Paris stage and later became a historian to the king.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Pierre Corneille": {
+    "bio": "French tragedian of Le Cid, a play about honor and love that set off a quarrel over the rules of drama. He began in Rouen and became, with Racine, the other pillar of French classical tragedy.",
+    "placeName": "Rouen",
+    "lat": 49.4432,
+    "lng": 1.0993
+  },
+  "John Milton": {
+    "bio": "English poet of Paradise Lost, an epic of the Fall written after he had gone blind and after the republic he served had collapsed. His earlier pamphlets argued for a free press and for divorce.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "John Donne": {
+    "bio": "English poet of the Songs and Sonnets and of sermons preached as Dean of St Paul's. His love poems and his holy sonnets use the same fierce, argumentative wit.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Jonathan Swift": {
+    "bio": "Irish satirist of Gulliver's Travels and A Modest Proposal, dean of St Patrick's Cathedral in Dublin. His prose attacks the abuse of power in Ireland and the vanity of learned Europe.",
+    "placeName": "Dublin",
+    "lat": 53.3498,
+    "lng": -6.2603
+  },
+  "Daniel Defoe": {
+    "bio": "English writer of Robinson Crusoe and Moll Flanders, and a prolific political journalist. His fiction presents itself as a true account of an ordinary life.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Alexander Pope": {
+    "bio": "English poet of The Rape of the Lock and the Essay on Man, the master of the heroic couplet in Augustan London. A Catholic barred from university, he made his living by subscription and translation.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Samuel Johnson": {
+    "bio": "English critic, essayist, and compiler of the Dictionary of the English Language. His conversation, preserved by Boswell, is as much a part of his reputation as the Lives of the Poets.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Laurence Sterne": {
+    "bio": "Irish-born novelist of Tristram Shandy, a comic book that refuses to tell its story in a straight line. A clergyman in Yorkshire, he became a celebrity in London on the strength of that novel.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Henry Fielding": {
+    "bio": "English novelist of Tom Jones, a comic map of the road from the country to London. He also served as a magistrate and helped organize the Bow Street Runners.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Johann Wolfgang von Goethe": {
+    "bio": "German poet, novelist, and scientist, author of Faust and The Sorrows of Young Werther. From Weimar he became the central figure of German literature and a minister in the ducal court.",
+    "placeName": "Weimar",
+    "lat": 50.9795,
+    "lng": 11.3235
+  },
+  "Friedrich Schiller": {
+    "bio": "German dramatist of The Robbers, Don Carlos, and William Tell, and a historian and theorist of art. His friendship and collaboration with Goethe shaped the theatre of Weimar.",
+    "placeName": "Weimar",
+    "lat": 50.9795,
+    "lng": 11.3235
+  },
+  "Voltaire": {
+    "bio": "French writer of Candide and a relentless critic of religious persecution and absolute power. Plays, histories, and pamphlets made him the most famous voice of the Enlightenment.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Jane Austen": {
+    "bio": "English novelist of Pride and Prejudice, Emma, and Persuasion. From a Hampshire parsonage and later from Chawton, she wrote comedies of courtship in which money and judgment decide a life.",
+    "placeName": "Chawton",
+    "lat": 51.1334,
+    "lng": -1.0168
+  },
+  "William Wordsworth": {
+    "bio": "English poet of The Prelude and of lyrics set in the Lake District, where he lived at Grasmere. With Coleridge he helped turn English poetry toward ordinary speech and the life of the mind in nature.",
+    "placeName": "Grasmere",
+    "lat": 54.4596,
+    "lng": -3.0244
+  },
+  "Samuel Taylor Coleridge": {
+    "bio": "English poet of The Rime of the Ancient Mariner and Kubla Khan, and a major critic. His collaboration with Wordsworth and his later prose on imagination shaped Romantic literature.",
+    "placeName": "Keswick",
+    "lat": 54.6013,
+    "lng": -3.1347
+  },
+  "Lord Byron": {
+    "bio": "English poet of Childe Harold and Don Juan, famous in his lifetime as much for exile and scandal as for verse. He left England for Italy and died in Greece during the war of independence.",
+    "placeName": "Venice",
+    "lat": 45.4408,
+    "lng": 12.3155
+  },
+  "Percy Bysshe Shelley": {
+    "bio": "English poet of Prometheus Unbound and Ode to the West Wind, a radical who left England for Italy. He drowned off the Italian coast at twenty-nine and was buried in Rome.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Mary Shelley": {
+    "bio": "English novelist of Frankenstein, begun near Geneva when she was eighteen. The book asks what a creator owes the being he brings to life, and her later fiction and editing kept Shelley's work in print.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "John Keats": {
+    "bio": "English poet of the odes, The Eve of St Agnes, and the letters on poetry as a way of living with uncertainty. Illness drove him to Rome, where he died at twenty-five.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Alexander Pushkin": {
+    "bio": "Russian poet of Eugene Onegin and a founder of modern Russian literature. His verse, stories, and the play Boris Godunov gave later Russian writers their language and their sense of a national literature.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Nikolai Gogol": {
+    "bio": "Russian writer of Dead Souls, The Overcoat, and the play The Government Inspector. Ukrainian by birth, he turned the absurdities of the imperial bureaucracy into grotesque comedy.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Leo Tolstoy": {
+    "bio": "Russian novelist of War and Peace and Anna Karenina, written from his estate at Yasnaya Polyana. In later life he preached a radical Christian pacifism that made him a moral authority and a problem for the state.",
+    "placeName": "Yasnaya Polyana",
+    "lat": 54.0749,
+    "lng": 37.5222
+  },
+  "Ivan Turgenev": {
+    "bio": "Russian novelist of Fathers and Sons, a portrait of the generational quarrel inside the gentry. He spent much of his later life in western Europe while his books remained arguments about Russia.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Anton Chekhov": {
+    "bio": "Russian playwright and short-story writer of The Cherry Orchard, Uncle Vanya, and hundreds of stories. A doctor by training, he wrote with a restraint that lets ordinary disappointment carry the drama.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Honoré de Balzac": {
+    "bio": "French novelist of The Human Comedy, a vast series meant to inventory French society after Napoleon. Money, ambition, and family schemes drive the books, most of them set in Paris and the provinces.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Gustave Flaubert": {
+    "bio": "French novelist of Madame Bovary and Sentimental Education, famous for rewriting a sentence until its rhythm was exact. He lived much of his life near Rouen and treated style as a moral discipline.",
+    "placeName": "Rouen",
+    "lat": 49.4432,
+    "lng": 1.0993
+  },
+  "Émile Zola": {
+    "bio": "French novelist of the Rougon-Macquart cycle and the author of J'Accuse, the open letter that broke the Dreyfus affair into public view. His novels follow heredity, labor, and the city with documentary appetite.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Stendhal": {
+    "bio": "French novelist of The Red and the Black and The Charterhouse of Parma, stories of ambition in post-Napoleonic Europe. He wrote under a pen name and claimed to be writing for readers a century ahead.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Charles Baudelaire": {
+    "bio": "French poet of The Flowers of Evil, which made the modern city, boredom, and beauty-in-decay the subject of lyric poetry. His criticism also introduced Edgar Allan Poe to French readers.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Arthur Rimbaud": {
+    "bio": "French poet who wrote A Season in Hell and Illuminations before he was twenty and then abandoned literature. He left Charleville for a later life of travel and trade in Africa and Arabia.",
+    "placeName": "Charleville-Mézières",
+    "lat": 49.7621,
+    "lng": 4.7261
+  },
+  "Paul Verlaine": {
+    "bio": "French poet of the Romances Without Words and a leading figure of the Symbolist generation. His turbulent relationship with Rimbaud and his musical, irregular verse made him a model for later poets.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Stéphane Mallarmé": {
+    "bio": "French poet who treated the poem as a carefully arranged silence as much as a statement. His Tuesday salons in Paris gathered the writers who would define Symbolism.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Marcel Proust": {
+    "bio": "French novelist of In Search of Lost Time, a seven-volume recovery of a life through memory, society, and art. He wrote much of it in a cork-lined room in Paris.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Charles Dickens": {
+    "bio": "English novelist of Bleak House, Great Expectations, and David Copperfield. His serial fiction made the London of workhouses, courts, and crowded streets the common property of a mass readership.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "William Makepeace Thackeray": {
+    "bio": "English novelist of Vanity Fair, a satire of social climbing set against the Napoleonic wars. A contemporary of Dickens, he wrote with a cooler, more ironic eye on the same London world.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "George Eliot": {
+    "bio": "English novelist of Middlemarch and Silas Marner, writing under a man's name. Her fiction studies provincial life with a moral seriousness that treats ordinary choices as historically important.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Charlotte Brontë": {
+    "bio": "English novelist of Jane Eyre, the story of a governess who refuses to be grateful for a smaller life. She grew up with her sisters in the parsonage at Haworth on the Yorkshire moors.",
+    "placeName": "Haworth",
+    "lat": 53.8308,
+    "lng": -1.9572
+  },
+  "Emily Brontë": {
+    "bio": "English novelist of Wuthering Heights, a single novel of love and revenge on the Yorkshire moors. She published it under the name Ellis Bell and died the following year at Haworth.",
+    "placeName": "Haworth",
+    "lat": 53.8308,
+    "lng": -1.9572
+  },
+  "Anne Brontë": {
+    "bio": "English novelist of The Tenant of Wildfell Hall, a frank account of marriage to a violent husband. The youngest of the Brontë sisters, she wrote from the same Haworth parsonage with a sterner realism.",
+    "placeName": "Haworth",
+    "lat": 53.8308,
+    "lng": -1.9572
+  },
+  "Thomas Hardy": {
+    "bio": "English novelist and poet of Tess of the d'Urbervilles and Jude the Obscure, set in the Wessex countryside around Dorchester. Public hostility to his last novels pushed him back toward poetry.",
+    "placeName": "Dorchester",
+    "lat": 50.7154,
+    "lng": -2.44
+  },
+  "Henry James": {
+    "bio": "American-born novelist of The Portrait of a Lady and The Ambassadors, who settled in England. His fiction examines Americans in Europe and the moral cost of perception itself.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Mark Twain": {
+    "bio": "American writer of Adventures of Huckleberry Finn and Life on the Mississippi. Raised in Hannibal, Missouri, he turned the speech of the river towns into a national comic voice.",
+    "placeName": "Hannibal",
+    "lat": 39.7086,
+    "lng": -91.3585
+  },
+  "Herman Melville": {
+    "bio": "American novelist of Moby-Dick, drawn from his years at sea. The book failed in his lifetime, and he spent his later decades as a customs inspector in New York.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Nathaniel Hawthorne": {
+    "bio": "American novelist of The Scarlet Letter and The House of the Seven Gables. His fiction returns to the Puritan inheritance of Salem and New England guilt.",
+    "placeName": "Salem",
+    "lat": 42.5195,
+    "lng": -70.8967
+  },
+  "Walt Whitman": {
+    "bio": "American poet of Leaves of Grass, a book he revised for the rest of his life. He wrote a free-verse catalog of the body, the city, and the democracy he wanted the United States to become.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Emily Dickinson": {
+    "bio": "American poet who wrote nearly eighteen hundred poems in Amherst and published almost none of them. Her compressed lines, dashes, and slant rhymes remade the possibilities of the lyric.",
+    "placeName": "Amherst",
+    "lat": 42.3732,
+    "lng": -72.5199
+  },
+  "Edgar Allan Poe": {
+    "bio": "American writer of stories such as The Tell-Tale Heart and the poem The Raven, and a sharp magazine critic. His tales of obsession and detection shaped both horror and the detective story.",
+    "placeName": "Baltimore",
+    "lat": 39.2904,
+    "lng": -76.6122
+  },
+  "Ralph Waldo Emerson": {
+    "bio": "American essayist of Self-Reliance and Nature, the central voice of New England Transcendentalism. From Concord he argued that a person should trust perception over inherited authority.",
+    "placeName": "Concord",
+    "lat": 42.4604,
+    "lng": -71.3489
+  },
+  "Henry David Thoreau": {
+    "bio": "American essayist of Walden and Civil Disobedience, written from Concord. His account of two years in a cabin and his defense of refusing an unjust law became founding texts for later dissent.",
+    "placeName": "Concord",
+    "lat": 42.4604,
+    "lng": -71.3489
+  },
+  "Virginia Woolf": {
+    "bio": "English novelist of Mrs Dalloway and To the Lighthouse, and a central figure of the Bloomsbury Group. Her essays, including A Room of One's Own, argued for the material conditions of women's writing.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "James Joyce": {
+    "bio": "Irish novelist of Ulysses and Dubliners, who rebuilt the novel around the language of a single city and a single day. He wrote in exile, but almost everything he published is set in Dublin.",
+    "placeName": "Dublin",
+    "lat": 53.3498,
+    "lng": -6.2603
+  },
+  "Franz Kafka": {
+    "bio": "German-language writer of The Trial, The Castle, and The Metamorphosis, living and working in Prague. His fiction of opaque authority and unfinishable errands was mostly published after his death.",
+    "placeName": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  "Thomas Mann": {
+    "bio": "German novelist of Buddenbrooks, The Magic Mountain, and Doctor Faustus. Born into a Lübeck merchant family, he became the representative novelist of German culture in the decades before and after exile.",
+    "placeName": "Lübeck",
+    "lat": 53.8655,
+    "lng": 10.6866
+  },
+  "Jorge Luis Borges": {
+    "bio": "Argentine writer of short fictions, essays, and poems in which libraries, labyrinths, and invented books undo the border between story and philosophy. He lived nearly all his life in Buenos Aires.",
+    "placeName": "Buenos Aires",
+    "lat": -34.6037,
+    "lng": -58.3816
+  },
+  "Gabriel García Márquez": {
+    "bio": "Colombian novelist of One Hundred Years of Solitude, set in the invented town of Macondo on the Caribbean coast where he was born. He wrote much of his later work in Mexico City.",
+    "placeName": "Mexico City",
+    "lat": 19.4326,
+    "lng": -99.1332
+  },
+  "Ernest Hemingway": {
+    "bio": "American novelist of The Sun Also Rises and For Whom the Bell Tolls, known for a stripped-down sentence. Paris in the 1920s formed him, and later books draw on Spain, Key West, and Cuba.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "F. Scott Fitzgerald": {
+    "bio": "American novelist of The Great Gatsby, a story of money and invention on Long Island. His fiction and his own life became the record of the Jazz Age's glamour and collapse.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "William Faulkner": {
+    "bio": "American novelist of The Sound and the Fury and Absalom, Absalom!, set in the invented Mississippi county of Yoknapatawpha. He wrote most of it from Oxford, Mississippi.",
+    "placeName": "Oxford, Mississippi",
+    "lat": 34.3665,
+    "lng": -89.519
+  },
+  "John Steinbeck": {
+    "bio": "American novelist of The Grapes of Wrath and Of Mice and Men, stories of workers and migrants in California. The Salinas Valley, where he grew up, is the landscape of much of the fiction.",
+    "placeName": "Salinas",
+    "lat": 36.6777,
+    "lng": -121.6555
+  },
+  "George Orwell": {
+    "bio": "English writer of Nineteen Eighty-Four and Animal Farm, and of essays on language, class, and political lying. His plain style was itself an argument against the jargon of power.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Aldous Huxley": {
+    "bio": "English novelist of Brave New World, a satire of a society managed by pleasure, drugs, and caste. He later wrote widely on science, mysticism, and the uses of perception.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Samuel Beckett": {
+    "bio": "Irish writer of Waiting for Godot and the trilogy Molloy, Malone Dies, and The Unnamable. From Paris he stripped drama and fiction down to voices that cannot stop and cannot arrive.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Albert Camus": {
+    "bio": "French-Algerian novelist and essayist of The Stranger and The Plague. His work, rooted in Algiers, asks how to live without lying once the promise of meaning has failed.",
+    "placeName": "Algiers",
+    "lat": 36.7538,
+    "lng": 3.0588
+  },
+  "Jean-Paul Sartre": {
+    "bio": "French philosopher, novelist, and playwright of Nausea and No Exit, the public face of existentialism in postwar Paris. He argued that people are condemned to invent themselves through what they do.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Simone de Beauvoir": {
+    "bio": "French writer of The Second Sex, a study of how women are made into the other half of humanity. Her novels and memoirs are also a record of intellectual life in Paris across the mid-century.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "T. S. Eliot": {
+    "bio": "American-born poet of The Waste Land and Four Quartets, who became a British citizen and a London publisher. His early poetry assembled the modern city out of fragments of older literature.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "W. B. Yeats": {
+    "bio": "Irish poet of The Tower and a founder of the Abbey Theatre. His work moves from Celtic myth to a hard late style shaped by Irish politics and his own invented system of history.",
+    "placeName": "Dublin",
+    "lat": 53.3498,
+    "lng": -6.2603
+  },
+  "Ezra Pound": {
+    "bio": "American poet of The Cantos and the editor who pushed modernist poetry toward precision and compression. He lived in London, Paris, and Rapallo, and his later politics ended in confinement and disgrace.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Pablo Neruda": {
+    "bio": "Chilean poet of Twenty Love Poems and a Song of Despair and of the Canto General, a long poem of the Americas. Diplomat and communist senator, he wrote in a public voice as large as the landscape.",
+    "placeName": "Santiago",
+    "lat": -33.4489,
+    "lng": -70.6693
+  },
+  "Rainer Maria Rilke": {
+    "bio": "German-language poet of the Duino Elegies and the Sonnets to Orpheus, born in Prague. His letters and poems treat art as a patient transformation of fear and love into exact images.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Bertolt Brecht": {
+    "bio": "German playwright of Mother Courage and The Threepenny Opera, and a theorist of theatre that keeps the audience thinking rather than swept away. Exile from Nazi Germany took him across Europe and to the United States before he returned to Berlin.",
+    "placeName": "Berlin",
+    "lat": 52.52,
+    "lng": 13.405
+  },
+  "Henrik Ibsen": {
+    "bio": "Norwegian playwright of A Doll's House, Hedda Gabler, and Peer Gynt. His prose dramas of marriage, money, and public lies rebuilt European theatre in the late nineteenth century.",
+    "placeName": "Oslo",
+    "lat": 59.9139,
+    "lng": 10.7522
+  },
+  "August Strindberg": {
+    "bio": "Swedish playwright of Miss Julie and A Dream Play, moving from fierce naturalism to a theatre of nightmare. His novels and plays made Stockholm and his own marriages into public drama.",
+    "placeName": "Stockholm",
+    "lat": 59.3293,
+    "lng": 18.0686
+  },
+  "George Bernard Shaw": {
+    "bio": "Irish playwright of Pygmalion, Saint Joan, and Man and Superman, who used comedy to argue about class, religion, and power. He dominated the London stage for decades while remaining a socialist pamphleteer.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Oscar Wilde": {
+    "bio": "Irish playwright and wit of The Importance of Being Earnest and The Picture of Dorian Gray. His trial and imprisonment in London for homosexuality made him a martyr of the laws he had mocked.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Joseph Conrad": {
+    "bio": "Polish-born novelist writing in English, author of Heart of Darkness and Lord Jim. Years as a merchant sailor gave him the ships and empires his fiction then took apart.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Rudyard Kipling": {
+    "bio": "English writer of The Jungle Book and Kim, born in Bombay and later the poet of British imperial service. His craft is undeniable, and so is the empire his stories often take as natural.",
+    "placeName": "Mumbai",
+    "lat": 19.076,
+    "lng": 72.8777
+  },
+  "Rabindranath Tagore": {
+    "bio": "Bengali poet, novelist, and songwriter of Gitanjali, and the first Asian writer to receive the Nobel Prize in Literature. From Calcutta he built a school at Santiniketan and wrote the songs later adopted as national anthems.",
+    "placeName": "Kolkata",
+    "lat": 22.5726,
+    "lng": 88.3639
+  },
+  "Murasaki Shikibu": {
+    "bio": "Japanese writer of The Tale of Genji, a long prose narrative of court life composed in the early eleventh century. She served at the Heian court in Kyoto, and the book remains a founding work of the novel.",
+    "placeName": "Kyoto",
+    "lat": 35.0116,
+    "lng": 135.7681
+  },
+  "Sei Shōnagon": {
+    "bio": "Japanese writer of The Pillow Book, a collection of lists, scenes, and judgments from the Heian court. Her prose is quick, particular, and often amused by the people around her in Kyoto.",
+    "placeName": "Kyoto",
+    "lat": 35.0116,
+    "lng": 135.7681
+  },
+  "Lu Xun": {
+    "bio": "Chinese writer of The True Story of Ah Q and A Madman's Diary, the stories that opened modern Chinese fiction. A critic of both tradition and fashionable politics, he spent his last years in Shanghai.",
+    "placeName": "Shanghai",
+    "lat": 31.2304,
+    "lng": 121.4737
+  },
+  "Du Fu": {
+    "bio": "Chinese poet of the Tang dynasty whose poems record war, exile, and the failure of the state with unusual personal detail. He wrote through the An Lushan rebellion, far from the security of the capital Chang'an.",
+    "placeName": "Xi'an",
+    "lat": 34.3416,
+    "lng": 108.9398
+  },
+  "Li Bai": {
+    "bio": "Chinese poet of the Tang dynasty, celebrated for poems of wine, friendship, moonlight, and sudden departure. Legend and his own verse place him between the capital and the roads of the empire.",
+    "placeName": "Xi'an",
+    "lat": 34.3416,
+    "lng": 108.9398
+  },
+  "Wang Wei": {
+    "bio": "Chinese poet and painter of the Tang dynasty, known for quiet landscape poems shaped by Buddhist practice. He served at court in Chang'an and wrote of his estate in the mountains outside it.",
+    "placeName": "Xi'an",
+    "lat": 34.3416,
+    "lng": 108.9398
+  },
+  "Li Qingzhao": {
+    "bio": "Chinese poet of the Song dynasty, the most celebrated woman writer of ci song-lyrics. The fall of the Northern Song and the death of her husband turned her later poems toward loss and displacement.",
+    "placeName": "Jinan",
+    "lat": 36.6512,
+    "lng": 117.1201
+  },
+  "Bai Juyi": {
+    "bio": "Chinese poet of the Tang dynasty whose plain style was meant to be understood when read aloud. Poems such as The Song of Everlasting Sorrow made him famous in his own lifetime, well beyond Chang'an.",
+    "placeName": "Xi'an",
+    "lat": 34.3416,
+    "lng": 108.9398
+  },
+  "Qu Yuan": {
+    "bio": "Chinese poet traditionally credited with the Li Sao, a long poem of loyalty and exile from the ancient state of Chu. His legend is tied to the Dragon Boat Festival and to the river country of Zigui.",
+    "placeName": "Zigui",
+    "lat": 30.8256,
+    "lng": 110.9778
+  },
+  "Rumi": {
+    "bio": "Persian poet of the Masnavi, a vast poem of stories and teaching, and of lyrics written after his meeting with Shams of Tabriz. He lived and taught in Konya, in Anatolia.",
+    "placeName": "Konya",
+    "lat": 37.8746,
+    "lng": 32.4932
+  },
+  "Hafez": {
+    "bio": "Persian poet of the ghazals collected in the Divan, still used in Iran for divination and quotation. He spent his life in Shiraz, and the poems mix divine love with the pleasures of wine and company.",
+    "placeName": "Shiraz",
+    "lat": 29.5918,
+    "lng": 52.5836
+  },
+  "Ferdowsi": {
+    "bio": "Persian poet of the Shahnameh, the long epic of Iranian kings and heroes written to preserve the language and the old stories. He composed it at Tus, near present-day Mashhad.",
+    "placeName": "Mashhad",
+    "lat": 36.2605,
+    "lng": 59.6168
+  },
+  "Saadi Shirazi": {
+    "bio": "Persian poet of the Gulistan and the Bustan, books of stories and counsel that traveled across the Islamic world. His name records his city, Shiraz, which he left for years of travel and then returned to.",
+    "placeName": "Shiraz",
+    "lat": 29.5918,
+    "lng": 52.5836
+  },
+  "Omar Khayyam": {
+    "bio": "Persian mathematician, astronomer, and poet associated with the rubaiyat, short quatrains on wine, fate, and the brevity of life. He worked in Nishapur and helped reform the calendar.",
+    "placeName": "Nishapur",
+    "lat": 36.214,
+    "lng": 58.7961
+  },
+  "Naguib Mahfouz": {
+    "bio": "Egyptian novelist of the Cairo Trilogy, which follows a family through the alleys and political hopes of the old city. He received the Nobel Prize and kept writing about Cairo into old age.",
+    "placeName": "Cairo",
+    "lat": 30.0444,
+    "lng": 31.2357
+  },
+  "Chinua Achebe": {
+    "bio": "Nigerian novelist of Things Fall Apart, which tells the arrival of colonial rule from inside an Igbo community. He later taught at Nsukka and became a defining critic of how Africa had been written about.",
+    "placeName": "Nsukka",
+    "lat": 6.856,
+    "lng": 7.3958
+  },
+  "Ngũgĩ wa Thiong'o": {
+    "bio": "Kenyan novelist and playwright of A Grain of Wheat and Wizard of the Crow. Imprisoned for his work in Gikuyu, he argued that African writers should use African languages, and he did so himself.",
+    "placeName": "Nairobi",
+    "lat": -1.2921,
+    "lng": 36.8219
+  },
+  "Toni Morrison": {
+    "bio": "American novelist of Beloved, Song of Solomon, and The Bluest Eye. From Lorain, Ohio, she wrote the interior lives of Black Americans with a narrative freedom that changed the contemporary novel.",
+    "placeName": "Lorain",
+    "lat": 41.4528,
+    "lng": -82.1824
+  },
+  "James Baldwin": {
+    "bio": "American novelist and essayist of Go Tell It on the Mountain and The Fire Next Time. Raised in Harlem, he wrote from Paris and from the United States about race, love, and the country's unfinished promises.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Ralph Ellison": {
+    "bio": "American novelist of Invisible Man, the story of a Black man whom the institutions around him refuse to see. The book moves from the South to Harlem and remains his one completed novel.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Langston Hughes": {
+    "bio": "American poet of the Harlem Renaissance, author of The Weary Blues and of stories about Jesse B. Semple. He insisted on using the speech, music, and daily life of Black Americans as the material of poetry.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Zora Neale Hurston": {
+    "bio": "American novelist and folklorist of Their Eyes Were Watching God. Raised in Eatonville, Florida, she collected Black Southern speech and wrote fiction that trusted its humor and its authority.",
+    "placeName": "Eatonville",
+    "lat": 28.6156,
+    "lng": -81.3831
+  },
+  "Margaret Atwood": {
+    "bio": "Canadian novelist and poet of The Handmaid's Tale and the MaddAddam books. Her fiction uses speculative settings to examine power, especially the control of women's bodies, with a dry and exact style.",
+    "placeName": "Toronto",
+    "lat": 43.6532,
+    "lng": -79.3832
+  },
+  "Doris Lessing": {
+    "bio": "British novelist of The Golden Notebook, born in Iran and raised in Southern Rhodesia. The book broke a woman's life into competing notebooks of politics, memory, and writing.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Nadine Gordimer": {
+    "bio": "South African novelist of Burger's Daughter and July's People, writing through the years of apartheid. Her fiction follows the private bargains people make inside a racial state.",
+    "placeName": "Johannesburg",
+    "lat": -26.2041,
+    "lng": 28.0473
+  },
+  "J. M. Coetzee": {
+    "bio": "South African novelist of Disgrace and Waiting for the Barbarians, later a citizen of Australia. His prose is spare, and his books test shame, authority, and the stories a person tells in order to live.",
+    "placeName": "Cape Town",
+    "lat": -33.9249,
+    "lng": 18.4241
+  },
+  "Salman Rushdie": {
+    "bio": "Indian-born novelist of Midnight's Children, a comic epic of India from the moment of independence. The Satanic Verses brought a death sentence from Iran and years of hiding, much of it in London.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "V. S. Naipaul": {
+    "bio": "Trinidadian-born writer of A House for Mr Biswas and A Bend in the River. From London he wrote severe accounts of colonial societies, exile, and the places he refused to sentimentalize.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Alice Munro": {
+    "bio": "Canadian short-story writer whose collections, including Dear Life, find whole lives in the towns of southwestern Ontario. She treated the short story as a form large enough for secrecy and time.",
+    "placeName": "Wingham",
+    "lat": 43.8878,
+    "lng": -81.3117
+  },
+  "Alice Walker": {
+    "bio": "American novelist and poet of The Color Purple, set in rural Georgia. The novel, told in letters, follows a Black woman's survival of abuse and her recovery of love and speech.",
+    "placeName": "Eatonton",
+    "lat": 33.3268,
+    "lng": -83.3885
+  },
+  "Octavia E. Butler": {
+    "bio": "American novelist of Kindred and the Parable books, a founder of modern Black speculative fiction. From Pasadena she used time travel and future collapse to write about slavery, power, and adaptation.",
+    "placeName": "Pasadena",
+    "lat": 34.1478,
+    "lng": -118.1445
+  },
+  "Ursula K. Le Guin": {
+    "bio": "American novelist of The Left Hand of Darkness and the Earthsea books. Working from Portland, she used science fiction and fantasy to rethink gender, politics, and the making of a world.",
+    "placeName": "Portland",
+    "lat": 45.5152,
+    "lng": -122.6784
+  },
+  "J. R. R. Tolkien": {
+    "bio": "English novelist and philologist of The Hobbit and The Lord of the Rings. A professor at Oxford, he built a mythology with its own languages out of a scholar's knowledge of northern story.",
+    "placeName": "Oxford",
+    "lat": 51.752,
+    "lng": -1.2577
+  },
+  "C. S. Lewis": {
+    "bio": "English novelist and critic of The Chronicles of Narnia and of books on medieval literature. At Oxford and later Cambridge he wrote fiction, Christian argument, and scholarship side by side.",
+    "placeName": "Oxford",
+    "lat": 51.752,
+    "lng": -1.2577
+  },
+  "Edith Wharton": {
+    "bio": "American novelist of The Age of Innocence and The House of Mirth. She dissected the New York society she was born into, and the cost it charged women who broke its rules.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Willa Cather": {
+    "bio": "American novelist of My Ántonia and Death Comes for the Archbishop. Raised in Red Cloud, Nebraska, she wrote the settlement of the plains without treating it as a simple triumph.",
+    "placeName": "Red Cloud",
+    "lat": 40.0886,
+    "lng": -98.5226
+  },
+  "Colette": {
+    "bio": "French novelist of Chéri and Gigi, and a writer who made music halls, gardens, and desire her subjects. She became one of the most widely read French authors of the early twentieth century.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Marguerite Yourcenar": {
+    "bio": "French novelist of Memoirs of Hadrian, a historical novel in the voice of the Roman emperor. Born in Belgium, she later lived for decades in Maine and was the first woman elected to the Académie française.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Marguerite Duras": {
+    "bio": "French novelist and filmmaker of The Lover, a spare account of a girlhood affair in colonial Indochina. Her later work keeps returning to memory, poverty, and the French resistance.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Jean Genet": {
+    "bio": "French novelist and playwright of Our Lady of the Flowers and The Maids. He wrote from prison and from the criminal world, turning theft, sexuality, and betrayal into ritual.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Eugène Ionesco": {
+    "bio": "Romanian-born French playwright of The Bald Soprano and Rhinoceros. His theatre of absurd repetition made ordinary language look like a system that had stopped meaning anything.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Luigi Pirandello": {
+    "bio": "Italian playwright and novelist of Six Characters in Search of an Author. His work keeps showing identity as a role other people assign, and the stage as the place where that fact becomes visible.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Italo Calvino": {
+    "bio": "Italian novelist of Invisible Cities and If on a winter's night a traveler. Born in Cuba and raised in Sanremo, he moved from realist war stories to fiction built like a game or a map.",
+    "placeName": "Turin",
+    "lat": 45.0703,
+    "lng": 7.6869
+  },
+  "Umberto Eco": {
+    "bio": "Italian novelist and scholar of The Name of the Rose, a medieval mystery that is also a book about signs. From Bologna he wrote fiction and a large body of work on interpretation and popular culture.",
+    "placeName": "Bologna",
+    "lat": 44.4949,
+    "lng": 11.3426
+  },
+  "Primo Levi": {
+    "bio": "Italian writer of If This Is a Man, his account of Auschwitz, and of The Periodic Table. A chemist from Turin, he made exact description a form of witness.",
+    "placeName": "Turin",
+    "lat": 45.0703,
+    "lng": 7.6869
+  },
+  "Eugenio Montale": {
+    "bio": "Italian poet of Cuttlefish Bones, associated with Genoa and the Ligurian coast. His compressed, skeptical lyrics became a model for Italian poetry after the First World War.",
+    "placeName": "Genoa",
+    "lat": 44.4056,
+    "lng": 8.9463
+  },
+  "Octavio Paz": {
+    "bio": "Mexican poet and essayist of The Labyrinth of Solitude and of a large body of lyric poetry. He wrote about Mexican identity, surrealism, and the life of the image, and served as a diplomat.",
+    "placeName": "Mexico City",
+    "lat": 19.4326,
+    "lng": -99.1332
+  },
+  "Julio Cortázar": {
+    "bio": "Argentine novelist and story writer of Hopscotch and of fantastic tales such as Blow-Up. He spent his later decades in Paris, and the novel invites the reader to take its chapters in more than one order.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Mario Vargas Llosa": {
+    "bio": "Peruvian novelist of The Time of the Hero and Conversation in the Cathedral. His books take apart dictatorship, desire, and the making of fiction, often from the political life of Lima.",
+    "placeName": "Lima",
+    "lat": -12.0464,
+    "lng": -77.0428
+  },
+  "Isabel Allende": {
+    "bio": "Chilean novelist of The House of the Spirits, a family saga that mixes politics and the supernatural. Forced into exile after the 1973 coup, she has written much of her fiction from California.",
+    "placeName": "Santiago",
+    "lat": -33.4489,
+    "lng": -70.6693
+  },
+  "Roberto Bolaño": {
+    "bio": "Chilean novelist and poet of The Savage Detectives and 2666. He lived in Mexico and later on the coast of Spain, and his books follow lost poets, crimes, and the long aftermath of Latin American politics.",
+    "placeName": "Mexico City",
+    "lat": 19.4326,
+    "lng": -99.1332
+  },
+  "Clarice Lispector": {
+    "bio": "Brazilian novelist of The Hour of the Star and Near to the Wild Heart. Born in Ukraine and raised in Brazil, she wrote Portuguese prose that stays close to sensation, fear, and sudden insight.",
+    "placeName": "Rio de Janeiro",
+    "lat": -22.9068,
+    "lng": -43.1729
+  },
+  "Machado de Assis": {
+    "bio": "Brazilian novelist of The Posthumous Memoirs of Brás Cubas, a comedy narrated by a dead man. Writing in Rio, he became the great ironist of Brazilian literature in the nineteenth century.",
+    "placeName": "Rio de Janeiro",
+    "lat": -22.9068,
+    "lng": -43.1729
+  },
+  "Jorge Amado": {
+    "bio": "Brazilian novelist of Gabriela, Clove and Cinnamon and Dona Flor and Her Two Husbands. His books are crowded with the streets, candomblé, and politics of Salvador, Bahia.",
+    "placeName": "Salvador",
+    "lat": -12.9777,
+    "lng": -38.5016
+  },
+  "José Saramago": {
+    "bio": "Portuguese novelist of Blindness and The Gospel According to Jesus Christ. His long sentences and unnamed cities turn political fables into something that feels historically specific.",
+    "placeName": "Lisbon",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  "Fernando Pessoa": {
+    "bio": "Portuguese poet who wrote as several distinct authors, among them Alberto Caeiro, Ricardo Reis, and Álvaro de Campos. He lived a quiet clerical life in Lisbon while building that imaginary company.",
+    "placeName": "Lisbon",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  "Günter Grass": {
+    "bio": "German novelist of The Tin Drum, narrated by a boy who refuses to grow in the city of Danzig. The book is a central novel of German guilt and ordinary life under Nazism.",
+    "placeName": "Gdańsk",
+    "lat": 54.352,
+    "lng": 18.6466
+  },
+  "Heinrich Böll": {
+    "bio": "German novelist of The Clown and Group Portrait with Lady, a chronicler of West Germany after the war. From Cologne he wrote about Catholic conscience, rubble, and the new prosperity.",
+    "placeName": "Cologne",
+    "lat": 50.9375,
+    "lng": 6.9603
+  },
+  "Hermann Hesse": {
+    "bio": "German novelist of Siddhartha, Steppenwolf, and The Glass Bead Game. His books follow outsiders seeking a spiritual education, and he spent his later life in Switzerland.",
+    "placeName": "Calw",
+    "lat": 48.7144,
+    "lng": 8.7376
+  },
+  "Stefan Zweig": {
+    "bio": "Austrian writer of biographies and novellas such as Chess Story, once among the most translated authors in Europe. The rise of Nazism drove him from Vienna into exile, and he died in Brazil.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Robert Musil": {
+    "bio": "Austrian novelist of The Man Without Qualities, an unfinished portrait of the last years of the Habsburg empire. The book stalls its own plot in order to think about a society that can no longer justify itself.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Heinrich von Kleist": {
+    "bio": "German dramatist and story writer of Michael Kohlhaas and The Prince of Homburg. His plots turn on a demand for justice so absolute that it destroys the person who makes it.",
+    "placeName": "Berlin",
+    "lat": 52.52,
+    "lng": 13.405
+  },
+  "Heinrich Heine": {
+    "bio": "German poet of the Book of Songs and a brilliant political journalist. Jewish, radical, and eventually exiled, he spent his last decades in Paris writing about Germany from the outside.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Theodor Fontane": {
+    "bio": "German novelist of Effi Briest, a story of an adulterous marriage in Prussian society. A former journalist in Berlin, he began his major fiction late and wrote with dry sympathy.",
+    "placeName": "Berlin",
+    "lat": 52.52,
+    "lng": 13.405
+  },
+  "Alfred Döblin": {
+    "bio": "German novelist of Berlin Alexanderplatz, which follows an ex-convict through the noise, advertisements, and violence of the Weimar city. The book assembles the metropolis out of many voices.",
+    "placeName": "Berlin",
+    "lat": 52.52,
+    "lng": 13.405
+  },
+  "W. G. Sebald": {
+    "bio": "German writer of Austerlitz and The Rings of Saturn, books that walk through memory, photographs, and the ruins of twentieth-century Europe. He lived and taught for years in Norwich, England.",
+    "placeName": "Norwich",
+    "lat": 52.6309,
+    "lng": 1.2974
+  },
+  "Yukio Mishima": {
+    "bio": "Japanese novelist of The Temple of the Golden Pavilion and the Sea of Fertility tetralogy. He built a public cult of the body and the emperor and died by ritual suicide in Tokyo in 1970.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Yasunari Kawabata": {
+    "bio": "Japanese novelist of Snow Country and The Sound of the Mountain. His fiction lingers on beauty that is already passing, much of it written while he lived in Kamakura.",
+    "placeName": "Kamakura",
+    "lat": 35.3192,
+    "lng": 139.5467
+  },
+  "Natsume Sōseki": {
+    "bio": "Japanese novelist of Kokoro and I Am a Cat, often called the first major modern novelist of Japan. His books study loneliness and conscience in Tokyo during the Meiji era.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Jun'ichirō Tanizaki": {
+    "bio": "Japanese novelist of The Makioka Sisters and the essay In Praise of Shadows. He wrote about desire, family, and the pull of an older Japanese aesthetic against modern life.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Kenzaburō Ōe": {
+    "bio": "Japanese novelist of A Personal Matter and The Silent Cry. The birth of his disabled son and the memory of the war shape fiction that is both intimate and politically angry.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Haruki Murakami": {
+    "bio": "Japanese novelist of The Wind-Up Bird Chronicle and Norwegian Wood. His fiction sets lonely, ordinary narrators inside plots that slide into wells, parallel worlds, and American music.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Matsuo Bashō": {
+    "bio": "Japanese poet who brought the haiku to its classical form and wrote travel diaries such as The Narrow Road to the Deep North. His journeys began from Edo, today's Tokyo.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Premchand": {
+    "bio": "Indian novelist and story writer of Godan, a founder of modern fiction in Hindi and Urdu. His work stays with peasants, debt, and the moral pressure of village life in northern India.",
+    "placeName": "Varanasi",
+    "lat": 25.3176,
+    "lng": 82.9739
+  },
+  "Saadat Hasan Manto": {
+    "bio": "Urdu short-story writer of Toba Tek Singh and other stories of the Partition of India. He wrote about Bombay and then about Lahore, refusing to look away from violence and sexual hypocrisy.",
+    "placeName": "Lahore",
+    "lat": 31.5204,
+    "lng": 74.3587
+  },
+  "Orhan Pamuk": {
+    "bio": "Turkish novelist of My Name Is Red and Snow. His books make Istanbul a subject in itself, mixing the Ottoman past, political tension, and the pleasures of a plotted mystery.",
+    "placeName": "Istanbul",
+    "lat": 41.0082,
+    "lng": 28.9784
+  },
+  "Nâzım Hikmet": {
+    "bio": "Turkish poet of Human Landscapes from My Country, a communist who spent years in Turkish prisons. His free-verse poems of love and politics circulated widely during a long exile.",
+    "placeName": "Istanbul",
+    "lat": 41.0082,
+    "lng": 28.9784
+  },
+  "Yaşar Kemal": {
+    "bio": "Turkish novelist of Memed, My Hawk, set in the Çukurova plain around Adana. He turned bandit legend and the lives of farmworkers into epic fiction in a Turkish shaped by oral storytelling.",
+    "placeName": "Adana",
+    "lat": 37,
+    "lng": 35.3213
+  },
+  "Hans Christian Andersen": {
+    "bio": "Danish writer of fairy tales such as The Little Mermaid, The Snow Queen, and The Ugly Duckling. He rose from poverty in Odense to fame in Copenhagen, and the tales are stranger and sadder than their reputations.",
+    "placeName": "Copenhagen",
+    "lat": 55.6761,
+    "lng": 12.5683
+  },
+  "Knut Hamsun": {
+    "bio": "Norwegian novelist of Hunger and Growth of the Soil, an early master of fiction written from inside a restless mind. His later support for the Nazi occupation left his reputation permanently divided.",
+    "placeName": "Oslo",
+    "lat": 59.9139,
+    "lng": 10.7522
+  },
+  "Sigrid Undset": {
+    "bio": "Norwegian novelist of Kristin Lavransdatter, a trilogy of medieval Norway written with psychological closeness. She converted to Catholicism and lived through exile during the German occupation.",
+    "placeName": "Lillehammer",
+    "lat": 61.1153,
+    "lng": 10.4663
+  },
+  "Selma Lagerlöf": {
+    "bio": "Swedish novelist of Gösta Berling's Saga and The Wonderful Adventures of Nils, and the first woman to receive the Nobel Prize in Literature. Her stories grow out of the legends of Värmland.",
+    "placeName": "Sunne",
+    "lat": 59.8374,
+    "lng": 13.143
+  },
+  "Adam Mickiewicz": {
+    "bio": "Polish poet of Pan Tadeusz, the national epic of a lost homeland, written in exile. Associated with Vilnius in his youth, he spent much of his life in Paris.",
+    "placeName": "Vilnius",
+    "lat": 54.6872,
+    "lng": 25.2797
+  },
+  "Henryk Sienkiewicz": {
+    "bio": "Polish novelist of Quo Vadis and of historical epics of the Polish-Lithuanian Commonwealth. His popular fiction gave a partitioned Poland a heroic past to read in the present.",
+    "placeName": "Warsaw",
+    "lat": 52.2297,
+    "lng": 21.0122
+  },
+  "Bruno Schulz": {
+    "bio": "Polish writer of The Street of Crocodiles, dreamlike stories of a Jewish childhood in Drohobych. He was shot in the street there by a Nazi officer in 1942.",
+    "placeName": "Drohobych",
+    "lat": 49.3499,
+    "lng": 23.5056
+  },
+  "Czesław Miłosz": {
+    "bio": "Polish poet and essayist of The Captive Mind, born in Lithuania and later a professor in California. His poetry holds history and theology in the same line, and he returned to Kraków in old age.",
+    "placeName": "Kraków",
+    "lat": 50.0647,
+    "lng": 19.945
+  },
+  "Wisława Szymborska": {
+    "bio": "Polish poet of short, exact poems that look sideways at history, chance, and ordinary objects. She lived in Kraków and became one of the most widely read poets of postwar Poland.",
+    "placeName": "Kraków",
+    "lat": 50.0647,
+    "lng": 19.945
+  },
+  "Isaac Bashevis Singer": {
+    "bio": "Yiddish writer of novels and stories of Jewish life in Poland and of demons, faith, and immigrant New York. He received the Nobel Prize for work written in a language whose European world had been destroyed.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Milan Kundera": {
+    "bio": "Czech-born novelist of The Unbearable Lightness of Being. His fiction, first of Prague and then of exile in France, treats private life as something politics keeps trying to occupy.",
+    "placeName": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  "Václav Havel": {
+    "bio": "Czech playwright of absurdist dramas and the author of the essay The Power of the Powerless. A dissident under communism, he became president after the Velvet Revolution.",
+    "placeName": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  "Karel Čapek": {
+    "bio": "Czech novelist and playwright of R.U.R., the play that gave the word robot to the world, and of War with the Newts. His satires warn against technology and politics that treat people as material.",
+    "placeName": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  "Mary Wollstonecraft": {
+    "bio": "English writer of A Vindication of the Rights of Woman, a demand that women be educated as rational beings. She also wrote a travel book on Scandinavia and novels, and died shortly after the birth of Mary Shelley.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Aphra Behn": {
+    "bio": "English playwright and novelist of Oroonoko, one of the first women in England to live by writing. She had worked as a spy and wrote comedies for the Restoration stage.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "George Sand": {
+    "bio": "French novelist of a huge body of fiction, famous in her lifetime for rural novels and for a life that ignored the rules set for women. She wrote under a man's name and was at the center of Paris literary life.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Madame de Staël": {
+    "bio": "French woman of letters, author of Corinne and of On Germany, which carried German Romanticism into French debate. Napoleon exiled her, and her salon remained a political force.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Alexandre Dumas": {
+    "bio": "French novelist of The Three Musketeers and The Count of Monte Cristo. His historical adventures, often produced with collaborators, became some of the most widely read stories in the world.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Jules Verne": {
+    "bio": "French novelist of Twenty Thousand Leagues Under the Seas and Around the World in Eighty Days. From Nantes and later Amiens he turned scientific speculation into a literature of voyages.",
+    "placeName": "Nantes",
+    "lat": 47.2184,
+    "lng": -1.5536
+  },
+  "Guy de Maupassant": {
+    "bio": "French writer of short stories such as Boule de Suif and The Necklace. A protégé of Flaubert, he published a huge number of precise, often cruel stories in little more than a decade.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "André Gide": {
+    "bio": "French writer of The Immoralist and The Counterfeiters, and a founder of the Nouvelle Revue Française. His journals and fiction argue with Puritan conscience, colonial travel, and the novel's own form.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Antoine de Saint-Exupéry": {
+    "bio": "French writer and aviator of The Little Prince and of memoirs of flying such as Wind, Sand and Stars. He disappeared on a reconnaissance flight in 1944.",
+    "placeName": "Lyon",
+    "lat": 45.764,
+    "lng": 4.8357
+  },
+  "Annie Ernaux": {
+    "bio": "French writer of A Man's Place and The Years, books that treat her own life as social history. She writes the distance between a Normandy childhood and the educated world she entered.",
+    "placeName": "Cergy",
+    "lat": 49.0364,
+    "lng": 2.0634
+  },
+  "Patrick Modiano": {
+    "bio": "French novelist of Missing Person and a long series of books about occupied Paris and uncertain memory. His narrators search for people the war and the city have half erased.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Aimé Césaire": {
+    "bio": "Martinican poet and politician of Notebook of a Return to the Native Land, a founding text of Négritude. He was mayor of Fort-de-France for decades and a fierce critic of colonialism.",
+    "placeName": "Fort-de-France",
+    "lat": 14.6161,
+    "lng": -61.0588
+  },
+  "Léopold Sédar Senghor": {
+    "bio": "Senegalese poet and president, a founder of Négritude and the author of poems that join French form to African experience. He led Senegal after independence while remaining a poet of the French language.",
+    "placeName": "Dakar",
+    "lat": 14.7167,
+    "lng": -17.4677
+  },
+  "Tayeb Salih": {
+    "bio": "Sudanese novelist of Season of Migration to the North, a reckoning between a village on the Nile and a violent education in London. The book is a central novel of colonial encounter in Arabic.",
+    "placeName": "Khartoum",
+    "lat": 15.5007,
+    "lng": 32.5599
+  },
+  "Mahmoud Darwish": {
+    "bio": "Palestinian poet of Identity Card and of later long poems of exile and return. He became the leading poetic voice of Palestinian dispossession, from the Galilee to Beirut and Ramallah.",
+    "placeName": "Haifa",
+    "lat": 32.794,
+    "lng": 34.9896
+  },
+  "Kahlil Gibran": {
+    "bio": "Lebanese-American poet of The Prophet, a book of prose poems that became a global popular classic. Born in Bsharri, he wrote much of his English work from New York.",
+    "placeName": "Beirut",
+    "lat": 33.8938,
+    "lng": 35.5018
+  },
+  "Forough Farrokhzad": {
+    "bio": "Iranian poet of Another Birth, whose poems speak of desire and independence in a direct voice that was new in modern Persian poetry. She also made the documentary The House Is Black before dying in a car crash at thirty-two.",
+    "placeName": "Tehran",
+    "lat": 35.6892,
+    "lng": 51.389
+  },
+  "Sadegh Hedayat": {
+    "bio": "Iranian writer of The Blind Owl, a feverish novel of obsession that stands apart from the realism around it. He lived between Tehran and Paris and died by suicide in Paris.",
+    "placeName": "Tehran",
+    "lat": 35.6892,
+    "lng": 51.389
+  },
+  "Gao Xingjian": {
+    "bio": "Chinese-born novelist and playwright of Soul Mountain, written after he traveled into the Chinese interior. He later became a French citizen and paints as well as writes.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Cao Xueqin": {
+    "bio": "Chinese novelist of Dream of the Red Chamber, the great Qing novel of a noble family's decline. The book circles the young lovers Baoyu and Daiyu inside a Beijing household of extraordinary detail.",
+    "placeName": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074
+  },
+  "Mo Yan": {
+    "bio": "Chinese novelist of Red Sorghum and Life and Death Are Wearing Me Out. His extravagant fiction grows out of Gaomi, in Shandong, and the political violence of the twentieth-century countryside.",
+    "placeName": "Gaomi",
+    "lat": 36.3838,
+    "lng": 119.7527
+  },
+  "Eileen Chang": {
+    "bio": "Chinese writer of Love in a Fallen City and other stories of Shanghai and Hong Kong in wartime. Her precise, unsentimental fiction of money and romance was later rediscovered as a modern classic.",
+    "placeName": "Shanghai",
+    "lat": 31.2304,
+    "lng": 121.4737
+  },
+  "Lao She": {
+    "bio": "Chinese novelist and playwright of Rickshaw Boy and Teahouse. His work follows ordinary Beijingers through war and revolution, and he died in Beijing during the Cultural Revolution.",
+    "placeName": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074
+  },
+  "Ryūnosuke Akutagawa": {
+    "bio": "Japanese short-story writer of Rashomon and In a Grove, tales that refuse a single true account of events. The leading literary prize in Japan carries his name.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Osamu Dazai": {
+    "bio": "Japanese novelist of No Longer Human and The Setting Sun, stories of shame and self-destruction in the years around the war. He died by suicide in Tokyo.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Kōbō Abe": {
+    "bio": "Japanese novelist and playwright of The Woman in the Dunes, in which a man is trapped in a village of sand. His fiction turns modern Japan into a series of sealed, logical nightmares.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Higuchi Ichiyō": {
+    "bio": "Japanese writer of stories such as Child's Play, set in the pleasure quarter of late Meiji Tokyo. She died of tuberculosis at twenty-four and is still read as a founder of modern Japanese fiction.",
+    "placeName": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  "Carlos Fuentes": {
+    "bio": "Mexican novelist of The Death of Artemio Cruz and The Old Gringo. His fiction treats Mexican history as something still being argued in the present, often from Mexico City.",
+    "placeName": "Mexico City",
+    "lat": 19.4326,
+    "lng": -99.1332
+  },
+  "Juan Rulfo": {
+    "bio": "Mexican writer of Pedro Páramo and the stories of The Burning Plain, set in the dry towns of Jalisco. A small body of work was enough to change Latin American fiction.",
+    "placeName": "Guadalajara",
+    "lat": 20.6597,
+    "lng": -103.3496
+  },
+  "Gabriela Mistral": {
+    "bio": "Chilean poet of Sonnets of Death and of poems of children, grief, and the land. She worked as a teacher and diplomat and was the first Latin American writer to receive the Nobel Prize.",
+    "placeName": "Vicuña",
+    "lat": 30.0319,
+    "lng": -70.7081
+  },
+  "César Vallejo": {
+    "bio": "Peruvian poet of Trilce, a book that breaks Spanish syntax in order to say what ordinary grammar could not. He died poor in Paris, and his later poems answer the Spanish Civil War.",
+    "placeName": "Lima",
+    "lat": -12.0464,
+    "lng": -77.0428
+  },
+  "Alejo Carpentier": {
+    "bio": "Cuban novelist of The Kingdom of This World and Explosion in a Cathedral. He theorized the marvelous real of the Caribbean and wrote historical fiction from that density of cultures.",
+    "placeName": "Havana",
+    "lat": 23.1136,
+    "lng": -82.3666
+  },
+  "José Martí": {
+    "bio": "Cuban poet, essayist, and organizer of the independence struggle, author of Simple Verses and of a huge body of journalism. He died in battle in 1895 and remains Cuba's national writer.",
+    "placeName": "Havana",
+    "lat": 23.1136,
+    "lng": -82.3666
+  },
+  "Rubén Darío": {
+    "bio": "Nicaraguan poet of Azul and Songs of Life and Hope, the central figure of Spanish American modernismo. His musical verse renewed the language of poetry across the Spanish-speaking world.",
+    "placeName": "León, Nicaragua",
+    "lat": 12.4379,
+    "lng": -86.878
+  },
+  "Miguel Ángel Asturias": {
+    "bio": "Guatemalan novelist of Men of Maize and The President, books that join Mayan myth to the politics of dictatorship. He received the Nobel Prize for fiction rooted in Guatemala.",
+    "placeName": "Guatemala City",
+    "lat": 14.6349,
+    "lng": -90.5069
+  },
+  "Harper Lee": {
+    "bio": "American novelist of To Kill a Mockingbird, set in a small Alabama town like the Monroeville where she grew up. The book follows a child's discovery of racial injustice in a courtroom.",
+    "placeName": "Monroeville",
+    "lat": 31.5277,
+    "lng": -87.3247
+  },
+  "Flannery O'Connor": {
+    "bio": "American novelist and story writer of A Good Man Is Hard to Find and Wise Blood. From Georgia she wrote violent, comic fiction in which grace arrives in grotesque forms.",
+    "placeName": "Milledgeville",
+    "lat": 33.0801,
+    "lng": -83.2321
+  },
+  "Richard Wright": {
+    "bio": "American novelist of Native Son and the memoir Black Boy. His work forced the violence of American racism into the center of the novel, from Mississippi to Chicago.",
+    "placeName": "Chicago",
+    "lat": 41.8781,
+    "lng": -87.6298
+  },
+  "Gwendolyn Brooks": {
+    "bio": "American poet of A Street in Bronzeville and the Pulitzer-winning Annie Allen. She spent her life in Chicago and wrote the speech and rooms of Black South Side life into formal verse.",
+    "placeName": "Chicago",
+    "lat": 41.8781,
+    "lng": -87.6298
+  },
+  "Audre Lorde": {
+    "bio": "American poet and essayist of Sister Outsider and Zami, describing herself as Black, lesbian, and a warrior. Her essays argue that poetry and anger are both forms of knowledge.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Adrienne Rich": {
+    "bio": "American poet and essayist of Diving into the Wreck and Of Woman Born. Her work moves from formal early lyrics to a feminism that treats language as a place of power.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Sylvia Plath": {
+    "bio": "American poet of Ariel and the novel The Bell Jar. Her late poems, written in England, are exact, furious, and among the most influential lyrics of the century.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Elizabeth Bishop": {
+    "bio": "American poet of North & South and Geography III, known for description so careful it becomes a moral stance. She lived for many years in Brazil and wrote slowly, publishing little.",
+    "placeName": "Rio de Janeiro",
+    "lat": -22.9068,
+    "lng": -43.1729
+  },
+  "Wallace Stevens": {
+    "bio": "American poet of The Auroras of Autumn and Harmonium, and an insurance executive in Hartford. His poems test how far imagination can go in making a world that will suffice.",
+    "placeName": "Hartford",
+    "lat": 41.7637,
+    "lng": -72.6851
+  },
+  "Robert Frost": {
+    "bio": "American poet of The Road Not Taken, Mending Wall, and North of Boston. Behind the rural New England settings is a dark, conversational verse about choice, labor, and isolation.",
+    "placeName": "Derry, New Hampshire",
+    "lat": 42.8806,
+    "lng": -71.3273
+  },
+  "Allen Ginsberg": {
+    "bio": "American poet of Howl, the long poem that made the Beat generation public. He wrote from New York in a prophetic line influenced by Whitman, Blake, and chant.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Jack Kerouac": {
+    "bio": "American novelist of On the Road, typed as a scroll of cross-country travel. From Lowell, Massachusetts, he tried to catch American speech at the speed of jazz.",
+    "placeName": "Lowell",
+    "lat": 42.6334,
+    "lng": -71.3162
+  },
+  "William S. Burroughs": {
+    "bio": "American novelist of Naked Lunch, a cut-up book of addiction, control, and grotesque comedy. He was a central, unsettling figure of the Beats, associated with New York and Tangier.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "J. D. Salinger": {
+    "bio": "American writer of The Catcher in the Rye and of stories about the Glass family. After early fame he withdrew to New Hampshire and published nothing for decades.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Kurt Vonnegut": {
+    "bio": "American novelist of Slaughterhouse-Five, which tells the firebombing of Dresden through time travel and a flat, comic voice. Indianapolis and the Second World War stay under the science fiction.",
+    "placeName": "Indianapolis",
+    "lat": 39.7684,
+    "lng": -86.1581
+  },
+  "Thomas Pynchon": {
+    "bio": "American novelist of Gravity's Rainbow and The Crying of Lot 49. His books are huge conspiracies of history, technology, and joke, and he has kept his own life almost entirely out of view.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Don DeLillo": {
+    "bio": "American novelist of White Noise and Underworld, chronicles of American dread, media, and crowds. Raised in the Bronx, he writes a precise prose for systems larger than any one character.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Philip Roth": {
+    "bio": "American novelist of American Pastoral, Portnoy's Complaint, and The Plot Against America. Newark and the life of a Jewish American man who writes are the ground he never really left.",
+    "placeName": "Newark",
+    "lat": 40.7357,
+    "lng": -74.1724
+  },
+  "Saul Bellow": {
+    "bio": "American novelist of Herzog and Humboldt's Gift, books of talkative, learned men colliding with the American city. Chicago is the setting and the energy of much of the fiction.",
+    "placeName": "Chicago",
+    "lat": 41.8781,
+    "lng": -87.6298
+  },
+  "Cormac McCarthy": {
+    "bio": "American novelist of Blood Meridian and The Road, written in a biblical plain style. The border country of Texas and Mexico, and later the southern Appalachians, are the landscapes of the violence he studies.",
+    "placeName": "El Paso",
+    "lat": 31.7619,
+    "lng": -106.485
+  },
+  "Maya Angelou": {
+    "bio": "American memoirist and poet of I Know Why the Caged Bird Sings. The book tells a childhood of trauma and reading in the American South, and she later became a public poet of celebration and protest.",
+    "placeName": "Stamps",
+    "lat": 33.3668,
+    "lng": -93.4974
+  },
+  "Tennessee Williams": {
+    "bio": "American playwright of A Streetcar Named Desire and The Glass Menagerie. His dramas of desire and damage are set in a lyrical American South, with New Orleans at their center.",
+    "placeName": "New Orleans",
+    "lat": 29.9511,
+    "lng": -90.0715
+  },
+  "Arthur Miller": {
+    "bio": "American playwright of Death of a Salesman and The Crucible. His plays put the American promise of success on trial, and The Crucible answered the political hearings of his own time.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Eugene O'Neill": {
+    "bio": "American playwright of Long Day's Journey into Night and The Iceman Cometh. He brought a tragic family drama, drawn from his own life, onto the American stage.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Lorraine Hansberry": {
+    "bio": "American playwright of A Raisin in the Sun, the story of a Black Chicago family arguing over an inheritance and a house. It was the first play by a Black woman to be produced on Broadway.",
+    "placeName": "Chicago",
+    "lat": 41.8781,
+    "lng": -87.6298
+  },
+  "August Wilson": {
+    "bio": "American playwright of a ten-play cycle of Black life in Pittsburgh, one play for each decade of the twentieth century. Fences and Ma Rainey's Black Bottom are the best known.",
+    "placeName": "Pittsburgh",
+    "lat": 40.4406,
+    "lng": -79.9959
+  },
+  "Anna Akhmatova": {
+    "bio": "Russian poet of Requiem, written in secret for the victims of the Stalinist terror, and of earlier love lyrics. She remained in Leningrad through the siege and the purges.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Marina Tsvetaeva": {
+    "bio": "Russian poet of intense, compressed lyrics and of a life spent in Moscow, exile, and a disastrous return. She died by suicide in 1941.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Osip Mandelstam": {
+    "bio": "Russian poet of the Acmeist circle and the author of a poem on Stalin that led to his arrest. He died in a transit camp, and his widow preserved much of the work from memory.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Vladimir Mayakovsky": {
+    "bio": "Russian Futurist poet and playwright who tried to make verse a public instrument of the revolution. His suicide in Moscow in 1930 ended a career already in conflict with the state he had celebrated.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Joseph Brodsky": {
+    "bio": "Russian poet exiled from the Soviet Union in 1972, later a Nobel laureate writing in Russian and English. Saint Petersburg, which he called the source of his poems, remained his city after he lived in New York.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Aleksandr Solzhenitsyn": {
+    "bio": "Russian novelist of One Day in the Life of Ivan Denisovich and The Gulag Archipelago. His accounts of the Soviet camp system, drawn from his own imprisonment, made that system impossible to deny.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Mikhail Bulgakov": {
+    "bio": "Russian novelist and playwright of The Master and Margarita, a satire of Soviet Moscow in which the devil arrives in the city. The novel was not published complete until long after his death.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Vladimir Nabokov": {
+    "bio": "Russian-American novelist of Lolita, Pale Fire, and Speak, Memory. Driven from Saint Petersburg by the revolution, he wrote first in Russian in Berlin and then in an elaborate English.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Sor Juana Inés de la Cruz": {
+    "bio": "Mexican nun, poet, and scholar of the colonial Baroque, author of the Reply to Sor Filotea. She defended a woman's right to study and wrote lyrics and plays at the height of New Spain's culture.",
+    "placeName": "Mexico City",
+    "lat": 19.4326,
+    "lng": -99.1332
+  },
+  "Luís de Camões": {
+    "bio": "Portuguese poet of The Lusiads, the epic of Vasco da Gama's voyage to India. He wrote from a Portugal at the height of its sea empire and died poor in Lisbon.",
+    "placeName": "Lisbon",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  "Eça de Queirós": {
+    "bio": "Portuguese novelist of The Maias and Cousin Bazilio, a realist critic of Lisbon society. His irony and social detail made him the major Portuguese novelist of the nineteenth century.",
+    "placeName": "Lisbon",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  "João Guimarães Rosa": {
+    "bio": "Brazilian novelist of The Devil to Pay in the Backlands, set in the sertão of Minas Gerais. He invented a Portuguese dense with regional speech to tell a gunman's story of violence and God.",
+    "placeName": "Belo Horizonte",
+    "lat": -19.9167,
+    "lng": -43.9345
+  },
+  "Carlos Drummond de Andrade": {
+    "bio": "Brazilian poet of a wry, modern verse rooted in his childhood town of Itabira and in Rio. He is widely read as the central Brazilian poet of the twentieth century.",
+    "placeName": "Itabira",
+    "lat": -19.6186,
+    "lng": -43.2269
+  },
+  "Giacomo Leopardi": {
+    "bio": "Italian poet of the Canti, lyrics of astonishing beauty written from a philosophical pessimism. He grew up in the provincial town of Recanati, which he experienced as a confinement.",
+    "placeName": "Recanati",
+    "lat": 43.4047,
+    "lng": 13.5529
+  },
+  "Alessandro Manzoni": {
+    "bio": "Italian novelist of The Betrothed, the historical novel that helped establish modern literary Italian. Set in seventeenth-century Lombardy, it follows two lovers through plague, famine, and arbitrary power.",
+    "placeName": "Milan",
+    "lat": 45.4642,
+    "lng": 9.19
+  },
+  "Giuseppe Tomasi di Lampedusa": {
+    "bio": "Italian novelist of The Leopard, the story of a Sicilian prince during the unification of Italy. The book was published after his death and became the great novel of Sicilian change and inertia.",
+    "placeName": "Palermo",
+    "lat": 38.1157,
+    "lng": 13.3615
+  },
+  "Elsa Morante": {
+    "bio": "Italian novelist of History, a story of a woman and her son in Rome during the Second World War. She wrote fiction in which private suffering is not separate from public catastrophe.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Alberto Moravia": {
+    "bio": "Italian novelist of The Time of Indifference and The Conformist. His fiction studies boredom, sex, and political cowardice in modern Rome.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Cesare Pavese": {
+    "bio": "Italian novelist and poet of The Moon and the Bonfires, and a major translator of American literature. His diaries and fiction circle loneliness and the countryside of Piedmont.",
+    "placeName": "Turin",
+    "lat": 45.0703,
+    "lng": 7.6869
+  },
+  "Natalia Ginzburg": {
+    "bio": "Italian writer of Family Lexicon, a memoir-novel of a Jewish Italian family under Fascism told through the way they talked. Her prose is plain and refuses drama even when the events are terrible.",
+    "placeName": "Turin",
+    "lat": 45.0703,
+    "lng": 7.6869
+  },
+  "Elena Ferrante": {
+    "bio": "Italian novelist of the Neapolitan quartet beginning with My Brilliant Friend. Published under a name that is not her own, she writes the friendship of two women against the violence and class of Naples.",
+    "placeName": "Naples",
+    "lat": 40.8518,
+    "lng": 14.2681
+  },
+  "Ingeborg Bachmann": {
+    "bio": "Austrian poet and novelist of Malina, a major voice of German-language poetry after 1945. Her work turns on language, love, and fascism's afterlife, and she died in Rome after a fire.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Paul Celan": {
+    "bio": "German-language poet of Death Fugue and later poems that break German into a language that can speak after the Shoah. Born in Czernowitz, he lived in Paris and died there by suicide.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Thomas Bernhard": {
+    "bio": "Austrian novelist and playwright of Extinction and Woodcutters, written in long rants against Austria, family, and fame. The comedy is inseparable from the disgust.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Peter Handke": {
+    "bio": "Austrian novelist and playwright of The Goalie's Anxiety at the Penalty Kick and of experimental plays. His precise, often estranged prose has been admired and, later, politically disputed.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Erich Maria Remarque": {
+    "bio": "German novelist of All Quiet on the Western Front, told from the side of an ordinary soldier. The Nazis burned the book, and he spent the rest of his life in exile.",
+    "placeName": "Osnabrück",
+    "lat": 52.2799,
+    "lng": 8.0472
+  },
+  "Arthur Schnitzler": {
+    "bio": "Austrian playwright and novelist of La Ronde and Dream Story, a physician who wrote the sexual and social life of Vienna. His work is cool about desire and about the performances of class.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Hugo von Hofmannsthal": {
+    "bio": "Austrian poet and librettist of the operas he wrote with Richard Strauss, including Der Rosenkavalier. He also wrote the famous Lord Chandos letter, on a crisis of faith in language.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Joseph Roth": {
+    "bio": "Austrian novelist of The Radetzky March, a portrait of the Habsburg world as it fails. Born in Brody, he drank and wrote himself through exile and died in Paris.",
+    "placeName": "Vienna",
+    "lat": 48.2082,
+    "lng": 16.3738
+  },
+  "Anna Seghers": {
+    "bio": "German novelist of The Seventh Cross, a story of a flight from a concentration camp. A communist, she wrote in exile in Mexico and returned to East Berlin.",
+    "placeName": "Berlin",
+    "lat": 52.52,
+    "lng": 13.405
+  },
+  "Gotthold Ephraim Lessing": {
+    "bio": "German dramatist and critic of Nathan the Wise and of the Hamburg Dramaturgy. He argued for a theatre and a religion based on tolerance rather than inherited authority.",
+    "placeName": "Hamburg",
+    "lat": 53.5511,
+    "lng": 9.9937
+  },
+  "Edmund Spenser": {
+    "bio": "English poet of The Faerie Queene, an allegorical epic written in a stanza he invented. He served the Elizabethan court and spent years as a colonial official in Ireland.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "John Bunyan": {
+    "bio": "English writer of The Pilgrim's Progress, composed in large part while he was jailed in Bedford for preaching. The allegory of a soul's journey became one of the most read books in English.",
+    "placeName": "Bedford",
+    "lat": 52.1359,
+    "lng": -0.4667
+  },
+  "John Dryden": {
+    "bio": "English poet, critic, and playwright, the leading literary figure of the Restoration. His satires and his essays set the tone of public verse in the later seventeenth century.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Samuel Richardson": {
+    "bio": "English novelist of Pamela and Clarissa, huge novels written as letters. Clarissa in particular made the inner life of a woman under pressure the center of English fiction.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Ann Radcliffe": {
+    "bio": "English novelist of The Mysteries of Udolpho, the most successful of the Gothic novels. She explained her terrors at the end, but the atmosphere of pursuit and locked rooms outlasted the explanations.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Robert Burns": {
+    "bio": "Scottish poet of Tam o' Shanter and of songs still sung, writing in Scots as well as English. He farmed and worked as an exciseman near Ayr, and became the national poet of Scotland.",
+    "placeName": "Ayr",
+    "lat": 55.4586,
+    "lng": -4.6292
+  },
+  "Alfred, Lord Tennyson": {
+    "bio": "English poet of In Memoriam and Idylls of the King, and the long-serving Victorian poet laureate. His music of grief and public duty defined the sound of English poetry in his century.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Robert Browning": {
+    "bio": "English poet of dramatic monologues such as My Last Duchess and of the long poem The Ring and the Book. He lived for years in Italy with Elizabeth Barrett Browning.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Elizabeth Barrett Browning": {
+    "bio": "English poet of Sonnets from the Portuguese and of Aurora Leigh, a novel in verse about a woman becoming a poet. She wrote from a sickroom in London and then from Florence.",
+    "placeName": "Florence",
+    "lat": 43.7696,
+    "lng": 11.2558
+  },
+  "Gerard Manley Hopkins": {
+    "bio": "English Jesuit poet of The Windhover and the terrible sonnets, almost unpublished in his lifetime. His sprung rhythm and dense sound made him a major influence only after his death.",
+    "placeName": "Dublin",
+    "lat": 53.3498,
+    "lng": -6.2603
+  },
+  "Anthony Trollope": {
+    "bio": "English novelist of the Barsetshire and Palliser novels, written on a schedule alongside a career in the post office. He is the great chronicler of Victorian clergy, politics, and money.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Elizabeth Gaskell": {
+    "bio": "English novelist of North and South and Mary Barton, and the biographer of Charlotte Brontë. Living in Manchester, she wrote the industrial city and the claims of workers into the novel.",
+    "placeName": "Manchester",
+    "lat": 53.4808,
+    "lng": -2.2426
+  },
+  "Wilkie Collins": {
+    "bio": "English novelist of The Woman in White and The Moonstone, founding books of sensation fiction and detective fiction. A friend of Dickens, he built plots of secret identity and legal entanglement.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Robert Louis Stevenson": {
+    "bio": "Scottish novelist of Treasure Island and Strange Case of Dr Jekyll and Mr Hyde. Ill for much of his life, he traveled widely and died in Samoa.",
+    "placeName": "Edinburgh",
+    "lat": 55.9533,
+    "lng": -3.1883
+  },
+  "Arthur Conan Doyle": {
+    "bio": "Scottish writer of the Sherlock Holmes stories, set mostly in London, and of historical novels he valued more. A doctor by training, he made rational detection a modern myth.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Bram Stoker": {
+    "bio": "Irish writer of Dracula, a novel in letters and diaries about a Transylvanian vampire in London. He worked for years as manager of the Lyceum Theatre.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Lewis Carroll": {
+    "bio": "English writer of Alice's Adventures in Wonderland and Through the Looking-Glass, and a mathematician at Oxford under his own name, Charles Dodgson. The books are both children's stories and games of logic.",
+    "placeName": "Oxford",
+    "lat": 51.752,
+    "lng": -1.2577
+  },
+  "D. H. Lawrence": {
+    "bio": "English novelist and poet of Sons and Lovers and Lady Chatterley's Lover. Raised in the mining town of Eastwood, he wrote about class, the body, and a modern life he thought had gone dead.",
+    "placeName": "Eastwood",
+    "lat": 53.0186,
+    "lng": -1.3043
+  },
+  "E. M. Forster": {
+    "bio": "English novelist of Howards End and A Passage to India. His fiction is about the failure of people to connect across class, nation, and, in Maurice, sexuality.",
+    "placeName": "Cambridge",
+    "lat": 52.2053,
+    "lng": 0.1218
+  },
+  "H. G. Wells": {
+    "bio": "English novelist of The Time Machine, The War of the Worlds, and The Island of Doctor Moreau. He used scientific romance to think about class, evolution, and the future of industrial society.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Graham Greene": {
+    "bio": "English novelist of The Power and the Glory and The Quiet American. He divided his books into entertainments and novels, but both are stories of moral compromise in political places.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Evelyn Waugh": {
+    "bio": "English novelist of Brideshead Revisited and Decline and Fall, a satirist of the English upper class who later wrote it with nostalgia. His comedy is precise about snobbery and collapse.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "William Golding": {
+    "bio": "English novelist of Lord of the Flies, in which schoolboys stranded on an island reproduce cruelty. Later novels such as The Inheritors and Rites of Passage continue that interest in the darkness inside order.",
+    "placeName": "Salisbury",
+    "lat": 51.0688,
+    "lng": -1.7945
+  },
+  "Anthony Burgess": {
+    "bio": "English novelist and critic of A Clockwork Orange, a dystopia about free will and state-imposed goodness. He wrote prolifically, often about language, music, and moral choice.",
+    "placeName": "Manchester",
+    "lat": 53.4808,
+    "lng": -2.2426
+  },
+  "Iris Murdoch": {
+    "bio": "Irish-born British novelist and philosopher of The Sea, The Sea and The Bell. Her novels are crowded with love, obsession, and the difficulty of seeing other people clearly.",
+    "placeName": "Oxford",
+    "lat": 51.752,
+    "lng": -1.2577
+  },
+  "Muriel Spark": {
+    "bio": "Scottish novelist of The Prime of Miss Jean Brodie, the story of a charismatic teacher and her set in Edinburgh. Her fiction is short, coldly funny, and interested in manipulation.",
+    "placeName": "Edinburgh",
+    "lat": 55.9533,
+    "lng": -3.1883
+  },
+  "Kazuo Ishiguro": {
+    "bio": "British novelist of The Remains of the Day and Never Let Me Go, born in Nagasaki and raised in England. His narrators often discover, late, the life they have politely refused to understand.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Angela Carter": {
+    "bio": "English novelist and story writer of The Bloody Chamber, feminist retellings of fairy tales. Her prose is ornate, violent, and comic about desire and the stories used to police it.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Jean Rhys": {
+    "bio": "Dominican-born writer of Wide Sargasso Sea, the story of Mr Rochester's first wife before Jane Eyre, and of earlier novels of women adrift in Paris and London. She grew up in Roseau.",
+    "placeName": "Roseau",
+    "lat": 15.301,
+    "lng": -61.3881
+  },
+  "Derek Walcott": {
+    "bio": "Saint Lucian poet of Omeros, an epic that sets Caribbean fishermen in the pattern of Homer. He wrote from Castries and from a life of teaching, in a line that joins English tradition to the islands.",
+    "placeName": "Castries",
+    "lat": 14.0101,
+    "lng": -60.9889
+  },
+  "Seamus Heaney": {
+    "bio": "Irish poet of Death of a Naturalist and North, rooted in the farmland of County Derry. His later work carries the Troubles and a lifelong argument about what poetry owes to history.",
+    "placeName": "Bellaghy",
+    "lat": 54.8073,
+    "lng": -6.5186
+  },
+  "W. H. Auden": {
+    "bio": "English-American poet of Musée des Beaux Arts and September 1, 1939, a technician of many forms. He left England for New York in 1939 and became a public moralist of the mid-century.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Dylan Thomas": {
+    "bio": "Welsh poet of Do not go gentle into that good night and of the radio play Under Milk Wood. His booming lyricism came out of Swansea and a short, chaotic life.",
+    "placeName": "Swansea",
+    "lat": 51.6214,
+    "lng": -3.9436
+  },
+  "Philip Larkin": {
+    "bio": "English poet of The Whitsun Weddings and High Windows, and a librarian in Hull. His poems are colloquial, formally strict, and unconsoled about death, love, and England.",
+    "placeName": "Hull",
+    "lat": 53.7676,
+    "lng": -0.3274
+  },
+  "Ted Hughes": {
+    "bio": "English poet of The Hawk in the Rain and later of Crow and Birthday Letters. The violence and attention of animals fill his early work, which comes out of the Yorkshire Pennines.",
+    "placeName": "Mytholmroyd",
+    "lat": 53.7306,
+    "lng": -1.9817
+  },
+  "Harold Pinter": {
+    "bio": "English playwright of The Birthday Party and The Caretaker. His pauses, threats, and ordinary rooms made a new kind of drama, and he later wrote directly against political torture.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "John Dos Passos": {
+    "bio": "American novelist of the U.S.A. trilogy, which mixes fiction, newsreel, and biography to cover the country in the early twentieth century. Manhattan Transfer had already tried to write the city as a crowd.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Eudora Welty": {
+    "bio": "American story writer and novelist of Delta Wedding and The Optimist's Daughter. From Jackson, Mississippi, she wrote the speech and manners of the South with comedy and precision.",
+    "placeName": "Jackson",
+    "lat": 32.2988,
+    "lng": -90.1848
+  },
+  "William Carlos Williams": {
+    "bio": "American poet of Paterson and of the phrase no ideas but in things, and a doctor in Rutherford, New Jersey. He wanted a poetry built from American speech and local life.",
+    "placeName": "Rutherford",
+    "lat": 40.8284,
+    "lng": -74.1068
+  },
+  "John Updike": {
+    "bio": "American novelist of the Rabbit books, following a former high-school athlete through the decades of postwar America. His prose is lush, and the subject is ordinary middle-class life.",
+    "placeName": "Ipswich, Massachusetts",
+    "lat": 42.6793,
+    "lng": -70.8412
+  },
+  "Raymond Carver": {
+    "bio": "American short-story writer of What We Talk About When We Talk About Love and Cathedral. His pared-down stories of work, drink, and marriage reshaped the American short story.",
+    "placeName": "Port Angeles",
+    "lat": 48.1181,
+    "lng": -123.4307
+  },
+  "Marilynne Robinson": {
+    "bio": "American novelist of Housekeeping and Gilead, the latter a letter from an aging minister in a small Iowa town. Her fiction is theological, quiet, and exact about family and grace.",
+    "placeName": "Iowa City",
+    "lat": 41.6611,
+    "lng": -91.5302
+  },
+  "Louise Erdrich": {
+    "bio": "American novelist of Love Medicine and The Round House, a member of the Turtle Mountain Band of Chippewa. Her linked books follow Ojibwe families across the northern plains and into the present.",
+    "placeName": "Minneapolis",
+    "lat": 44.9778,
+    "lng": -93.265
+  },
+  "Leslie Marmon Silko": {
+    "bio": "American novelist and poet of Ceremony, drawing on Laguna Pueblo storytelling. The novel follows a mixed-ancestry veteran's return from war into a landscape that has to heal him.",
+    "placeName": "Laguna Pueblo",
+    "lat": 35.0264,
+    "lng": -107.3834
+  },
+  "Philip K. Dick": {
+    "bio": "American novelist of Do Androids Dream of Electric Sheep? and The Man in the High Castle. Writing mostly in California, he made ordinary reality feel unstable, watched, and possibly fake.",
+    "placeName": "Berkeley",
+    "lat": 37.8715,
+    "lng": -122.273
+  },
+  "Ray Bradbury": {
+    "bio": "American writer of Fahrenheit 451 and The Martian Chronicles, science fiction close to fable. He lived for decades in Los Angeles and wrote about censorship, childhood, and small-town memory.",
+    "placeName": "Los Angeles",
+    "lat": 34.0522,
+    "lng": -118.2437
+  },
+  "Isaac Asimov": {
+    "bio": "American writer of the Foundation novels and the robot stories that proposed the Three Laws of Robotics. Born in Russia and raised in Brooklyn, he became one of the defining figures of science fiction.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Louisa May Alcott": {
+    "bio": "American novelist of Little Women, drawn from her own family in Concord, Massachusetts. The book made the daily life and ambitions of sisters a central subject of American fiction.",
+    "placeName": "Concord",
+    "lat": 42.4604,
+    "lng": -71.3489
+  },
+  "Gertrude Stein": {
+    "bio": "American writer of The Autobiography of Alice B. Toklas and of experimental prose that treats repetition as meaning. Her Paris salon gathered the painters and writers of the modernist decades.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Djuna Barnes": {
+    "bio": "American novelist of Nightwood, a dense, nocturnal book of expatriate Paris. She was also a journalist and illustrator in Greenwich Village before and after those years.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Truman Capote": {
+    "bio": "American writer of Breakfast at Tiffany's and of In Cold Blood, which he called a nonfiction novel. The second book follows a Kansas murder with the methods of fiction.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Edward Albee": {
+    "bio": "American playwright of Who's Afraid of Virginia Woolf?, a night of marital cruelty played as a game. His later plays continue that interest in family, illusion, and American comfort.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Tony Kushner": {
+    "bio": "American playwright of Angels in America, a two-part drama of the AIDS crisis, Reagan's America, and a heavenly argument. The play is set in New York and treats politics and the supernatural as one stage.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Wu Cheng'en": {
+    "bio": "Chinese novelist traditionally credited with Journey to the West, the comic epic of the monkey king Sun Wukong accompanying a monk to India. He lived in the Ming dynasty in Huai'an.",
+    "placeName": "Huai'an",
+    "lat": 33.6104,
+    "lng": 119.0159
+  },
+  "Luo Guanzhong": {
+    "bio": "Chinese novelist traditionally credited with Romance of the Three Kingdoms, the historical epic of the breakup of the Han empire. The book became a foundation of Chinese popular narrative.",
+    "placeName": "Taiyuan",
+    "lat": 37.8706,
+    "lng": 112.5489
+  },
+  "Ba Jin": {
+    "bio": "Chinese novelist of the Turbulent Stream trilogy, beginning with Family, about a young generation breaking from a Confucian household. The books are set in Chengdu in the years of the May Fourth movement.",
+    "placeName": "Chengdu",
+    "lat": 30.5728,
+    "lng": 104.0668
+  },
+  "Shen Congwen": {
+    "bio": "Chinese writer of Border Town and of stories of west Hunan. He wrote the rural border country around Fenghuang with a lyric realism that later political campaigns punished.",
+    "placeName": "Fenghuang",
+    "lat": 27.9483,
+    "lng": 109.5992
+  },
+  "Ding Ling": {
+    "bio": "Chinese writer of Miss Sophia's Diary and The Sun Shines over the Sanggan River. She moved from frank fiction of a woman's inner life to revolutionary literature, and was later purged.",
+    "placeName": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074
+  },
+  "Yu Hua": {
+    "bio": "Chinese novelist of To Live and Chronicle of a Blood Merchant. His fiction follows ordinary people through the political catastrophes of modern China with a stark, sometimes comic tone.",
+    "placeName": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074
+  },
+  "Yan Lianke": {
+    "bio": "Chinese novelist of Serve the People! and The Years, Months, Days, often using myth and exaggeration to write what straight realism cannot. He has lived and taught in Beijing.",
+    "placeName": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074
+  },
+  "Can Xue": {
+    "bio": "Chinese writer of experimental fiction such as Five Spice Street, full of dream logic and unstable houses. She lives in Changsha and is one of the most distinctive voices in contemporary Chinese prose.",
+    "placeName": "Changsha",
+    "lat": 28.2282,
+    "lng": 112.9388
+  },
+  "Ismat Chughtai": {
+    "bio": "Indian writer of Urdu fiction, including the story Lihaaf, for which she was charged with obscenity. Her work from Bombay speaks frankly about women's lives in Muslim households.",
+    "placeName": "Mumbai",
+    "lat": 19.076,
+    "lng": 72.8777
+  },
+  "Amrita Pritam": {
+    "bio": "Indian poet and novelist of the Punjabi poem Aj Aakhaan Waris Shah Nu, a lament for the Partition. She wrote in Punjabi and Hindi and lived in Delhi after leaving Lahore.",
+    "placeName": "Delhi",
+    "lat": 28.6139,
+    "lng": 77.209
+  },
+  "Faiz Ahmad Faiz": {
+    "bio": "Pakistani poet who joined the classical Urdu ghazal to socialist politics. Imprisoned in the 1950s, he remained the most widely recited modern poet of Urdu, associated with Lahore.",
+    "placeName": "Lahore",
+    "lat": 31.5204,
+    "lng": 74.3587
+  },
+  "Mirza Ghalib": {
+    "bio": "Urdu and Persian poet of the ghazal, writing in Delhi as Mughal power collapsed. His letters as well as his poems are a masterpiece of wit in the middle of loss.",
+    "placeName": "Delhi",
+    "lat": 28.6139,
+    "lng": 77.209
+  },
+  "Muhammad Iqbal": {
+    "bio": "Indian poet and philosopher of Asrar-e-Khudi and of poems that helped imagine a Muslim homeland in South Asia. He wrote in Persian and Urdu and is regarded as a national poet in Pakistan.",
+    "placeName": "Lahore",
+    "lat": 31.5204,
+    "lng": 74.3587
+  },
+  "Arundhati Roy": {
+    "bio": "Indian novelist of The God of Small Things, set in Kerala, and a later essayist of dams, war, and the Indian state. The novel follows twins and a forbidden love inside a rigid family.",
+    "placeName": "Kottayam",
+    "lat": 9.5916,
+    "lng": 76.5222
+  },
+  "R. K. Narayan": {
+    "bio": "Indian novelist of Swami and Friends and The Guide, almost all of them set in the invented South Indian town of Malgudi. He lived in Mysore and wrote a comedy of ordinary ambition.",
+    "placeName": "Mysore",
+    "lat": 12.2958,
+    "lng": 76.6394
+  },
+  "Anita Desai": {
+    "bio": "Indian novelist of Clear Light of Day and Fasting, Feasting. Her fiction stays inside family houses and watches the quiet damage of duty, migration, and missed lives.",
+    "placeName": "Delhi",
+    "lat": 28.6139,
+    "lng": 77.209
+  },
+  "Vikram Seth": {
+    "bio": "Indian novelist and poet of A Suitable Boy, a vast novel of a mother's search for a husband for her daughter in newly independent India. He has also written the novel in verse The Golden Gate.",
+    "placeName": "Kolkata",
+    "lat": 22.5726,
+    "lng": 88.3639
+  },
+  "Amitav Ghosh": {
+    "bio": "Indian novelist of The Shadow Lines and the Ibis trilogy, which follows the opium trade across the Indian Ocean. His fiction connects family memory to the movement of empires and goods.",
+    "placeName": "Kolkata",
+    "lat": 22.5726,
+    "lng": 88.3639
+  },
+  "Rohinton Mistry": {
+    "bio": "Indian-Canadian novelist of A Fine Balance and Such a Long Journey, stories of Parsi Bombay. The novels follow ordinary people as political decisions close in on their rooms and work.",
+    "placeName": "Mumbai",
+    "lat": 19.076,
+    "lng": 72.8777
+  },
+  "Jhumpa Lahiri": {
+    "bio": "American writer of Interpreter of Maladies and The Namesake, stories of Bengali immigrants and their children. She later moved to Rome and began writing in Italian.",
+    "placeName": "Boston",
+    "lat": 42.3601,
+    "lng": -71.0589
+  },
+  "Mulk Raj Anand": {
+    "bio": "Indian novelist of Untouchable and Coolie, early English-language fiction centered on caste and labor. He was part of the progressive writers' movement and lived between India and Britain.",
+    "placeName": "Mumbai",
+    "lat": 19.076,
+    "lng": 72.8777
+  },
+  "Buchi Emecheta": {
+    "bio": "Nigerian novelist of Second-Class Citizen and The Joys of Motherhood. Writing in London, she told the lives of Nigerian women caught between Igbo expectation and immigrant hardship.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Chimamanda Ngozi Adichie": {
+    "bio": "Nigerian novelist of Half of a Yellow Sun and Americanah. Her fiction moves between the Biafran war, contemporary Nigeria, and the experience of Nigerians in the United States.",
+    "placeName": "Lagos",
+    "lat": 6.5244,
+    "lng": 3.3792
+  },
+  "Ben Okri": {
+    "bio": "Nigerian novelist and poet of The Famished Road, narrated by an abiku, a spirit-child. The book sets political poverty inside a world where the dead and the living share the road.",
+    "placeName": "Lagos",
+    "lat": 6.5244,
+    "lng": 3.3792
+  },
+  "Amos Tutuola": {
+    "bio": "Nigerian writer of The Palm-Wine Drinkard, a journey among spirits told in an English shaped by Yoruba storytelling. The book startled readers and opened a path for later Nigerian fiction.",
+    "placeName": "Abeokuta",
+    "lat": 7.1604,
+    "lng": 3.3483
+  },
+  "Ayi Kwei Armah": {
+    "bio": "Ghanaian novelist of The Beautyful Ones Are Not Yet Born, a bitter portrait of corruption after independence. His later books turn toward African history before colonialism.",
+    "placeName": "Accra",
+    "lat": 5.6037,
+    "lng": -0.187
+  },
+  "Bessie Head": {
+    "bio": "South African-born writer of When Rain Clouds Gather and A Question of Power, living in exile in Botswana. Her fiction draws on the village of Serowe and on a mind under extreme pressure.",
+    "placeName": "Serowe",
+    "lat": -22.3875,
+    "lng": 26.7108
+  },
+  "André Brink": {
+    "bio": "South African novelist of A Dry White Season, writing in both Afrikaans and English against apartheid. His books often follow a white conscience waking up too late.",
+    "placeName": "Cape Town",
+    "lat": -33.9249,
+    "lng": 18.4241
+  },
+  "Alan Paton": {
+    "bio": "South African novelist of Cry, the Beloved Country, the story of a Zulu pastor searching for his son in Johannesburg. The book made the racial crisis of Natal and the city an international subject.",
+    "placeName": "Pietermaritzburg",
+    "lat": -29.6006,
+    "lng": 30.3794
+  },
+  "Tsitsi Dangarembga": {
+    "bio": "Zimbabwean novelist of Nervous Conditions, about a girl's fight for an education in colonial Rhodesia. The book is a founding novel of modern Zimbabwean fiction in English.",
+    "placeName": "Harare",
+    "lat": -17.8252,
+    "lng": 31.0335
+  },
+  "Dambudzo Marechera": {
+    "bio": "Zimbabwean novelist of The House of Hunger, a violent, fractured account of township life and of Oxford. He wrote as an outsider to both the colony and the new nation.",
+    "placeName": "Harare",
+    "lat": -17.8252,
+    "lng": 31.0335
+  },
+  "Mariama Bâ": {
+    "bio": "Senegalese novelist of So Long a Letter, an epistolary novel of a woman widowed into a polygamous household. It became a landmark of African women's writing.",
+    "placeName": "Dakar",
+    "lat": 14.7167,
+    "lng": -17.4677
+  },
+  "Assia Djebar": {
+    "bio": "Algerian novelist and filmmaker of Fantasia: An Algerian Cavalcade, writing in French about women and the war of independence. She braided historical documents with personal narrative.",
+    "placeName": "Algiers",
+    "lat": 36.7538,
+    "lng": 3.0588
+  },
+  "Ousmane Sembène": {
+    "bio": "Senegalese novelist and filmmaker of God's Bits of Wood, about a railway strike, and of films such as Black Girl. He is often called the father of African cinema and wrote first in French.",
+    "placeName": "Dakar",
+    "lat": 14.7167,
+    "lng": -17.4677
+  },
+  "Maryse Condé": {
+    "bio": "Guadeloupean novelist of Segu and I, Tituba, Black Witch of Salem. Her historical fiction crosses West Africa, the Caribbean, and the Black Atlantic.",
+    "placeName": "Pointe-à-Pitre",
+    "lat": 16.2415,
+    "lng": -61.5331
+  },
+  "Nawal El Saadawi": {
+    "bio": "Egyptian physician and novelist of Woman at Point Zero, based on a meeting with a woman in prison. She wrote and campaigned against female genital cutting and the political use of religion.",
+    "placeName": "Cairo",
+    "lat": 30.0444,
+    "lng": 31.2357
+  },
+  "Nizar Qabbani": {
+    "bio": "Syrian poet of love lyrics that became songs across the Arab world, and later of political elegies after the 1967 defeat. He spent much of his life as a diplomat and died in London.",
+    "placeName": "Damascus",
+    "lat": 33.5138,
+    "lng": 36.2765
+  },
+  "Adonis": {
+    "bio": "Syrian poet, pen name of Ali Ahmad Said Esber, a leading figure of modern Arabic poetry. His work breaks the classical forms and has been written largely from Beirut and Paris.",
+    "placeName": "Beirut",
+    "lat": 33.8938,
+    "lng": 35.5018
+  },
+  "Taha Hussein": {
+    "bio": "Egyptian writer of the autobiography The Days and a major modernizer of Arabic literary criticism. Blind from childhood, he became a central figure of the Egyptian renaissance.",
+    "placeName": "Cairo",
+    "lat": 30.0444,
+    "lng": 31.2357
+  },
+  "Ghassan Kanafani": {
+    "bio": "Palestinian novelist of Men in the Sun, the story of men who die hidden in a water truck at the border. A spokesman for the Popular Front, he was killed by a car bomb in Beirut.",
+    "placeName": "Beirut",
+    "lat": 33.8938,
+    "lng": 35.5018
+  },
+  "Ahmet Hamdi Tanpınar": {
+    "bio": "Turkish novelist of The Time Regulation Institute and A Mind at Peace. His fiction listens to Istanbul caught between Ottoman memory and a republican present.",
+    "placeName": "Istanbul",
+    "lat": 41.0082,
+    "lng": 28.9784
+  },
+  "Elif Shafak": {
+    "bio": "Turkish novelist of The Forty Rules of Love and 10 Minutes 38 Seconds in This Strange World. She writes in Turkish and English, often about Istanbul, migration, and the lives of women.",
+    "placeName": "Istanbul",
+    "lat": 41.0082,
+    "lng": 28.9784
+  },
+  "Halide Edib Adıvar": {
+    "bio": "Turkish novelist of The Shirt of Flame and a memoirist of the independence struggle. She was a leading public voice of the late Ottoman and early republican years in Istanbul.",
+    "placeName": "Istanbul",
+    "lat": 41.0082,
+    "lng": 28.9784
+  },
+  "Mikhail Lermontov": {
+    "bio": "Russian poet and novelist of A Hero of Our Time, the portrait of a bored and destructive officer in the Caucasus. He was killed in a duel at twenty-six.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Ivan Goncharov": {
+    "bio": "Russian novelist of Oblomov, whose hero cannot get out of bed to meet the life expected of him. The name became a shorthand for a particularly Russian inertia.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Nikolai Leskov": {
+    "bio": "Russian story writer of The Enchanted Wanderer and Lady Macbeth of Mtsensk. He wrote in a voice close to oral telling and knew provincial Russia better than the drawing-room novelists.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Ivan Bunin": {
+    "bio": "Russian writer of The Gentleman from San Francisco and of stories of provincial life, the first Russian to receive the Nobel Prize in Literature. He lived in exile in France after the revolution.",
+    "placeName": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522
+  },
+  "Alexander Blok": {
+    "bio": "Russian Symbolist poet of The Twelve, a strange vision of the revolution marching through a blizzard. He was the leading poet of the Silver Age in Saint Petersburg.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Sergei Yesenin": {
+    "bio": "Russian poet of village lyrics who became a celebrity in revolutionary Moscow and then wrote against the new city's hardness. He died by suicide in 1925.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Andrei Platonov": {
+    "bio": "Russian novelist of The Foundation Pit and Chevengur, written in a strange language that follows Soviet utopia into the ground. Publication was suppressed, and the books appeared long after his death.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Isaac Babel": {
+    "bio": "Russian writer of Odessa Stories and Red Cavalry, brief stories of gangsters and of the Soviet-Polish war. He was arrested in Stalin's purges and shot.",
+    "placeName": "Odesa",
+    "lat": 46.4825,
+    "lng": 30.7233
+  },
+  "Yevgeny Zamyatin": {
+    "bio": "Russian novelist of We, a dystopia of a glass city that influenced later books such as Nineteen Eighty-Four. The novel was banned at home, and he died in exile in Paris.",
+    "placeName": "Saint Petersburg",
+    "lat": 59.9311,
+    "lng": 30.3609
+  },
+  "Varlam Shalamov": {
+    "bio": "Russian writer of Kolyma Tales, short stories of the labor camps in the far northeast where he survived seventeen years. The prose refuses consolation and describes cold, hunger, and the loss of feeling.",
+    "placeName": "Magadan",
+    "lat": 59.5638,
+    "lng": 150.803
+  },
+  "Vasily Grossman": {
+    "bio": "Soviet writer of Life and Fate, a novel of the Battle of Stalingrad that compares Nazi and Stalinist systems. The manuscript was confiscated and the book was published only decades later.",
+    "placeName": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173
+  },
+  "Maxim Gorky": {
+    "bio": "Russian writer of The Lower Depths and of autobiographical books about a childhood of poverty. He became the official founder of socialist realism and the namesake of his birthplace, Nizhny Novgorod.",
+    "placeName": "Nizhny Novgorod",
+    "lat": 56.3269,
+    "lng": 44.0059
+  },
+  "Karen Blixen": {
+    "bio": "Danish writer, also known as Isak Dinesen, of Out of Africa and Seven Gothic Tales. She ran a coffee farm in Kenya and wrote the stories after returning to Denmark.",
+    "placeName": "Nairobi",
+    "lat": -1.2921,
+    "lng": 36.8219
+  },
+  "Halldór Laxness": {
+    "bio": "Icelandic novelist of Independent People, the story of a stubborn crofter against weather, debt, and the modern state. He is the central figure of modern Icelandic fiction.",
+    "placeName": "Reykjavík",
+    "lat": 64.1466,
+    "lng": -21.9426
+  },
+  "Tomas Tranströmer": {
+    "bio": "Swedish poet of short poems in which a precise image opens onto dream or history. A psychologist by profession, he lived in Stockholm and kept publishing after a stroke limited his speech.",
+    "placeName": "Stockholm",
+    "lat": 59.3293,
+    "lng": 18.0686
+  },
+  "Astrid Lindgren": {
+    "bio": "Swedish writer of Pippi Longstocking and of the Emil and Karlsson books. Her children's stories, begun in Vimmerby and famous from Stockholm, trust a child's freedom against adult order.",
+    "placeName": "Stockholm",
+    "lat": 59.3293,
+    "lng": 18.0686
+  },
+  "Witold Gombrowicz": {
+    "bio": "Polish novelist of Ferdydurke and Cosmos, a comic philosopher of immaturity and form. He spent much of his life in Argentina and argued with Polish national pieties from abroad.",
+    "placeName": "Warsaw",
+    "lat": 52.2297,
+    "lng": 21.0122
+  },
+  "Zbigniew Herbert": {
+    "bio": "Polish poet of the Mr. Cogito poems, which face history with irony and a classical sense of measure. He lived through the occupation and the communist years and became a moral voice in Polish poetry.",
+    "placeName": "Warsaw",
+    "lat": 52.2297,
+    "lng": 21.0122
+  },
+  "Olga Tokarczuk": {
+    "bio": "Polish novelist of Flights and The Books of Jacob. Her fiction moves across fragments, maps, and historical heresy, and she lives in Lower Silesia.",
+    "placeName": "Wrocław",
+    "lat": 51.1079,
+    "lng": 17.0385
+  },
+  "Stanisław Lem": {
+    "bio": "Polish science-fiction writer of Solaris, in which a planet's ocean answers human visitors with their own guilt. From Kraków he used the genre to think about knowledge and its limits.",
+    "placeName": "Kraków",
+    "lat": 50.0647,
+    "lng": 19.945
+  },
+  "Ryszard Kapuściński": {
+    "bio": "Polish reporter and writer of The Emperor and Travels with Herodotus, books about revolutions, power, and the craft of being a witness. He worked for years as a foreign correspondent from Warsaw.",
+    "placeName": "Warsaw",
+    "lat": 52.2297,
+    "lng": 21.0122
+  },
+  "Bohumil Hrabal": {
+    "bio": "Czech writer of Closely Watched Trains and I Served the King of England, comic and sorrowful books of talk. He spent much of his life in Prague and wrote the city's ordinary eccentrics.",
+    "placeName": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  "Jaroslav Hašek": {
+    "bio": "Czech novelist of The Good Soldier Švejk, the story of an apparently idiotic soldier who survives the Austro-Hungarian army by obeying it too well. The unfinished book is a comic epic of Prague and the war.",
+    "placeName": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378
+  },
+  "Imre Kertész": {
+    "bio": "Hungarian novelist of Fatelessness, based on his deportation as a teenager to Auschwitz and Buchenwald. The flat voice of the narrator refuses the comfort of a lesson.",
+    "placeName": "Budapest",
+    "lat": 47.4979,
+    "lng": 19.0402
+  },
+  "Sándor Márai": {
+    "bio": "Hungarian novelist of Embers, a late conversation between two old men about friendship and betrayal. He left Hungary in 1948 and died in exile in the United States.",
+    "placeName": "Budapest",
+    "lat": 47.4979,
+    "lng": 19.0402
+  },
+  "László Krasznahorkai": {
+    "bio": "Hungarian novelist of Satantango and The Melancholy of Resistance, written in very long sentences. His bleak, comic fiction has often been filmed by Béla Tarr.",
+    "placeName": "Budapest",
+    "lat": 47.4979,
+    "lng": 19.0402
+  },
+  "Péter Nádas": {
+    "bio": "Hungarian novelist of A Book of Memories and Parallel Stories, vast books of body, politics, and recollection. He is one of the central novelists of postwar Central Europe.",
+    "placeName": "Budapest",
+    "lat": 47.4979,
+    "lng": 19.0402
+  },
+  "Attila József": {
+    "bio": "Hungarian poet of a direct, left-wing lyric about poverty, mothers, and the mind under pressure. He died under a train in Budapest at thirty-two and is still among Hungary's most quoted poets.",
+    "placeName": "Budapest",
+    "lat": 47.4979,
+    "lng": 19.0402
+  },
+  "Ivo Andrić": {
+    "bio": "Yugoslav novelist of The Bridge on the Drina, a chronicle of a Bosnian town across centuries of empire. Born in Travnik, he later served as a diplomat and lived in Belgrade.",
+    "placeName": "Višegrad",
+    "lat": 43.7826,
+    "lng": 19.2922
+  },
+  "Danilo Kiš": {
+    "bio": "Yugoslav writer of A Tomb for Boris Davidovich and Hourglass, books of documentary-like fiction about Stalin's purges and a father's disappearance. He wrote in Serbo-Croatian from Belgrade and later Paris.",
+    "placeName": "Belgrade",
+    "lat": 44.7866,
+    "lng": 20.4489
+  },
+  "Meša Selimović": {
+    "bio": "Yugoslav novelist of Death and the Dervish, set in Ottoman Bosnia and narrated by a man destroyed by a brother's arrest. He is the major modern novelist of Sarajevo.",
+    "placeName": "Sarajevo",
+    "lat": 43.8563,
+    "lng": 18.4131
+  },
+  "Ismail Kadare": {
+    "bio": "Albanian novelist of Broken April and The General of the Dead Army. From Gjirokastër he wrote allegories of dictatorship and of the kanun, the old code of blood feud.",
+    "placeName": "Gjirokastër",
+    "lat": 40.0759,
+    "lng": 20.1389
+  },
+  "Nikos Kazantzakis": {
+    "bio": "Greek novelist of Zorba the Greek and The Last Temptation of Christ. Born in Heraklion, he wrote restless books about freedom, faith, and the appetite for life.",
+    "placeName": "Heraklion",
+    "lat": 35.3387,
+    "lng": 25.1442
+  },
+  "C. P. Cavafy": {
+    "bio": "Greek poet of Ithaca, Waiting for the Barbarians, and poems of Hellenistic Alexandria, where he lived as a civil servant. He published little and circulated poems privately.",
+    "placeName": "Alexandria",
+    "lat": 31.2001,
+    "lng": 29.9187
+  },
+  "Giorgos Seferis": {
+    "bio": "Greek poet of Mythistorema and a diplomat, influenced by Eliot and by the landscapes of a Greece marked by war and exile. He received the Nobel Prize in 1963.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Odysseas Elytis": {
+    "bio": "Greek poet of Axion Esti, a long poem that joins the Greek landscape and the occupation years to a liturgy of light. He is associated with the Aegean and with Athens.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Yannis Ritsos": {
+    "bio": "Greek poet of a very large body of work, including political poems and the dramatic monologue The Moonlight Sonata. He was imprisoned and internally exiled for his communist politics.",
+    "placeName": "Athens",
+    "lat": 37.9838,
+    "lng": 23.7275
+  },
+  "Kālidāsa": {
+    "bio": "Sanskrit poet and dramatist of The Recognition of Shakuntala and the lyric poem Meghaduta. Tradition places him at a classical Indian court, often associated with Ujjain.",
+    "placeName": "Ujjain",
+    "lat": 23.1765,
+    "lng": 75.7885
+  },
+  "Stephen Crane": {
+    "bio": "American writer of The Red Badge of Courage, a Civil War novel written by a young man who had not seen battle. He was also a journalist and a pioneer of terse American realism.",
+    "placeName": "New York",
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "Ben Jonson": {
+    "bio": "English playwright and poet of Volpone and The Alchemist, a contemporary and rival of Shakespeare. His comedies punish greed with a classical sense of form.",
+    "placeName": "London",
+    "lat": 51.5074,
+    "lng": -0.1278
+  },
+  "Catullus": {
+    "bio": "Roman poet of short, intimate poems of love, insult, and grief, many of them addressed to Lesbia. He brought a personal voice into Latin lyric in the late Republic.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Seneca the Younger": {
+    "bio": "Roman Stoic philosopher and tragedian, tutor and later victim of Nero. His essays teach composure in the face of death, and his plays dwell on rage and revenge.",
+    "placeName": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "Augustine of Hippo": {
+    "bio": "North African bishop and writer of the Confessions and The City of God. From Hippo, in what is now Algeria, he shaped Christian thought about memory, grace, and history.",
+    "placeName": "Annaba",
+    "lat": 36.9,
+    "lng": 7.7667
+  }
+}

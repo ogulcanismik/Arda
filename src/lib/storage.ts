@@ -1,3 +1,4 @@
+import rawAuthorProfiles from '../data/authorProfiles.json' with { type: 'json' }
 import rawExtraAuthors from '../data/extraAuthors.json' with { type: 'json' }
 import rawAssignments from '../data/traitAssignments.json' with { type: 'json' }
 import rawKnowledge from '../data/knowledgeTraits.json' with { type: 'json' }
@@ -11,6 +12,9 @@ import { normalizeTraitIds } from './traits.ts'
 const STORAGE_KEY = 'arda.figures.v1'
 const traitAssignments = rawAssignments as Record<string, string[]>
 const knowledgeTraits = rawKnowledge as Record<string, string[]>
+
+type AuthorProfile = { bio: string; placeName: string; lat: number; lng: number }
+const authorProfiles = rawAuthorProfiles as Record<string, AuthorProfile>
 
 export const seedData: Dataset = rawSeed
 
@@ -56,9 +60,21 @@ export function appendExtraAuthors(figures: HistoricalFigure[]): HistoricalFigur
   return next
 }
 
+/** Fills a blank biography or an empty map pin from the authored profiles. A biography or place already stored is left alone. */
+export function withAuthorProfile(figure: HistoricalFigure): HistoricalFigure {
+  const profile = authorProfiles[figure.name]
+  if (!profile) return figure
+  const bio = figure.bio.trim() ? figure.bio : profile.bio
+  const locations = figure.locations.length
+    ? figure.locations
+    : [{ placeName: profile.placeName, lat: profile.lat, lng: profile.lng }]
+  if (bio === figure.bio && locations === figure.locations) return figure
+  return { ...figure, bio, locations }
+}
+
 export function cloneSeed(): Dataset {
   const data = JSON.parse(JSON.stringify(rawSeed)) as Dataset
-  data.figures = appendExtraAuthors(data.figures).map(withAssignedTraits)
+  data.figures = appendExtraAuthors(data.figures).map(withAuthorProfile).map(withAssignedTraits)
   return data
 }
 
@@ -236,8 +252,12 @@ function enrichFromCatalog(figure: HistoricalFigure, catalog: HistoricalFigure |
   if (!catalog) return base
   const influencedBy = base.influencedBy?.length ? base.influencedBy : catalog.influencedBy
   const influenced = base.influenced?.length ? base.influenced : catalog.influenced
+  const bio = base.bio.trim() ? base.bio : catalog.bio
+  const locations = base.locations.length ? base.locations : catalog.locations
   return {
     ...base,
+    bio,
+    locations,
     ...(base.wikidataId || !catalog.wikidataId ? {} : { wikidataId: catalog.wikidataId }),
     ...(influencedBy?.length ? { influencedBy } : {}),
     ...(influenced?.length ? { influenced } : {}),
