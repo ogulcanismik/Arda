@@ -110,6 +110,7 @@ function MapCamera({
 export function MapView({
   pins,
   circles,
+  focusId,
   work,
   drawerOpen,
   flyToken,
@@ -117,10 +118,11 @@ export function MapView({
   onSelect,
   onSelectCircle,
   onHover,
-  onCircleHover,
+  onLinkHover,
 }: {
   pins: FigurePin[]
   circles: InfluenceMarker[]
+  focusId: string | null
   work: Point | null
   drawerOpen: boolean
   flyToken: number
@@ -128,7 +130,7 @@ export function MapView({
   onSelect: (id: string) => void
   onSelectCircle: (id: string) => void
   onHover: (id: string | null) => void
-  onCircleHover: () => void
+  onLinkHover: () => void
 }) {
   const placed = useMemo(() => {
     const shifted = offsetCoincidentPoints(pins.map((pin) => ({ id: pin.id, lat: pin.lat, lng: pin.lng })))
@@ -142,6 +144,9 @@ export function MapView({
   const selected = placed.find((pin) => pin.selected) ?? null
   const selectedPoint = selected ? { lat: selected.lat, lng: selected.lng } : null
   const workPoint = work ? separateWork(selectedPoint, work) : null
+  const focus = placed.find((pin) => pin.id === focusId) ?? null
+  const linked = new Map(circles.map((circle) => [circle.id, circle]))
+  const showLinks = focus != null && circles.length > 0
 
   return (
     <MapContainer center={[50, 10]} zoom={4} maxZoom={16} className="h-full w-full" scrollWheelZoom>
@@ -150,42 +155,74 @@ export function MapView({
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
         maxZoom={16}
       />
-      {circles.map((circle) => {
-        const inspiredBy = circle.role === 'inspiredBy'
+      {showLinks &&
+        circles.map((circle) => {
+          if (!focus) return null
+          const pin = placed.find((item) => item.id === circle.id)
+          const end = pin ?? circle
+          const mentor = circle.role === 'inspiredBy'
+          return (
+            <Polyline
+              key={`link-${circle.role}-${circle.id}`}
+              positions={[
+                [focus.lat, focus.lng],
+                [end.lat, end.lng],
+              ]}
+              pathOptions={{
+                color: mentor ? '#0f766e' : '#78716c',
+                weight: mentor ? 2.5 : 1.75,
+                opacity: 0.9,
+              }}
+              eventHandlers={{
+                click: () => onSelectCircle(circle.id),
+                mouseover: () => onLinkHover(),
+              }}
+            >
+              <Tooltip>{mentor ? `${circle.name} inspired this person` : `This person inspired ${circle.name}`}</Tooltip>
+            </Polyline>
+          )
+        })}
+      {placed.map((pin) => {
+        const related = showLinks && (pin.id === focus.id || linked.has(pin.id))
+        const faded = showLinks && !related
         return (
-          <CircleMarker
-            key={`${circle.role}-${circle.id}`}
-            center={[circle.lat, circle.lng]}
-            radius={inspiredBy ? 26 : 8}
-            pathOptions={{
-              color: '#fffaf3',
-              weight: inspiredBy ? 3 : 2,
-              fillColor: inspiredBy ? '#0f766e' : '#78716c',
-              fillOpacity: 0.92,
-            }}
+          <Marker
+            key={pin.id}
+            position={[pin.lat, pin.lng]}
+            icon={pinIcon(pin)}
+            title={pin.name}
+            opacity={faded ? 0.18 : 1}
+            zIndexOffset={pin.selected ? 800 : related ? 500 : 0}
             eventHandlers={{
-              click: () => onSelectCircle(circle.id),
-              mouseover: () => onCircleHover(),
+              click: () => onSelect(pin.id),
+              mouseover: () => onHover(pin.id),
+              mouseout: () => onHover(null),
             }}
-          >
-            <Tooltip>{circle.name}</Tooltip>
-          </CircleMarker>
+          />
         )
       })}
-      {placed.map((pin) => (
-        <Marker
-          key={pin.id}
-          position={[pin.lat, pin.lng]}
-          icon={pinIcon(pin)}
-          title={pin.name}
-          zIndexOffset={pin.selected ? 800 : 0}
-          eventHandlers={{
-            click: () => onSelect(pin.id),
-            mouseover: () => onHover(pin.id),
-            mouseout: () => onHover(null),
-          }}
-        />
-      ))}
+      {showLinks &&
+        circles
+          .filter((circle) => !placed.some((pin) => pin.id === circle.id))
+          .map((circle) => (
+            <CircleMarker
+              key={`node-${circle.role}-${circle.id}`}
+              center={[circle.lat, circle.lng]}
+              radius={7}
+              pathOptions={{
+                color: '#fffaf3',
+                weight: 2,
+                fillColor: circle.role === 'inspiredBy' ? '#0f766e' : '#78716c',
+                fillOpacity: 1,
+              }}
+              eventHandlers={{
+                click: () => onSelectCircle(circle.id),
+                mouseover: () => onLinkHover(),
+              }}
+            >
+              <Tooltip>{circle.name}</Tooltip>
+            </CircleMarker>
+          ))}
       {workPoint && (
         <Marker position={[workPoint.lat, workPoint.lng]} icon={workIcon} interactive={false} zIndexOffset={900} />
       )}

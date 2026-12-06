@@ -21,7 +21,7 @@ interface FiguresContextValue {
   year: number
   yearMin: number
   yearMax: number
-  categoryFilter: string
+  enabledCategoryIds: string[]
   traitFilter: string
   selectedFigureId: string | null
   selectedWorkId: string | null
@@ -29,7 +29,8 @@ interface FiguresContextValue {
   setTab: (tab: TabId) => void
   setYear: (year: number) => void
   stepYear: (delta: number) => void
-  setCategoryFilter: (id: string) => void
+  toggleCategory: (id: string) => void
+  showCategory: (id: string) => void
   setTraitFilter: (id: string) => void
   selectFigure: (id: string | null) => void
   selectWork: (figureId: string, workId: string) => void
@@ -69,7 +70,7 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
   const [categories, setCategories] = useState<Category[]>(initial.categories)
   const [figures, setFigures] = useState<HistoricalFigure[]>(initial.figures)
   const [tab, setTabState] = useState<TabId>(readTab)
-  const [categoryFilter, setCategoryFilterState] = useState('all')
+  const [hiddenCategoryIds, setHiddenCategoryIds] = useState<string[]>([])
   const [traitFilter, setTraitFilter] = useState('all')
   const [selectedFigureId, setSelectedFigureId] = useState<string | null>(null)
   const [selectedWorkId, setSelectedWorkId] = useState<string | null>(null)
@@ -116,12 +117,30 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
 
   const clearReviewRequest = useCallback(() => setReviewRequest(null), [])
 
-  const setCategoryFilter = useCallback((id: string) => {
-    setCategoryFilterState(id)
-    setTraitFilter((current) => {
-      if (current === 'all' || id === 'all') return current
-      return traitAppliesToCategory(current, id) ? current : 'all'
-    })
+  const enabledCategoryIds = useMemo(
+    () => categories.map((category) => category.id).filter((id) => !hiddenCategoryIds.includes(id)),
+    [categories, hiddenCategoryIds],
+  )
+
+  const toggleCategory = useCallback(
+    (id: string) => {
+      setHiddenCategoryIds((current) => {
+        const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+        setTraitFilter((trait) => {
+          if (trait === 'all') return trait
+          const applies = categories.some(
+            (category) => !next.includes(category.id) && traitAppliesToCategory(trait, category.id),
+          )
+          return applies ? trait : 'all'
+        })
+        return next
+      })
+    },
+    [categories],
+  )
+
+  const showCategory = useCallback((id: string) => {
+    setHiddenCategoryIds((current) => (current.includes(id) ? current.filter((item) => item !== id) : current))
   }, [])
 
   const setYear = useCallback(
@@ -198,7 +217,7 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     setYearState(busiestYear(data.figures, nextBounds.min, nextBounds.max))
     setSelectedFigureId(null)
     setSelectedWorkId(null)
-    setCategoryFilterState('all')
+    setHiddenCategoryIds([])
     setTraitFilter('all')
   }, [])
 
@@ -217,15 +236,17 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     (id: string, known?: HistoricalFigure) => {
       const figure = figures.find((item) => item.id === id) ?? (known?.id === id ? known : undefined)
       if (!figure) return
-      setCategoryFilterState('all')
-      setTraitFilter('all')
+      showCategory(figure.categoryId)
+      setTraitFilter((current) =>
+        current !== 'all' && !(figure.traitIds ?? []).includes(current) ? 'all' : current,
+      )
       setYear(bestYearForFigure(figure, calendarYear()))
       setSelectedFigureId(id)
       setSelectedWorkId(null)
       setFlyToken((token) => token + 1)
       setTab('explore')
     },
-    [figures, setTab, setYear],
+    [figures, setTab, setYear, showCategory],
   )
 
   const findByName = useCallback(
@@ -240,7 +261,7 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     year,
     yearMin: bounds.min,
     yearMax: bounds.max,
-    categoryFilter,
+    enabledCategoryIds,
     traitFilter,
     selectedFigureId,
     selectedWorkId,
@@ -248,7 +269,8 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     setTab,
     setYear,
     stepYear,
-    setCategoryFilter,
+    toggleCategory,
+    showCategory,
     setTraitFilter,
     selectFigure,
     selectWork,

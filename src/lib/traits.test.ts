@@ -31,8 +31,8 @@ describe('trait ids', () => {
       person({ id: 'other', name: 'Other', traitIds: ['modernism'], birthYear: 1880, deathYear: 1940 }),
     ]
     expect(
-      filterFigures(figures, { year: 1920, categoryId: 'author', traitId: 'feminism', search: '' }).map((item) => item.id),
+      filterFigures(figures, { year: 1920, categoryIds: ['author'], traitId: 'feminism', search: '' }).map((item) => item.id),
     ).toEqual(['woolf'])
-    expect(traitsInLibrary('author', figures).map((trait) => trait.id)).toEqual(['modernism', 'feminism'])
+    expect(traitsInLibrary(['author'], figures).map((trait) => trait.id)).toEqual(['modernism', 'feminism'])
   })
 })

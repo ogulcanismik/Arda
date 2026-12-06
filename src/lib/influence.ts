@@ -8,12 +8,9 @@ const QID = /^Q[1-9]\d*$/
 export function isInfluenceLink(value: unknown): value is InfluenceLink {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
   const link = value as Record<string, unknown>
-  return (
-    typeof link.name === 'string' &&
-    link.name.length > 0 &&
-    typeof link.wikidataId === 'string' &&
-    QID.test(link.wikidataId)
-  )
+  if (typeof link.name !== 'string' || link.name.length === 0) return false
+  if (link.wikidataId == null) return true
+  return typeof link.wikidataId === 'string' && QID.test(link.wikidataId)
 }
 
 /** Undefined when the field is absent. Null when the value is not a list of links. */
@@ -54,7 +51,8 @@ function resolveLink(
   byQid: ReadonlyMap<string, HistoricalFigure>,
   byName: ReadonlyMap<string, HistoricalFigure>,
 ): HistoricalFigure | undefined {
-  return byQid.get(link.wikidataId) ?? byName.get(link.name.trim().toLocaleLowerCase())
+  const byId = link.wikidataId ? byQid.get(link.wikidataId) : undefined
+  return byId ?? byName.get(link.name.trim().toLocaleLowerCase())
 }
 
 /**

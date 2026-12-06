@@ -2,20 +2,20 @@ import { getCategoryIcon } from '../../lib/icons.tsx'
 import { useFigures } from '../../context/FiguresContext.tsx'
 
 export function CategoryPills() {
-  const { categories, categoryFilter, setCategoryFilter } = useFigures()
-  const options = [{ id: 'all', name: 'All', color: '#0f766e', icon: '' }, ...categories]
+  const { categories, enabledCategoryIds, toggleCategory } = useFigures()
+  const enabled = new Set(enabledCategoryIds)
 
   return (
-    <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label="Categories">
-      {options.map((option) => {
-        const active = categoryFilter === option.id
+    <div className="flex flex-wrap gap-1.5" role="toolbar" aria-label="Person kinds">
+      {categories.map((option) => {
+        const active = enabled.has(option.id)
         const Icon = option.icon ? getCategoryIcon(option.icon) : null
         return (
           <button
             key={option.id}
             type="button"
             aria-pressed={active}
-            onClick={() => setCategoryFilter(option.id)}
+            onClick={() => toggleCategory(option.id)}
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition ${
               active
                 ? 'border-stone-800 bg-stone-800 text-[#fffaf3]'

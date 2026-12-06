@@ -26,7 +26,7 @@ const leaders = ['leader']
 const musicians = ['musician', 'performer']
 
 export const TRAITS: TraitDefinition[] = [
-  { id: 'renaissance', name: 'Renaissance', categoryIds: painters, via: 'movement', qids: [
+  { id: 'renaissance', name: 'Renaissance', categoryIds: [...painters, ...authors, ...composers], via: 'movement', qids: [
     { id: 'Q4692', label: 'Renaissance' },
     { id: 'Q1404472', label: 'Italian Renaissance' },
   ]},
@@ -71,7 +71,7 @@ export const TRAITS: TraitDefinition[] = [
   ]},
   { id: 'existentialism', name: 'Existentialism', categoryIds: [...philosophers, ...authors], via: 'movement', qids: [{ id: 'Q38066', label: 'existentialism' }] },
   { id: 'phenomenology', name: 'Phenomenology', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q179235', label: 'phenomenology' }] },
-  { id: 'stoicism', name: 'Stoicism', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q48235', label: 'Stoicism' }] },
+  { id: 'stoicism', name: 'Stoicism', categoryIds: [...philosophers, ...authors], via: 'movement', qids: [{ id: 'Q48235', label: 'Stoicism' }] },
   { id: 'empiricism', name: 'Empiricism', categoryIds: [...philosophers, 'scientist'], via: 'movement', qids: [{ id: 'Q83368', label: 'empiricism' }] },
   { id: 'rationalism', name: 'Rationalism', categoryIds: [...philosophers, 'scientist'], via: 'movement', qids: [{ id: 'Q483024', label: 'rationalism' }] },
   { id: 'idealism', name: 'Idealism', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q33442', label: 'idealism' }] },
@@ -89,7 +89,7 @@ export const TRAITS: TraitDefinition[] = [
   { id: 'utilitarianism', name: 'Utilitarianism', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q160590', label: 'utilitarianism' }] },
   { id: 'pragmatism', name: 'Pragmatism', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q126692', label: 'pragmatism' }] },
   { id: 'nihilism', name: 'Nihilism', categoryIds: [...philosophers, ...authors], via: 'movement', qids: [{ id: 'Q80968', label: 'nihilism' }] },
-  { id: 'platonism', name: 'Platonism', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q193589', label: 'Platonism' }] },
+  { id: 'platonism', name: 'Platonism', categoryIds: [...philosophers, ...authors], via: 'movement', qids: [{ id: 'Q193589', label: 'Platonism' }] },
   { id: 'aristotelianism', name: 'Aristotelianism', categoryIds: philosophers, via: 'movement', qids: [{ id: 'Q263307', label: 'aristotelianism' }] },
   { id: 'confucianism', name: 'Confucianism', categoryIds: [...philosophers, 'scholar'], via: 'movement', qids: [{ id: 'Q9581', label: 'Confucianism' }] },
   { id: 'scholasticism', name: 'Scholasticism', categoryIds: [...philosophers, 'scholar'], via: 'movement', qids: [{ id: 'Q41679', label: 'scholasticism' }] },
@@ -103,16 +103,16 @@ export const TRAITS: TraitDefinition[] = [
   { id: 'critical-theory', name: 'Frankfurt School', categoryIds: [...philosophers, 'scholar'], via: 'movement', qids: [{ id: 'Q151843', label: 'Frankfurt School' }] },
   { id: 'enlightenment', name: 'Enlightenment', categoryIds: [...philosophers, ...authors, ...composers, 'scientist', ...leaders], via: 'movement', qids: [{ id: 'Q12539', label: 'Enlightenment' }] },
   { id: 'structuralism', name: 'Structuralism', categoryIds: [...philosophers, 'scholar'], via: 'movement', qids: [{ id: 'Q2236965', label: 'structuralism' }] },
-  { id: 'psychoanalysis', name: 'Psychoanalysis', categoryIds: [...philosophers, 'scholar'], via: 'movement', qids: [{ id: 'Q41630', label: 'psychoanalysis' }] },
+  { id: 'psychoanalysis', name: 'Psychoanalysis', categoryIds: [...philosophers, ...painters, ...authors, 'scientist', 'scholar'], via: 'movement', qids: [{ id: 'Q41630', label: 'psychoanalysis' }] },
   { id: 'dictator', name: 'Dictator', categoryIds: leaders, via: 'role', qids: [
     { id: 'Q183318', label: 'dictator' },
     { id: 'Q132656217', label: 'dictator' },
   ]},
-  { id: 'fascism', name: 'Fascism', categoryIds: leaders, via: 'movement', qids: [
+  { id: 'fascism', name: 'Fascism', categoryIds: [...leaders, ...authors, ...composers], via: 'movement', qids: [
     { id: 'Q6223', label: 'fascism' },
     { id: 'Q7310', label: 'Nazism' },
   ]},
-  { id: 'communism', name: 'Communism', categoryIds: [...leaders, ...philosophers], via: 'movement', qids: [{ id: 'Q6186', label: 'communism' }] },
+  { id: 'communism', name: 'Communism', categoryIds: [...leaders, ...philosophers, ...authors, ...painters], via: 'movement', qids: [{ id: 'Q6186', label: 'communism' }] },
   { id: 'socialism', name: 'Socialism', categoryIds: [...leaders, ...philosophers, ...authors], via: 'movement', qids: [{ id: 'Q7272', label: 'socialism' }] },
   { id: 'liberalism', name: 'Liberalism', categoryIds: [...leaders, ...philosophers], via: 'movement', qids: [{ id: 'Q6216', label: 'liberalism' }] },
   { id: 'conservatism', name: 'Conservatism', categoryIds: leaders, via: 'movement', qids: [{ id: 'Q7169', label: 'conservatism' }] },
@@ -121,16 +121,43 @@ export const TRAITS: TraitDefinition[] = [
   { id: 'classical-period', name: 'Classical period', categoryIds: composers, via: 'movement', qids: [{ id: 'Q17723', label: 'Classical period' }] },
   { id: 'serialism', name: 'Serialism', categoryIds: composers, via: 'movement', qids: [{ id: 'Q507246', label: 'serialism' }] },
   { id: 'jazz', name: 'Jazz', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q8341', label: 'jazz' }] },
-  { id: 'blues', name: 'Blues', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q9759', label: 'blues' }] },
-  { id: 'rock', name: 'Rock', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q11399', label: 'rock music' }] },
-  { id: 'hip-hop', name: 'Hip hop', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q11401', label: 'hip-hop' }] },
+  { id: 'blues', name: 'Blues', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q9759', label: 'blues' }] },
+  { id: 'rock', name: 'Rock', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q11399', label: 'rock music' }] },
+  { id: 'hip-hop', name: 'Hip hop', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q11401', label: 'hip-hop' }] },
   { id: 'opera', name: 'Opera', categoryIds: [...composers, 'performer'], via: 'movement', qids: [{ id: 'Q1344', label: 'opera' }] },
-  { id: 'folk', name: 'Folk', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q43343', label: 'folk music' }] },
-  { id: 'electronic', name: 'Electronic', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q9778', label: 'electronic music' }] },
-  { id: 'pop', name: 'Pop', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q37073', label: 'pop music' }] },
-  { id: 'punk', name: 'Punk', categoryIds: musicians, via: 'movement', qids: [{ id: 'Q7260376', label: 'punk' }] },
+  { id: 'folk', name: 'Folk', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q43343', label: 'folk music' }] },
+  { id: 'electronic', name: 'Electronic', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q9778', label: 'electronic music' }] },
+  { id: 'pop', name: 'Pop', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q37073', label: 'pop music' }] },
+  { id: 'punk', name: 'Punk', categoryIds: [...musicians, ...composers], via: 'movement', qids: [{ id: 'Q7260376', label: 'punk' }] },
   { id: 'french-new-wave', name: 'French New Wave', categoryIds: ['performer'], via: 'movement', qids: [{ id: 'Q193541', label: 'French New Wave' }] },
   { id: 'neorealism', name: 'Neorealism', categoryIds: ['performer'], via: 'movement', qids: [{ id: 'Q167776', label: 'Italian neorealism' }] },
+  { id: 'classical-antiquity', name: 'Classical antiquity', categoryIds: [...authors, ...philosophers, ...painters, 'scientist'], via: 'movement', qids: [] },
+  { id: 'elizabethan', name: 'Elizabethan', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'gothic', name: 'Gothic', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'science-fiction', name: 'Science fiction', categoryIds: authors, via: 'movement', qids: [{ id: 'Q24925', label: 'science fiction' }] },
+  { id: 'fantasy', name: 'Fantasy', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'dystopia', name: 'Dystopia', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'detective-fiction', name: 'Detective fiction', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'childrens-literature', name: "Children's literature", categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'postcolonial', name: 'Postcolonial', categoryIds: [...authors, ...philosophers], via: 'movement', qids: [] },
+  { id: 'negritude', name: 'Négritude', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'persian-classical', name: 'Classical Persian', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'tang-poetry', name: 'Tang poetry', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'holocaust-literature', name: 'Holocaust literature', categoryIds: authors, via: 'movement', qids: [] },
+  { id: 'pointillism', name: 'Pointillism', categoryIds: painters, via: 'movement', qids: [] },
+  { id: 'pacifism', name: 'Pacifism', categoryIds: [...philosophers, ...authors], via: 'movement', qids: [] },
+  { id: 'skepticism', name: 'Skepticism', categoryIds: [...philosophers, ...authors], via: 'movement', qids: [] },
+  { id: 'physics', name: 'Physics', categoryIds: ['scientist', ...philosophers], via: 'movement', qids: [{ id: 'Q413', label: 'physics' }] },
+  { id: 'chemistry', name: 'Chemistry', categoryIds: ['scientist'], via: 'movement', qids: [{ id: 'Q2329', label: 'chemistry' }] },
+  { id: 'mathematics', name: 'Mathematics', categoryIds: ['scientist', ...philosophers], via: 'movement', qids: [{ id: 'Q395', label: 'mathematics' }] },
+  { id: 'astronomy', name: 'Astronomy', categoryIds: ['scientist', ...philosophers], via: 'movement', qids: [{ id: 'Q333', label: 'astronomy' }] },
+  { id: 'biology', name: 'Biology', categoryIds: ['scientist'], via: 'movement', qids: [{ id: 'Q420', label: 'biology' }] },
+  { id: 'medicine', name: 'Medicine', categoryIds: ['scientist'], via: 'movement', qids: [{ id: 'Q11190', label: 'medicine' }] },
+  { id: 'computer-science', name: 'Computer science', categoryIds: ['scientist'], via: 'movement', qids: [{ id: 'Q21198', label: 'computer science' }] },
+  { id: 'geology', name: 'Geology', categoryIds: ['scientist'], via: 'movement', qids: [] },
+  { id: 'reggae', name: 'Reggae', categoryIds: [...musicians, ...composers], via: 'movement', qids: [] },
+  { id: 'soul', name: 'Soul', categoryIds: [...musicians, ...composers], via: 'movement', qids: [] },
+  { id: 'country', name: 'Country', categoryIds: [...musicians, ...composers], via: 'movement', qids: [] },
 ]
 
 const byId = new Map(TRAITS.map((trait) => [trait.id, trait]))
@@ -182,16 +209,17 @@ export function traitIdsFromStatements(statements: TraitStatement[]): string[] {
 }
 
 export function traitsInLibrary(
-  categoryId: string,
+  categoryIds: readonly string[],
   figures: { categoryId: string; traitIds?: string[] }[],
 ): TraitDefinition[] {
+  const allowed = new Set(categoryIds)
   const used = new Set<string>()
   for (const figure of figures) {
-    if (categoryId !== 'all' && figure.categoryId !== categoryId) continue
+    if (!allowed.has(figure.categoryId)) continue
     for (const id of figure.traitIds ?? []) used.add(id)
   }
   return TRAITS.filter(
-    (trait) => used.has(trait.id) && (categoryId === 'all' || trait.categoryIds.includes(categoryId)),
+    (trait) => used.has(trait.id) && trait.categoryIds.some((id) => allowed.has(id)),
   )
 }
 

@@ -2,8 +2,8 @@ import { traitsInLibrary } from '../../lib/traits.ts'
 import { useFigures } from '../../context/FiguresContext.tsx'
 
 export function TraitPills() {
-  const { figures, categoryFilter, traitFilter, setTraitFilter } = useFigures()
-  const traits = traitsInLibrary(categoryFilter, figures)
+  const { figures, enabledCategoryIds, traitFilter, setTraitFilter } = useFigures()
+  const traits = traitsInLibrary(enabledCategoryIds, figures)
   if (traits.length === 0) return null
 
   const options = [{ id: 'all', name: 'All traits' }, ...traits.map((trait) => ({ id: trait.id, name: trait.name }))]

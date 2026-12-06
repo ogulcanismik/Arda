@@ -24,7 +24,9 @@ function cleanInfluence(links: InfluenceLink[] | undefined): InfluenceLink[] | u
   if (!links?.length) return undefined
   const cleaned = links
     .filter((link) => isInfluenceLink(link))
-    .map((link) => ({ name: link.name.trim(), wikidataId: link.wikidataId }))
+    .map((link) =>
+      link.wikidataId ? { name: link.name.trim(), wikidataId: link.wikidataId } : { name: link.name.trim() },
+    )
   return cleaned.length > 0 ? cleaned : undefined
 }
 

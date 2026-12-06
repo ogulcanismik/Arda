@@ -46,6 +46,16 @@ describe('influence markers', () => {
     ])
   })
 
+  it('follows a link that names a person and has no Wikidata id', () => {
+    const homer = person({ id: 'homer', name: 'Homer', locations: [{ placeName: 'Izmir', lat: 38.4, lng: 27.1 }] })
+    const virgil = person({
+      id: 'virgil',
+      name: 'Virgil',
+      influencedBy: [{ name: 'Homer' }],
+    })
+    expect(influenceMarkers(virgil, [homer, virgil],  -40).map((marker) => marker.name)).toEqual(['Homer'])
+  })
+
   it('skips a linked person who is not alive on the map and has no coordinate', () => {
     const unplaced = person({
       id: 'ghost',
@@ -66,9 +76,10 @@ describe('explore filter', () => {
   const figures = [mentor, focus, student]
 
   it('keeps people alive in the year whose name and category match', () => {
-    expect(filterFigures(figures, { year: 1860, categoryId: 'author', search: 'stu' }).map((item) => item.id)).toEqual([
+    expect(filterFigures(figures, { year: 1860, categoryIds: ['author'], search: 'stu' }).map((item) => item.id)).toEqual([
       'student',
     ])
-    expect(filterFigures(figures, { year: 1700, categoryId: 'all', search: '' })).toEqual([])
+    expect(filterFigures(figures, { year: 1860, categoryIds: ['painter'], search: '' })).toEqual([])
+    expect(filterFigures(figures, { year: 1700, categoryIds: ['author'], search: '' })).toEqual([])
   })
 })

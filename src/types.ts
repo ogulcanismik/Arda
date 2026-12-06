@@ -21,7 +21,8 @@ export interface RelatedPerson {
 /** A person in this dataset. influencedBy: they inspired this figure. influenced: this figure inspired them. */
 export interface InfluenceLink {
   name: string
-  wikidataId: string
+  /** Set when the person is known in Wikidata. A link can still be followed by name. */
+  wikidataId?: string
 }
 
 export interface Work {

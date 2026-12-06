@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { useState } from 'react'
 import { useFigures } from '../../context/FiguresContext.tsx'
-import { formatLifespan, formatYearSpan, initials } from '../../lib/format.ts'
+import { formatLifespan, formatYearSpan, initials, namesMatch } from '../../lib/format.ts'
 import { getCategoryIcon } from '../../lib/icons.tsx'
 import { traitById } from '../../lib/traits.ts'
 import { locationAtYear } from '../../lib/timeline.ts'
@@ -17,9 +17,11 @@ function InfluenceNames({ title, links }: { title: string; links?: InfluenceLink
       <h3 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-stone-700">
         {links.map((link, index) => {
-          const match = figures.find((item) => item.wikidataId === link.wikidataId)
+          const match =
+            (link.wikidataId ? figures.find((item) => item.wikidataId === link.wikidataId) : undefined) ??
+            figures.find((item) => namesMatch(item.name, link.name))
           return (
-            <span key={link.wikidataId}>
+            <span key={link.wikidataId ?? link.name}>
               {index > 0 ? ', ' : null}
               {match ? (
                 <button

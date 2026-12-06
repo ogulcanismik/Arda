@@ -14,13 +14,13 @@ export function ExploreView({ active }: { active: boolean }) {
     figures,
     categories,
     year,
-    categoryFilter,
+    enabledCategoryIds,
     traitFilter,
     selectedFigureId,
     selectedWorkId,
     flyToken,
     selectFigure,
-    setCategoryFilter,
+    showCategory,
     setTraitFilter,
   } = useFigures()
   const [search, setSearch] = useState('')
@@ -37,12 +37,12 @@ export function ExploreView({ active }: { active: boolean }) {
   }
 
   const alive = useMemo(
-    () => filterFigures(figures, { year, categoryId: categoryFilter, traitId: traitFilter, search: '' }),
-    [figures, year, categoryFilter, traitFilter],
+    () => filterFigures(figures, { year, categoryIds: enabledCategoryIds, traitId: traitFilter, search: '' }),
+    [figures, year, enabledCategoryIds, traitFilter],
   )
   const visible = useMemo(
-    () => filterFigures(figures, { year, categoryId: categoryFilter, traitId: traitFilter, search }),
-    [figures, year, categoryFilter, traitFilter, search],
+    () => filterFigures(figures, { year, categoryIds: enabledCategoryIds, traitId: traitFilter, search }),
+    [figures, year, enabledCategoryIds, traitFilter, search],
   )
 
   const pins = useMemo(() => {
@@ -90,7 +90,7 @@ export function ExploreView({ active }: { active: boolean }) {
   function selectFromCircle(id: string) {
     const figure = figures.find((item) => item.id === id)
     if (!figure) return
-    if (categoryFilter !== 'all' && figure.categoryId !== categoryFilter) setCategoryFilter('all')
+    if (!enabledCategoryIds.includes(figure.categoryId)) showCategory(figure.categoryId)
     if (traitFilter !== 'all' && !(figure.traitIds ?? []).includes(traitFilter)) setTraitFilter('all')
     if (search.trim() && !figure.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())) setSearch('')
     selectFigure(id)
@@ -126,6 +126,7 @@ export function ExploreView({ active }: { active: boolean }) {
           <MapView
             pins={pins}
             circles={circles}
+            focusId={focusId}
             work={workPoint}
             drawerOpen={selected != null}
             flyToken={flyToken}
@@ -133,19 +134,19 @@ export function ExploreView({ active }: { active: boolean }) {
             onSelect={selectFigure}
             onSelectCircle={selectFromCircle}
             onHover={hoverPerson}
-            onCircleHover={() => hoverPerson(focusId)}
+            onLinkHover={() => hoverPerson(focusId)}
           />
           {circles.length > 0 && (
             <p className="pointer-events-none absolute bottom-8 left-3 z-[500] rounded-full bg-white/95 px-3 py-1.5 text-xs text-stone-600 shadow">
-              <span className="mr-2 inline-block h-3 w-3 rounded-full bg-teal-800 align-middle" />
+              <span className="mr-2 inline-block h-0.5 w-5 bg-teal-800 align-middle" />
               Inspired this person
-              <span className="mr-2 ml-3 inline-block h-2 w-2 rounded-full bg-stone-500 align-middle" />
+              <span className="mr-2 ml-3 inline-block h-px w-5 bg-stone-500 align-middle" />
               This person inspired
             </p>
           )}
           {visible.length === 0 && (
             <p className="pointer-events-none absolute top-4 left-1/2 z-[500] -translate-x-1/2 rounded-full bg-white/95 px-3 py-1.5 text-sm text-stone-600 shadow">
-              {search.trim() || categoryFilter !== 'all' || traitFilter !== 'all'
+              {search.trim() || enabledCategoryIds.length !== categories.length || traitFilter !== 'all'
                 ? `No one matches this filter in ${year}.`
                 : `No one in the library is on the map in ${year}.`}
             </p>

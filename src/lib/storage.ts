@@ -1,17 +1,21 @@
 import rawAuthorProfiles from '../data/authorProfiles.json' with { type: 'json' }
+import rawKnowledgeInfluence from '../data/knowledgeInfluence.json' with { type: 'json' }
 import rawExtraAuthors from '../data/extraAuthors.json' with { type: 'json' }
 import rawAssignments from '../data/traitAssignments.json' with { type: 'json' }
+import rawKnowledgeTags from '../data/knowledgeTags.json' with { type: 'json' }
 import rawKnowledge from '../data/knowledgeTraits.json' with { type: 'json' }
 import rawLegacy from '../data/legacySix.json' with { type: 'json' }
 import rawSeed from '../data/seedData.json' with { type: 'json' }
-import type { Category, Dataset, FigureLocation, HistoricalFigure, RelatedPerson, Work } from '../types.ts'
+import type { Category, Dataset, FigureLocation, HistoricalFigure, InfluenceLink, RelatedPerson, Work } from '../types.ts'
 import { namesMatch } from './format.ts'
 import { isInfluenceLink } from './influence.ts'
+import { applyKnowledgeInfluence } from './knowledgeInfluence.ts'
 import { normalizeTraitIds } from './traits.ts'
 
 const STORAGE_KEY = 'arda.figures.v1'
 const traitAssignments = rawAssignments as Record<string, string[]>
 const knowledgeTraits = rawKnowledge as Record<string, string[]>
+const knowledgeTags = rawKnowledgeTags as Record<string, string[]>
 
 type AuthorProfile = { bio: string; placeName: string; lat: number; lng: number }
 const authorProfiles = rawAuthorProfiles as Record<string, AuthorProfile>
@@ -74,21 +78,26 @@ export function withAuthorProfile(figure: HistoricalFigure): HistoricalFigure {
 
 export function cloneSeed(): Dataset {
   const data = JSON.parse(JSON.stringify(rawSeed)) as Dataset
-  data.figures = appendExtraAuthors(data.figures).map(withAuthorProfile).map(withAssignedTraits)
+  data.figures = applyKnowledgeInfluence(
+    appendExtraAuthors(data.figures).map(withAuthorProfile),
+    rawKnowledgeInfluence as Record<string, string[]>,
+  ).map(withAssignedTraits)
   return data
 }
 
 function withAssignedTraits(figure: HistoricalFigure): HistoricalFigure {
-  if (figure.traitIds != null) {
-    const traitIds = normalizeTraitIds(figure.traitIds) ?? []
-    return { ...figure, traitIds }
+  let base: string[] = []
+  if (figure.traitIds != null) base = figure.traitIds
+  else if (figure.wikidataId) {
+    const source = Object.prototype.hasOwnProperty.call(knowledgeTraits, figure.wikidataId)
+      ? knowledgeTraits[figure.wikidataId]
+      : traitAssignments[figure.wikidataId]
+    base = source ?? []
   }
-  if (!figure.wikidataId) return figure
-  const source = Object.prototype.hasOwnProperty.call(knowledgeTraits, figure.wikidataId)
-    ? knowledgeTraits[figure.wikidataId]
-    : traitAssignments[figure.wikidataId]
-  const assigned = normalizeTraitIds(source)
-  return assigned ? { ...figure, traitIds: assigned } : figure
+  const extra = knowledgeTags[figure.name] ?? []
+  const traitIds = normalizeTraitIds([...base, ...extra]) ?? []
+  if (traitIds.length === 0) return figure.traitIds != null ? { ...figure, traitIds: [] } : figure
+  return { ...figure, traitIds }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -240,18 +249,38 @@ export function isPristineLegacyLibrary(dataset: Dataset): boolean {
   return used.size === legacyFigures.length
 }
 
+function mergeInfluence(
+  stored: InfluenceLink[] | undefined,
+  catalog: InfluenceLink[] | undefined,
+): InfluenceLink[] | undefined {
+  const out: InfluenceLink[] = []
+  const seen = new Set<string>()
+  for (const link of [...(stored ?? []), ...(catalog ?? [])]) {
+    const key = link.name.trim().toLocaleLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(link)
+  }
+  return out.length > 0 ? out.slice(0, 12) : undefined
+}
+
 function mergeCategories(stored: Category[], catalog: Category[]): Category[] {
   const seen = new Set(stored.map((category) => category.id))
   return [...stored, ...catalog.filter((category) => !seen.has(category.id))]
 }
 
+function mergeTraitIds(stored: string[] | undefined, catalog: string[] | undefined): string[] | undefined {
+  if (stored == null) return catalog
+  if (stored.length === 0) return []
+  return normalizeTraitIds([...stored, ...(catalog ?? [])]) ?? stored
+}
+
 function enrichFromCatalog(figure: HistoricalFigure, catalog: HistoricalFigure | undefined): HistoricalFigure {
-  const traitIds =
-    figure.traitIds != null ? (normalizeTraitIds(figure.traitIds) ?? []) : catalog?.traitIds
+  const traitIds = mergeTraitIds(figure.traitIds, catalog?.traitIds)
   const base = traitIds ? { ...figure, traitIds } : figure
   if (!catalog) return base
-  const influencedBy = base.influencedBy?.length ? base.influencedBy : catalog.influencedBy
-  const influenced = base.influenced?.length ? base.influenced : catalog.influenced
+  const influencedBy = mergeInfluence(base.influencedBy, catalog.influencedBy)
+  const influenced = mergeInfluence(base.influenced, catalog.influenced)
   const bio = base.bio.trim() ? base.bio : catalog.bio
   const locations = base.locations.length ? base.locations : catalog.locations
   return {
@@ -259,8 +288,8 @@ function enrichFromCatalog(figure: HistoricalFigure, catalog: HistoricalFigure |
     bio,
     locations,
     ...(base.wikidataId || !catalog.wikidataId ? {} : { wikidataId: catalog.wikidataId }),
-    ...(influencedBy?.length ? { influencedBy } : {}),
-    ...(influenced?.length ? { influenced } : {}),
+    ...(influencedBy ? { influencedBy } : {}),
+    ...(influenced ? { influenced } : {}),
   }
 }
 

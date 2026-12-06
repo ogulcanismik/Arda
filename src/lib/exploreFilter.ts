@@ -3,14 +3,14 @@ import { isAlive } from './timeline.ts'
 
 export interface ExploreFilters {
   year: number
-  categoryId: string
+  categoryIds: readonly string[]
   traitId?: string
   search: string
 }
 
 export function matchesExploreFilters(figure: HistoricalFigure, filters: ExploreFilters): boolean {
   if (!isAlive(figure, filters.year)) return false
-  if (filters.categoryId !== 'all' && figure.categoryId !== filters.categoryId) return false
+  if (!filters.categoryIds.includes(figure.categoryId)) return false
   if (filters.traitId && filters.traitId !== 'all' && !(figure.traitIds ?? []).includes(filters.traitId)) return false
   const query = filters.search.trim().toLocaleLowerCase()
   if (!query) return true
