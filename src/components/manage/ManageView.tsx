@@ -1,5 +1,5 @@
 import { Download, RotateCcw, Upload } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useFigures } from '../../context/FiguresContext.tsx'
 import { draftToFigure, figureToDraft } from '../../lib/draft.ts'
 import { downloadDataset, isDataset } from '../../lib/storage.ts'
@@ -9,12 +9,36 @@ import { FigureList } from './FigureList.tsx'
 import { ReviewModal } from './ReviewModal.tsx'
 
 export function ManageView() {
-  const { categories, figures, findByName, addFigure, updateFigure, replaceDataset, resetSeed } = useFigures()
+  const {
+    categories,
+    figures,
+    findByName,
+    addFigure,
+    updateFigure,
+    replaceDataset,
+    resetSeed,
+    reviewRequest,
+    clearReviewRequest,
+    setDraftOpen,
+  } = useFigures()
   const fileRef = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [draft, setDraft] = useState<FigureDraft | null>(null)
   const [mode, setMode] = useState<'create' | 'edit'>('create')
   const [warning, setWarning] = useState<string | undefined>()
+
+  useEffect(() => {
+    setDraftOpen(draft !== null)
+  }, [draft, setDraftOpen])
+
+  useEffect(() => {
+    if (!reviewRequest) return
+    setDraft(reviewRequest.draft)
+    setMode('create')
+    setWarning(reviewRequest.warning)
+    setMessage(null)
+    clearReviewRequest()
+  }, [reviewRequest, clearReviewRequest])
 
   function openDraft(next: FigureDraft, nextWarning?: string, nextMode: 'create' | 'edit' = 'create') {
     setDraft(next)

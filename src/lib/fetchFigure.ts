@@ -1,10 +1,12 @@
 import type { FigureDraft } from '../types.ts'
+import { enrichWorks } from './enrichWorks.ts'
 import { DisambiguationError, fetchSummary, searchWikipedia } from './wikipedia.ts'
 import { fetchWikidataPerson } from './wikidata.ts'
 
 export interface FetchDraftResult {
   draft: FigureDraft
   warning?: string
+  occupations: string[]
 }
 
 export async function fetchFigureDraft(
@@ -40,9 +42,11 @@ export async function fetchFigureDraft(
     works: [],
   }
 
+  const occupations = summary.description ? [summary.description] : []
   if (!summary.wikibaseItem) {
     return {
       draft,
+      occupations,
       warning: 'This Wikipedia page has no Wikidata item. Add years and places yourself.',
     }
   }
@@ -52,9 +56,25 @@ export async function fetchFigureDraft(
     if (structured.birthYear != null) draft.birthYear = String(structured.birthYear)
     if (structured.deathYear != null) draft.deathYear = String(structured.deathYear)
     draft.locations = structured.locations
-    draft.works = structured.works
+    const occupationLabels = [...structured.occupations, ...occupations]
+    try {
+      draft.works = await enrichWorks(
+        structured.works,
+        { qid: summary.wikibaseItem, name: draft.name },
+        signal,
+      )
+    } catch (error) {
+      if (signal?.aborted) throw error
+      draft.works = structured.works
+      return {
+        draft,
+        occupations: occupationLabels,
+        warning: 'The person was loaded, but their works could not be checked on Wikipedia.',
+      }
+    }
     return {
       draft,
+      occupations: occupationLabels,
       warning:
         structured.birthYear == null
           ? 'Wikidata did not include a birth year. Check the dates before saving.'
@@ -65,6 +85,7 @@ export async function fetchFigureDraft(
     const message = error instanceof Error ? error.message : 'Wikidata request failed.'
     return {
       draft,
+      occupations,
       warning: `Biography was loaded, but structured data could not (${message}).`,
     }
   }

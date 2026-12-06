@@ -12,6 +12,7 @@ export interface StructuredPerson {
   birthYear: number | null
   deathYear: number | null
   locations: FigureLocation[]
+  occupations: string[]
   works: Work[]
 }
 
@@ -26,6 +27,7 @@ interface PlaceAcc {
 
 interface WorkAcc {
   id: string
+  wikidataId?: string
   title: string
   year?: number
   inspiredLocationName?: string
@@ -66,6 +68,7 @@ export function buildStructuredPerson(
 ): StructuredPerson {
   let birthYear: number | null = null
   let deathYear: number | null = null
+  const occupations = new Set<string>()
   const places = new Map<string, PlaceAcc>()
 
   for (const row of placeRows) {
@@ -73,6 +76,8 @@ export function buildStructuredPerson(
     const death = yearFromBinding(row.death?.value)
     if (birth != null) birthYear = birthYear == null ? birth : Math.min(birthYear, birth)
     if (death != null) deathYear = deathYear == null ? death : Math.max(deathYear, death)
+    const occupation = usableLabel(row.occupationLabel?.value)
+    if (occupation) occupations.add(occupation)
 
     const placeId = qidOf(row.place?.value)
     const placeName = usableLabel(row.placeLabel?.value)
@@ -141,6 +146,7 @@ export function buildStructuredPerson(
     if (!prev) {
       works.set(workId, {
         id: `work-${workId}`,
+        wikidataId: workId,
         title,
         year: year ?? undefined,
         inspiredLocationName: setting ?? undefined,
@@ -170,20 +176,22 @@ export function buildStructuredPerson(
     .map((work) => ({
       id: work.id,
       title: work.title,
+      ...(work.wikidataId ? { wikidataId: work.wikidataId } : {}),
       ...(work.year != null ? { year: work.year } : {}),
       ...(work.inspiredLocationName ? { inspiredLocationName: work.inspiredLocationName } : {}),
       ...(work.lat != null && work.lng != null ? { lat: work.lat, lng: work.lng } : {}),
     }))
 
-  return { birthYear, deathYear, locations, works: workList }
+  return { birthYear, deathYear, locations, occupations: [...occupations], works: workList }
 }
 
 function placesQuery(qid: string): string {
   return `
-SELECT ?birth ?death ?place ?placeLabel ?coord ?start ?end ?role WHERE {
+SELECT ?birth ?death ?place ?placeLabel ?coord ?start ?end ?role ?occupationLabel WHERE {
   BIND(wd:${qid} AS ?person)
   OPTIONAL { ?person wdt:P569 ?birth }
   OPTIONAL { ?person wdt:P570 ?death }
+  OPTIONAL { ?person wdt:P106 ?occupation }
   OPTIONAL {
     {
       ?person p:P551 ?statement .
@@ -231,6 +239,11 @@ interface SparqlResponse {
   results?: { bindings?: SparqlBinding[] }
 }
 
+function withTimeout(signal: AbortSignal | undefined, ms: number): AbortSignal {
+  const timeout = AbortSignal.timeout(ms)
+  return signal ? AbortSignal.any([signal, timeout]) : timeout
+}
+
 async function runSparql(query: string, signal?: AbortSignal): Promise<SparqlBinding[]> {
   const url = new URL('https://query.wikidata.org/sparql')
   url.searchParams.set('origin', '*')
@@ -243,6 +256,49 @@ async function runSparql(query: string, signal?: AbortSignal): Promise<SparqlBin
   if (!response.ok) throw new Error(`Wikidata failed (${response.status})`)
   const data = (await response.json()) as SparqlResponse
   return data.results?.bindings ?? []
+}
+
+export async function queryWorkPages(qids: string[], signal?: AbortSignal): Promise<SparqlBinding[]> {
+  const safe = qids.filter((id) => /^Q[1-9]\d*$/.test(id))
+  if (safe.length === 0) return []
+  const values = safe.map((id) => `wd:${id}`).join(' ')
+  const query = `
+SELECT ?work ?article ?inception ?place ?placeLabel ?coord ?person ?personLabel WHERE {
+  VALUES ?work { ${values} }
+  OPTIONAL {
+    ?article schema:about ?work .
+    ?article schema:isPartOf <https://en.wikipedia.org/> .
+  }
+  OPTIONAL { ?work wdt:P577 ?inception }
+  OPTIONAL {
+    { ?work wdt:P840 ?place } UNION { ?work wdt:P276 ?place }
+    OPTIONAL { ?place wdt:P625 ?coord }
+  }
+  OPTIONAL {
+    ?work wdt:P50|wdt:P170|wdt:P86|wdt:P57|wdt:P58|wdt:P161|wdt:P175|wdt:P110|wdt:P87|wdt:P676|wdt:P98|wdt:P921|wdt:P180|wdt:P737|wdt:P941|wdt:P825|wdt:P1877 ?person .
+    ?person wdt:P31 wd:Q5 .
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`
+  return runSparql(query, withTimeout(signal, 25000))
+}
+
+export async function filterHumanIds(qids: string[], signal?: AbortSignal): Promise<Set<string>> {
+  const unique = [...new Set(qids.filter((id) => /^Q[1-9]\d*$/.test(id)))]
+  const humans = new Set<string>()
+  for (let index = 0; index < unique.length; index += 80) {
+    const chunk = unique.slice(index, index + 80)
+    const values = chunk.map((id) => `wd:${id}`).join(' ')
+    const rows = await runSparql(
+      `SELECT ?person WHERE { VALUES ?person { ${values} } ?person wdt:P31 wd:Q5 . }`,
+      withTimeout(signal, 20000),
+    )
+    for (const row of rows) {
+      const id = qidOf(row.person?.value)
+      if (id) humans.add(id)
+    }
+  }
+  return humans
 }
 
 export async function fetchWikidataPerson(qid: string, signal?: AbortSignal): Promise<StructuredPerson> {

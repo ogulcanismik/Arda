@@ -43,6 +43,89 @@ export async function searchWikipedia(query: string, signal?: AbortSignal): Prom
   return data[1].filter((item): item is string => typeof item === 'string')
 }
 
+export function wikipediaTitleFromUrl(url: string | undefined): string | null {
+  if (!url) return null
+  const match = /\/wiki\/([^#?]+)/.exec(url)
+  if (!match?.[1]) return null
+  try {
+    return decodeURIComponent(match[1]).replace(/_/g, ' ')
+  } catch {
+    return null
+  }
+}
+
+interface ParsedLink {
+  ns?: number
+  exists?: boolean | string
+  '*'?: string
+}
+
+interface ParseResponse {
+  parse?: { links?: ParsedLink[] }
+}
+
+interface LinkedPage {
+  title?: string
+  pageprops?: { wikibase_item?: string }
+}
+
+interface LinksQueryResponse {
+  query?: {
+    pages?: Record<string, LinkedPage>
+    redirects?: { from?: string; to?: string }[]
+  }
+}
+
+function titleKey(title: string): string {
+  return title.replace(/_/g, ' ').trim().toLocaleLowerCase()
+}
+
+export async function fetchArticleLinks(
+  title: string,
+  signal?: AbortSignal,
+): Promise<{ title: string; wikidataId?: string }[]> {
+  const parseUrl = new URL('https://en.wikipedia.org/w/api.php')
+  parseUrl.searchParams.set('action', 'parse')
+  parseUrl.searchParams.set('format', 'json')
+  parseUrl.searchParams.set('origin', '*')
+  parseUrl.searchParams.set('redirects', '1')
+  parseUrl.searchParams.set('page', title)
+  parseUrl.searchParams.set('prop', 'links')
+  const parseResponse = await fetch(parseUrl, { signal: linkSignals(signal, 12000) })
+  if (!parseResponse.ok) throw new Error(`Wikipedia links failed (${parseResponse.status})`)
+  const parsed = (await parseResponse.json()) as ParseResponse
+  const titles = (parsed.parse?.links ?? [])
+    .filter((link) => link.ns === 0 && link.exists !== false && link['*'])
+    .map((link) => link['*'] as string)
+    .slice(0, 30)
+  if (titles.length === 0) return []
+
+  const queryUrl = new URL('https://en.wikipedia.org/w/api.php')
+  queryUrl.searchParams.set('action', 'query')
+  queryUrl.searchParams.set('format', 'json')
+  queryUrl.searchParams.set('origin', '*')
+  queryUrl.searchParams.set('redirects', '1')
+  queryUrl.searchParams.set('titles', titles.join('|'))
+  queryUrl.searchParams.set('prop', 'pageprops')
+  queryUrl.searchParams.set('ppprop', 'wikibase_item')
+  const queryResponse = await fetch(queryUrl, { signal: linkSignals(signal, 12000) })
+  if (!queryResponse.ok) throw new Error(`Wikipedia links failed (${queryResponse.status})`)
+  const data = (await queryResponse.json()) as LinksQueryResponse
+  const qidByTitle = new Map<string, string>()
+  for (const page of Object.values(data.query?.pages ?? {})) {
+    if (page.title && page.pageprops?.wikibase_item) qidByTitle.set(titleKey(page.title), page.pageprops.wikibase_item)
+  }
+  for (const redirect of data.query?.redirects ?? []) {
+    if (!redirect.from || !redirect.to) continue
+    const qid = qidByTitle.get(titleKey(redirect.to))
+    if (qid) qidByTitle.set(titleKey(redirect.from), qid)
+  }
+  return titles.map((linkTitle) => {
+    const wikidataId = qidByTitle.get(titleKey(linkTitle))
+    return wikidataId ? { title: linkTitle, wikidataId } : { title: linkTitle }
+  })
+}
+
 export async function fetchSummary(title: string, signal?: AbortSignal): Promise<WikiSummary> {
   const slug = encodeURIComponent(title.trim().replace(/ /g, '_'))
   const response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`, {

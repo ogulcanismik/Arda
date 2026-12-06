@@ -11,7 +11,7 @@ import {
 import { namesMatch } from '../lib/format.ts'
 import { cloneSeed, loadDataset, saveDataset } from '../lib/storage.ts'
 import { bestYearForFigure, busiestYear, calendarYear, yearBounds } from '../lib/timeline.ts'
-import type { Category, Dataset, HistoricalFigure, TabId } from '../types.ts'
+import type { Category, Dataset, FigureDraft, HistoricalFigure, TabId } from '../types.ts'
 
 interface FiguresContextValue {
   categories: Category[]
@@ -39,8 +39,13 @@ interface FiguresContextValue {
   deleteFigure: (id: string) => void
   replaceDataset: (data: Dataset) => void
   resetSeed: () => void
-  viewOnMap: (id: string) => void
+  viewOnMap: (id: string, known?: HistoricalFigure) => void
   findByName: (name: string) => HistoricalFigure | undefined
+  reviewRequest: { draft: FigureDraft; warning?: string } | null
+  requestReview: (draft: FigureDraft, warning?: string) => void
+  clearReviewRequest: () => void
+  draftOpen: boolean
+  setDraftOpen: (open: boolean) => void
 }
 
 const FiguresContext = createContext<FiguresContextValue | null>(null)
@@ -68,6 +73,8 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
   const [selectedFigureId, setSelectedFigureId] = useState<string | null>(null)
   const [selectedWorkId, setSelectedWorkId] = useState<string | null>(null)
   const [flyToken, setFlyToken] = useState(0)
+  const [reviewRequest, setReviewRequest] = useState<{ draft: FigureDraft; warning?: string } | null>(null)
+  const [draftOpen, setDraftOpen] = useState(false)
 
   const bounds = useMemo(() => yearBounds(figures, calendarYear()), [figures])
   const [year, setYearState] = useState(() => busiestYear(initial.figures, bounds.min, bounds.max))
@@ -97,6 +104,16 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     const hash = next === 'manage' ? '#manage' : '#explore'
     if (window.location.hash !== hash) window.location.hash = hash
   }, [])
+
+  const requestReview = useCallback(
+    (draft: FigureDraft, warning?: string) => {
+      setReviewRequest({ draft, warning })
+      setTab('manage')
+    },
+    [setTab],
+  )
+
+  const clearReviewRequest = useCallback(() => setReviewRequest(null), [])
 
   const setYear = useCallback(
     (value: number) => {
@@ -188,8 +205,8 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
   }, [applyDataset])
 
   const viewOnMap = useCallback(
-    (id: string) => {
-      const figure = figures.find((item) => item.id === id)
+    (id: string, known?: HistoricalFigure) => {
+      const figure = figures.find((item) => item.id === id) ?? (known?.id === id ? known : undefined)
       if (!figure) return
       setCategoryFilter('all')
       setPlaying(false)
@@ -235,6 +252,11 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     resetSeed,
     viewOnMap,
     findByName,
+    reviewRequest,
+    requestReview,
+    clearReviewRequest,
+    draftOpen,
+    setDraftOpen,
   }
 
   return <FiguresContext.Provider value={value}>{children}</FiguresContext.Provider>

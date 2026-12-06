@@ -91,6 +91,18 @@ export function draftToFigure(
         : {}),
       ...(hasLat && hasLng ? { lat: work.lat, lng: work.lng } : {}),
       ...(work.summary?.trim() ? { summary: work.summary.trim() } : {}),
+      ...(work.wikidataId ? { wikidataId: work.wikidataId } : {}),
+      ...(work.wikipediaTitle?.trim() ? { wikipediaTitle: work.wikipediaTitle.trim() } : {}),
+      ...(work.relatedPeople?.length
+        ? {
+            relatedPeople: work.relatedPeople
+              .filter((person) => person.name.trim())
+              .map((person) => ({
+                name: person.name.trim(),
+                ...(person.wikidataId ? { wikidataId: person.wikidataId } : {}),
+              })),
+          }
+        : {}),
     })
   }
 

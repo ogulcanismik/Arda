@@ -13,6 +13,11 @@ export interface FigureLocation {
   lng: number
 }
 
+export interface RelatedPerson {
+  name: string
+  wikidataId?: string
+}
+
 export interface Work {
   id: string
   title: string
@@ -21,6 +26,9 @@ export interface Work {
   lat?: number
   lng?: number
   summary?: string
+  wikidataId?: string
+  wikipediaTitle?: string
+  relatedPeople?: RelatedPerson[]
 }
 
 export interface HistoricalFigure {

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useFigures } from '../../context/FiguresContext.tsx'
 import { getCategoryIcon } from '../../lib/icons.tsx'
 import type { FigureDraft, FigureLocation, Work } from '../../types.ts'
+import { RelatedPeople } from '../RelatedPeople.tsx'
 import { PlaceSearch } from './PlaceSearch.tsx'
 
 const fieldClass =
@@ -313,6 +314,7 @@ export function ReviewModal({
                       }
                     />
                   </div>
+                  <RelatedPeople people={work.relatedPeople} fallbackCategoryId={draft.categoryId} />
                   <button
                     type="button"
                     className="mt-2 text-xs text-rose-700"

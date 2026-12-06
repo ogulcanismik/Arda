@@ -1,5 +1,5 @@
 import rawSeed from '../data/seedData.json' with { type: 'json' }
-import type { Category, Dataset, FigureLocation, HistoricalFigure, Work } from '../types.ts'
+import type { Category, Dataset, FigureLocation, HistoricalFigure, RelatedPerson, Work } from '../types.ts'
 
 const STORAGE_KEY = 'arda.figures.v1'
 
@@ -50,6 +50,22 @@ export function isWork(value: unknown): value is Work {
   if ((value.lat == null) !== (value.lng == null)) return false
   if (value.inspiredLocationName != null && typeof value.inspiredLocationName !== 'string') return false
   if (value.summary != null && typeof value.summary !== 'string') return false
+  if (value.wikidataId != null && (typeof value.wikidataId !== 'string' || !/^Q[1-9]\d*$/.test(value.wikidataId))) {
+    return false
+  }
+  if (value.wikipediaTitle != null && typeof value.wikipediaTitle !== 'string') return false
+  if (value.relatedPeople != null && (!Array.isArray(value.relatedPeople) || !value.relatedPeople.every(isRelatedPerson))) {
+    return false
+  }
+  return true
+}
+
+function isRelatedPerson(value: unknown): value is RelatedPerson {
+  if (!isRecord(value)) return false
+  if (typeof value.name !== 'string' || value.name.length === 0) return false
+  if (value.wikidataId != null && (typeof value.wikidataId !== 'string' || !/^Q[1-9]\d*$/.test(value.wikidataId))) {
+    return false
+  }
   return true
 }
 

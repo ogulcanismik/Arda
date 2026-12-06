@@ -5,6 +5,7 @@ import { formatLifespan, formatYearSpan, initials } from '../../lib/format.ts'
 import { getCategoryIcon } from '../../lib/icons.tsx'
 import { locationAtYear } from '../../lib/timeline.ts'
 import type { HistoricalFigure } from '../../types.ts'
+import { RelatedPeople } from '../RelatedPeople.tsx'
 import { PlaceSearch } from '../manage/PlaceSearch.tsx'
 
 export function FigureDrawer({ figure }: { figure: HistoricalFigure }) {
@@ -129,6 +130,7 @@ export function FigureDrawer({ figure }: { figure: HistoricalFigure }) {
                       )}
                       {work.summary && <span className="mt-1 block text-xs leading-relaxed text-stone-500">{work.summary}</span>}
                     </button>
+                    <RelatedPeople people={work.relatedPeople} fallbackCategoryId={figure.categoryId} />
                     {selected && !placed && (
                       <div className="mt-2 px-1">
                         <p className="mb-1 text-xs text-stone-500">This work has no setting yet.</p>
