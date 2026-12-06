@@ -1,7 +1,8 @@
 import L from 'leaflet'
 import { useEffect, useMemo, useRef } from 'react'
-import { MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet'
+import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { figurePinHtml, workPinHtml } from '../../lib/icons.tsx'
+import type { InfluenceMarker } from '../../lib/influence.ts'
 import { offsetCoincidentPoints } from '../../lib/timeline.ts'
 
 export interface FigurePin {
@@ -108,18 +109,26 @@ function MapCamera({
 
 export function MapView({
   pins,
+  circles,
   work,
   drawerOpen,
   flyToken,
   active,
   onSelect,
+  onSelectCircle,
+  onHover,
+  onCircleHover,
 }: {
   pins: FigurePin[]
+  circles: InfluenceMarker[]
   work: Point | null
   drawerOpen: boolean
   flyToken: number
   active: boolean
   onSelect: (id: string) => void
+  onSelectCircle: (id: string) => void
+  onHover: (id: string | null) => void
+  onCircleHover: () => void
 }) {
   const placed = useMemo(() => {
     const shifted = offsetCoincidentPoints(pins.map((pin) => ({ id: pin.id, lat: pin.lat, lng: pin.lng })))
@@ -141,6 +150,28 @@ export function MapView({
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
         maxZoom={16}
       />
+      {circles.map((circle) => {
+        const inspiredBy = circle.role === 'inspiredBy'
+        return (
+          <CircleMarker
+            key={`${circle.role}-${circle.id}`}
+            center={[circle.lat, circle.lng]}
+            radius={inspiredBy ? 26 : 8}
+            pathOptions={{
+              color: '#fffaf3',
+              weight: inspiredBy ? 3 : 2,
+              fillColor: inspiredBy ? '#0f766e' : '#78716c',
+              fillOpacity: 0.92,
+            }}
+            eventHandlers={{
+              click: () => onSelectCircle(circle.id),
+              mouseover: () => onCircleHover(),
+            }}
+          >
+            <Tooltip>{circle.name}</Tooltip>
+          </CircleMarker>
+        )
+      })}
       {placed.map((pin) => (
         <Marker
           key={pin.id}
@@ -148,7 +179,11 @@ export function MapView({
           icon={pinIcon(pin)}
           title={pin.name}
           zIndexOffset={pin.selected ? 800 : 0}
-          eventHandlers={{ click: () => onSelect(pin.id) }}
+          eventHandlers={{
+            click: () => onSelect(pin.id),
+            mouseover: () => onHover(pin.id),
+            mouseout: () => onHover(null),
+          }}
         />
       ))}
       {workPoint && (

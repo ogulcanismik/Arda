@@ -4,9 +4,40 @@ import { useFigures } from '../../context/FiguresContext.tsx'
 import { formatLifespan, formatYearSpan, initials } from '../../lib/format.ts'
 import { getCategoryIcon } from '../../lib/icons.tsx'
 import { locationAtYear } from '../../lib/timeline.ts'
-import type { HistoricalFigure } from '../../types.ts'
+import type { HistoricalFigure, InfluenceLink } from '../../types.ts'
 import { RelatedPeople } from '../RelatedPeople.tsx'
 import { PlaceSearch } from '../manage/PlaceSearch.tsx'
+
+function InfluenceNames({ title, links }: { title: string; links?: InfluenceLink[] }) {
+  const { figures, selectFigure } = useFigures()
+  if (!links?.length) return null
+  return (
+    <section className="mt-5">
+      <h3 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-stone-700">
+        {links.map((link, index) => {
+          const match = figures.find((item) => item.wikidataId === link.wikidataId)
+          return (
+            <span key={link.wikidataId}>
+              {index > 0 ? ', ' : null}
+              {match ? (
+                <button
+                  type="button"
+                  onClick={() => selectFigure(match.id)}
+                  className="text-teal-800 underline decoration-teal-800/40 underline-offset-2 hover:text-teal-950"
+                >
+                  {link.name}
+                </button>
+              ) : (
+                link.name
+              )}
+            </span>
+          )
+        })}
+      </p>
+    </section>
+  )
+}
 
 export function FigureDrawer({ figure }: { figure: HistoricalFigure }) {
   const { categories, year, selectedWorkId, toggleWork, selectWork, selectFigure, updateFigure } = useFigures()
@@ -102,6 +133,9 @@ export function FigureDrawer({ figure }: { figure: HistoricalFigure }) {
             <p className="mt-2 text-sm leading-relaxed text-stone-700">{figure.bio}</p>
           </section>
         )}
+
+        <InfluenceNames title="Inspired by" links={figure.influencedBy} />
+        <InfluenceNames title="Inspired" links={figure.influenced} />
 
         <section className="mt-5">
           <h3 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">Notable works</h3>

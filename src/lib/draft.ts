@@ -1,4 +1,5 @@
-import type { FigureDraft, FigureLocation, HistoricalFigure, Work } from '../types.ts'
+import type { FigureDraft, FigureLocation, HistoricalFigure, InfluenceLink, Work } from '../types.ts'
+import { isInfluenceLink } from './influence.ts'
 
 export function figureToDraft(figure: HistoricalFigure): FigureDraft {
   return {
@@ -9,9 +10,20 @@ export function figureToDraft(figure: HistoricalFigure): FigureDraft {
     deathYear: figure.deathYear == null ? '' : String(figure.deathYear),
     bio: figure.bio,
     imageUrl: figure.imageUrl ?? '',
+    ...(figure.wikidataId ? { wikidataId: figure.wikidataId } : {}),
+    ...(figure.influencedBy?.length ? { influencedBy: figure.influencedBy.map((link) => ({ ...link })) } : {}),
+    ...(figure.influenced?.length ? { influenced: figure.influenced.map((link) => ({ ...link })) } : {}),
     locations: figure.locations.map((location) => ({ ...location })),
     works: figure.works.map((work) => ({ ...work })),
   }
+}
+
+function cleanInfluence(links: InfluenceLink[] | undefined): InfluenceLink[] | undefined {
+  if (!links?.length) return undefined
+  const cleaned = links
+    .filter((link) => isInfluenceLink(link))
+    .map((link) => ({ name: link.name.trim(), wikidataId: link.wikidataId }))
+  return cleaned.length > 0 ? cleaned : undefined
 }
 
 export function emptyWork(): Work {
@@ -107,6 +119,9 @@ export function draftToFigure(
   }
 
   const imageUrl = draft.imageUrl.trim()
+  const wikidataId = draft.wikidataId && /^Q[1-9]\d*$/.test(draft.wikidataId) ? draft.wikidataId : undefined
+  const influencedBy = cleanInfluence(draft.influencedBy)
+  const influenced = cleanInfluence(draft.influenced)
   return {
     ok: true,
     figure: {
@@ -117,6 +132,9 @@ export function draftToFigure(
       deathYear,
       bio: draft.bio.trim(),
       ...(imageUrl ? { imageUrl } : {}),
+      ...(wikidataId ? { wikidataId } : {}),
+      ...(influencedBy ? { influencedBy } : {}),
+      ...(influenced ? { influenced } : {}),
       locations,
       works,
     },

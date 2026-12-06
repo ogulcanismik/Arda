@@ -18,6 +18,12 @@ export interface RelatedPerson {
   wikidataId?: string
 }
 
+/** A person in this dataset. influencedBy: they inspired this figure. influenced: this figure inspired them. */
+export interface InfluenceLink {
+  name: string
+  wikidataId: string
+}
+
 export interface Work {
   id: string
   title: string
@@ -39,6 +45,9 @@ export interface HistoricalFigure {
   deathYear: number | null
   bio: string
   imageUrl?: string
+  wikidataId?: string
+  influencedBy?: InfluenceLink[]
+  influenced?: InfluenceLink[]
   locations: FigureLocation[]
   works: Work[]
 }
@@ -56,6 +65,9 @@ export interface FigureDraft {
   deathYear: string
   bio: string
   imageUrl: string
+  wikidataId?: string
+  influencedBy?: InfluenceLink[]
+  influenced?: InfluenceLink[]
   locations: FigureLocation[]
   works: Work[]
 }

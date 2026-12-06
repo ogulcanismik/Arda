@@ -1,22 +1,45 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFigures } from '../../context/FiguresContext.tsx'
-import { isAlive, locationAtYear } from '../../lib/timeline.ts'
+import { filterFigures } from '../../lib/exploreFilter.ts'
+import { influenceMarkers } from '../../lib/influence.ts'
+import { locationAtYear } from '../../lib/timeline.ts'
 import { CategoryPills } from './CategoryPills.tsx'
 import { FigureDrawer } from './FigureDrawer.tsx'
 import { MapView, type FigurePin } from './MapView.tsx'
 import { TimeSlider } from './TimeSlider.tsx'
 
 export function ExploreView({ active }: { active: boolean }) {
-  const { figures, categories, year, categoryFilter, selectedFigureId, selectedWorkId, flyToken, selectFigure } =
-    useFigures()
+  const {
+    figures,
+    categories,
+    year,
+    categoryFilter,
+    selectedFigureId,
+    selectedWorkId,
+    flyToken,
+    selectFigure,
+    setCategoryFilter,
+  } = useFigures()
+  const [search, setSearch] = useState('')
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const hoverTimer = useRef<number | null>(null)
 
-  const visible = useMemo(
-    () =>
-      figures.filter(
-        (figure) =>
-          isAlive(figure, year) && (categoryFilter === 'all' || figure.categoryId === categoryFilter),
-      ),
+  function hoverPerson(id: string | null) {
+    if (hoverTimer.current != null) window.clearTimeout(hoverTimer.current)
+    if (id) {
+      setHoveredId(id)
+      return
+    }
+    hoverTimer.current = window.setTimeout(() => setHoveredId(null), 350)
+  }
+
+  const alive = useMemo(
+    () => filterFigures(figures, { year, categoryId: categoryFilter, search: '' }),
     [figures, year, categoryFilter],
+  )
+  const visible = useMemo(
+    () => filterFigures(figures, { year, categoryId: categoryFilter, search }),
+    [figures, year, categoryFilter, search],
   )
 
   const pins = useMemo(() => {
@@ -38,6 +61,14 @@ export function ExploreView({ active }: { active: boolean }) {
     return next
   }, [visible, year, categories, selectedFigureId])
 
+  const focusId = hoveredId ?? selectedFigureId
+  const circles = useMemo(() => {
+    const focus = figures.find((figure) => figure.id === focusId)
+    if (!focus) return []
+    const placed = new Map(pins.map((pin) => [pin.id, { lat: pin.lat, lng: pin.lng }]))
+    return influenceMarkers(focus, figures, year, placed)
+  }, [figures, focusId, pins, year])
+
   const selected = figures.find((figure) => figure.id === selectedFigureId) ?? null
   const selectedWork = selected?.works.find((work) => work.id === selectedWorkId) ?? null
   const workPoint =
@@ -49,17 +80,35 @@ export function ExploreView({ active }: { active: boolean }) {
   useEffect(() => {
     if (!selectedFigureId) return
     const figure = figures.find((item) => item.id === selectedFigureId)
-    const hidden =
-      !figure ||
-      !isAlive(figure, year) ||
-      (categoryFilter !== 'all' && figure.categoryId !== categoryFilter)
-    if (hidden) selectFigure(null)
-  }, [selectedFigureId, figures, year, categoryFilter, selectFigure])
+    const stillVisible = figure != null && visible.some((item) => item.id === figure.id)
+    if (!stillVisible) selectFigure(null)
+  }, [selectedFigureId, figures, visible, selectFigure])
+
+  function selectFromCircle(id: string) {
+    const figure = figures.find((item) => item.id === id)
+    if (!figure) return
+    if (categoryFilter !== 'all' && figure.categoryId !== categoryFilter) setCategoryFilter('all')
+    if (search.trim() && !figure.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())) setSearch('')
+    selectFigure(id)
+  }
 
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-col">
       <div className="shrink-0 space-y-2.5 border-b border-stone-200/80 bg-[#fbfaf6]/95 px-4 py-3">
-        <TimeSlider aliveCount={visible.length} />
+        <TimeSlider aliveCount={alive.length} />
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search by name"
+            aria-label="Search people by name"
+            className="h-9 w-full max-w-xs rounded-full border border-stone-200 bg-white px-3 text-sm text-stone-800 outline-none placeholder:text-stone-400 focus:border-teal-700"
+          />
+          <p className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600">
+            {visible.length === 1 ? '1 match' : `${visible.length} matches`}
+          </p>
+        </div>
         <CategoryPills />
         {unplaced > 0 && (
           <p className="text-xs text-stone-500">
@@ -71,15 +120,29 @@ export function ExploreView({ active }: { active: boolean }) {
         <div className="relative min-w-0 flex-1">
           <MapView
             pins={pins}
+            circles={circles}
             work={workPoint}
             drawerOpen={selected != null}
             flyToken={flyToken}
             active={active}
             onSelect={selectFigure}
+            onSelectCircle={selectFromCircle}
+            onHover={hoverPerson}
+            onCircleHover={() => hoverPerson(focusId)}
           />
-          {pins.length === 0 && (
+          {circles.length > 0 && (
+            <p className="pointer-events-none absolute bottom-8 left-3 z-[500] rounded-full bg-white/95 px-3 py-1.5 text-xs text-stone-600 shadow">
+              <span className="mr-2 inline-block h-3 w-3 rounded-full bg-teal-800 align-middle" />
+              Inspired this person
+              <span className="mr-2 ml-3 inline-block h-2 w-2 rounded-full bg-stone-500 align-middle" />
+              This person inspired
+            </p>
+          )}
+          {visible.length === 0 && (
             <p className="pointer-events-none absolute top-4 left-1/2 z-[500] -translate-x-1/2 rounded-full bg-white/95 px-3 py-1.5 text-sm text-stone-600 shadow">
-              No one in the library is on the map in {year}.
+              {search.trim() || categoryFilter !== 'all'
+                ? `No one matches this filter in ${year}.`
+                : `No one in the library is on the map in ${year}.`}
             </p>
           )}
         </div>
