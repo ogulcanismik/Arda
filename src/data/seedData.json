@@ -1,0 +1,354 @@
+{
+  "categories": [
+    { "id": "author", "name": "Authors", "icon": "BookOpen", "color": "#b45309" },
+    { "id": "painter", "name": "Painters", "icon": "Palette", "color": "#be123c" },
+    { "id": "philosopher", "name": "Philosophers", "icon": "Brain", "color": "#6d28d9" },
+    { "id": "composer", "name": "Composers", "icon": "Piano", "color": "#0369a1" }
+  ],
+  "figures": [
+    {
+      "id": "fig-dostoevsky",
+      "categoryId": "author",
+      "name": "Fyodor Dostoevsky",
+      "birthYear": 1821,
+      "deathYear": 1881,
+      "bio": "Russian novelist whose life ran from a Moscow childhood through the literary circles of Saint Petersburg, a Siberian prison sentence, and a return to the capital. His fiction stays close to the streets he knew.",
+      "locations": [
+        { "placeName": "Moscow", "startYear": 1821, "endYear": 1837, "lat": 55.7558, "lng": 37.6173 },
+        { "placeName": "Saint Petersburg", "startYear": 1837, "endYear": 1850, "lat": 59.9343, "lng": 30.3351 },
+        { "placeName": "Omsk", "startYear": 1850, "endYear": 1854, "lat": 54.9885, "lng": 73.3242 },
+        { "placeName": "Semipalatinsk", "startYear": 1854, "endYear": 1859, "lat": 50.4111, "lng": 80.2275 },
+        { "placeName": "Saint Petersburg", "startYear": 1859, "endYear": 1881, "lat": 59.9343, "lng": 30.3351 }
+      ],
+      "works": [
+        {
+          "id": "work-dostoevsky-poor-folk",
+          "title": "Poor Folk",
+          "year": 1846,
+          "inspiredLocationName": "Saint Petersburg",
+          "lat": 59.9343,
+          "lng": 30.3351,
+          "summary": "An epistolary novel of two struggling residents of Saint Petersburg."
+        },
+        {
+          "id": "work-dostoevsky-underground",
+          "title": "Notes from Underground",
+          "year": 1864,
+          "inspiredLocationName": "Saint Petersburg",
+          "lat": 59.9311,
+          "lng": 30.3609,
+          "summary": "A retired civil servant speaks from a room in Saint Petersburg."
+        },
+        {
+          "id": "work-dostoevsky-crime",
+          "title": "Crime and Punishment",
+          "year": 1866,
+          "inspiredLocationName": "Sennaya Ploshchad, Saint Petersburg",
+          "lat": 59.9272,
+          "lng": 30.318,
+          "summary": "Raskolnikov's crime and confession unfold around the Haymarket in Saint Petersburg."
+        },
+        {
+          "id": "work-dostoevsky-idiot",
+          "title": "The Idiot",
+          "year": 1869,
+          "inspiredLocationName": "Saint Petersburg",
+          "lat": 59.9398,
+          "lng": 30.3146,
+          "summary": "Prince Myshkin arrives in Saint Petersburg and is pulled into its drawing rooms."
+        },
+        {
+          "id": "work-dostoevsky-demons",
+          "title": "Demons",
+          "year": 1872,
+          "inspiredLocationName": "Tver",
+          "lat": 56.8587,
+          "lng": 35.9176,
+          "summary": "A political conspiracy in a provincial Russian town, often linked with Tver."
+        },
+        {
+          "id": "work-dostoevsky-karamazov",
+          "title": "The Brothers Karamazov",
+          "year": 1880,
+          "inspiredLocationName": "Staraya Russa",
+          "lat": 57.9834,
+          "lng": 31.355,
+          "summary": "The provincial town of the novel draws on Staraya Russa, where Dostoevsky spent his later summers."
+        }
+      ]
+    },
+    {
+      "id": "fig-hugo",
+      "categoryId": "author",
+      "name": "Victor Hugo",
+      "birthYear": 1802,
+      "deathYear": 1885,
+      "bio": "French writer of novels, poetry, and political argument. Paris made his reputation. During the Second Empire he lived in exile on the Channel Islands, and he finished Les Misérables in Guernsey.",
+      "locations": [
+        { "placeName": "Besançon", "startYear": 1802, "endYear": 1802, "lat": 47.238, "lng": 6.0243 },
+        { "placeName": "Paris", "startYear": 1803, "endYear": 1851, "lat": 48.8566, "lng": 2.3522 },
+        { "placeName": "Saint Helier, Jersey", "startYear": 1852, "endYear": 1855, "lat": 49.186, "lng": -2.103 },
+        { "placeName": "Saint Peter Port, Guernsey", "startYear": 1855, "endYear": 1870, "lat": 49.4548, "lng": -2.536 },
+        { "placeName": "Paris", "startYear": 1870, "endYear": 1885, "lat": 48.8566, "lng": 2.3522 }
+      ],
+      "works": [
+        {
+          "id": "work-hugo-notredame",
+          "title": "The Hunchback of Notre-Dame",
+          "year": 1831,
+          "inspiredLocationName": "Notre-Dame de Paris",
+          "lat": 48.853,
+          "lng": 2.3499,
+          "summary": "Medieval Paris, centered on the cathedral of Notre-Dame."
+        },
+        {
+          "id": "work-hugo-miserables",
+          "title": "Les Misérables",
+          "year": 1862,
+          "inspiredLocationName": "Paris",
+          "lat": 48.853,
+          "lng": 2.3699,
+          "summary": "Written in Guernsey and set largely in Paris, from the barricades to the sewers."
+        },
+        {
+          "id": "work-hugo-toilers",
+          "title": "Toilers of the Sea",
+          "year": 1866,
+          "inspiredLocationName": "Guernsey",
+          "lat": 49.45,
+          "lng": -2.58,
+          "summary": "A story of the sea and the rocks around Guernsey, where Hugo was living in exile."
+        }
+      ]
+    },
+    {
+      "id": "fig-ali",
+      "categoryId": "author",
+      "name": "Sabahattin Ali",
+      "birthYear": 1907,
+      "deathYear": 1948,
+      "bio": "Turkish novelist and teacher. His short life moved from the Rhodope mountains to Istanbul, a period of study in Berlin, and the literary world of Ankara. He was killed in 1948 near the Bulgarian border.",
+      "locations": [
+        { "placeName": "Ardino (Eğridere)", "startYear": 1907, "endYear": 1913, "lat": 41.5833, "lng": 25.2167 },
+        { "placeName": "Istanbul", "startYear": 1913, "endYear": 1928, "lat": 41.0082, "lng": 28.9784 },
+        { "placeName": "Berlin", "startYear": 1928, "endYear": 1930, "lat": 52.52, "lng": 13.405 },
+        { "placeName": "Ankara", "startYear": 1930, "endYear": 1948, "lat": 39.9334, "lng": 32.8597 }
+      ],
+      "works": [
+        {
+          "id": "work-ali-yusuf",
+          "title": "Kuyucaklı Yusuf",
+          "year": 1937,
+          "inspiredLocationName": "Edremit",
+          "lat": 39.5961,
+          "lng": 27.0244,
+          "summary": "A provincial Aegean town modeled on the Edremit region where Ali taught."
+        },
+        {
+          "id": "work-ali-seytan",
+          "title": "İçimizdeki Şeytan",
+          "year": 1940,
+          "inspiredLocationName": "Istanbul",
+          "lat": 41.0082,
+          "lng": 28.9784,
+          "summary": "A love story set among Istanbul's students and intellectuals."
+        },
+        {
+          "id": "work-ali-madonna",
+          "title": "Madonna in a Fur Coat",
+          "year": 1943,
+          "inspiredLocationName": "Berlin",
+          "lat": 52.52,
+          "lng": 13.405,
+          "summary": "The love story is set in 1920s Berlin. The frame narrative is told later in Ankara."
+        }
+      ]
+    },
+    {
+      "id": "fig-vangogh",
+      "categoryId": "painter",
+      "name": "Vincent van Gogh",
+      "birthYear": 1853,
+      "deathYear": 1890,
+      "bio": "Dutch painter who moved from the Netherlands through London and the Borinage, then to Paris, Arles, the asylum at Saint-Rémy, and Auvers-sur-Oise. The map of his last decade is also the map of the paintings.",
+      "locations": [
+        { "placeName": "Zundert", "startYear": 1853, "endYear": 1869, "lat": 51.4703, "lng": 4.6556 },
+        { "placeName": "The Hague", "startYear": 1869, "endYear": 1873, "lat": 52.0705, "lng": 4.3007 },
+        { "placeName": "London", "startYear": 1873, "endYear": 1876, "lat": 51.5074, "lng": -0.1278 },
+        { "placeName": "Amsterdam", "startYear": 1877, "endYear": 1878, "lat": 52.3676, "lng": 4.9041 },
+        { "placeName": "Cuesmes, Borinage", "startYear": 1878, "endYear": 1881, "lat": 50.414, "lng": 3.945 },
+        { "placeName": "The Hague", "startYear": 1881, "endYear": 1883, "lat": 52.0705, "lng": 4.3007 },
+        { "placeName": "Nuenen", "startYear": 1883, "endYear": 1885, "lat": 51.4736, "lng": 5.5528 },
+        { "placeName": "Antwerp", "startYear": 1885, "endYear": 1886, "lat": 51.2194, "lng": 4.4025 },
+        { "placeName": "Paris", "startYear": 1886, "endYear": 1888, "lat": 48.8867, "lng": 2.3431 },
+        { "placeName": "Arles", "startYear": 1888, "endYear": 1888, "lat": 43.6768, "lng": 4.6305 },
+        { "placeName": "Saint-Rémy-de-Provence", "startYear": 1889, "endYear": 1890, "lat": 43.7764, "lng": 4.8326 },
+        { "placeName": "Auvers-sur-Oise", "startYear": 1890, "endYear": 1890, "lat": 49.0714, "lng": 2.1742 }
+      ],
+      "works": [
+        {
+          "id": "work-gogh-potato",
+          "title": "The Potato Eaters",
+          "year": 1885,
+          "inspiredLocationName": "Nuenen",
+          "lat": 51.4736,
+          "lng": 5.5528,
+          "summary": "A peasant family at supper, painted while van Gogh lived in Nuenen."
+        },
+        {
+          "id": "work-gogh-bedroom",
+          "title": "Bedroom in Arles",
+          "year": 1888,
+          "inspiredLocationName": "The Yellow House, Arles",
+          "lat": 43.6768,
+          "lng": 4.6305,
+          "summary": "His own bedroom in the Yellow House on Place Lamartine."
+        },
+        {
+          "id": "work-gogh-nightcafe",
+          "title": "The Night Café",
+          "year": 1888,
+          "inspiredLocationName": "Place du Forum, Arles",
+          "lat": 43.677,
+          "lng": 4.627,
+          "summary": "The all-night café on the Place du Forum in Arles."
+        },
+        {
+          "id": "work-gogh-sunflowers",
+          "title": "Sunflowers",
+          "year": 1888,
+          "inspiredLocationName": "Arles",
+          "lat": 43.6775,
+          "lng": 4.6288,
+          "summary": "Painted in Arles to decorate the room waiting for Paul Gauguin."
+        },
+        {
+          "id": "work-gogh-starry",
+          "title": "The Starry Night",
+          "year": 1889,
+          "inspiredLocationName": "Saint-Rémy-de-Provence",
+          "lat": 43.7764,
+          "lng": 4.8326,
+          "summary": "The view from his room at the asylum of Saint-Paul-de-Mausole, toward the town."
+        },
+        {
+          "id": "work-gogh-crows",
+          "title": "Wheatfield with Crows",
+          "year": 1890,
+          "inspiredLocationName": "Auvers-sur-Oise",
+          "lat": 49.0714,
+          "lng": 2.1742,
+          "summary": "A wheat field under a storm sky, painted in Auvers in the last weeks of his life."
+        }
+      ]
+    },
+    {
+      "id": "fig-nietzsche",
+      "categoryId": "philosopher",
+      "name": "Friedrich Nietzsche",
+      "birthYear": 1844,
+      "deathYear": 1900,
+      "bio": "German philosopher who left a professorship in Basel for a wandering life between the Alps, the Mediterranean coast, and Turin. Thus Spoke Zarathustra was written above the Engadin valley in Sils-Maria.",
+      "locations": [
+        { "placeName": "Röcken", "startYear": 1844, "endYear": 1849, "lat": 51.1667, "lng": 12.1167 },
+        { "placeName": "Naumburg", "startYear": 1850, "endYear": 1864, "lat": 51.1521, "lng": 11.8098 },
+        { "placeName": "Bonn", "startYear": 1864, "endYear": 1865, "lat": 50.7374, "lng": 7.0982 },
+        { "placeName": "Leipzig", "startYear": 1865, "endYear": 1869, "lat": 51.3397, "lng": 12.3731 },
+        { "placeName": "Basel", "startYear": 1869, "endYear": 1879, "lat": 47.5596, "lng": 7.5886 },
+        { "placeName": "Genoa", "startYear": 1879, "endYear": 1881, "lat": 44.4056, "lng": 8.9463 },
+        { "placeName": "Sils-Maria", "startYear": 1881, "endYear": 1888, "lat": 46.428, "lng": 9.766 },
+        { "placeName": "Turin", "startYear": 1888, "endYear": 1888, "lat": 45.0703, "lng": 7.6869 },
+        { "placeName": "Naumburg", "startYear": 1889, "endYear": 1897, "lat": 51.1521, "lng": 11.8098 },
+        { "placeName": "Weimar", "startYear": 1897, "endYear": 1900, "lat": 50.9795, "lng": 11.3235 }
+      ],
+      "works": [
+        {
+          "id": "work-nietzsche-tragedy",
+          "title": "The Birth of Tragedy",
+          "year": 1872,
+          "inspiredLocationName": "Basel",
+          "lat": 47.5596,
+          "lng": 7.5886,
+          "summary": "Written while Nietzsche was professor of philology at Basel."
+        },
+        {
+          "id": "work-nietzsche-zarathustra",
+          "title": "Thus Spoke Zarathustra",
+          "year": 1883,
+          "inspiredLocationName": "Sils-Maria",
+          "lat": 46.428,
+          "lng": 9.766,
+          "summary": "Conceived on walks above Sils-Maria, in the Upper Engadin."
+        },
+        {
+          "id": "work-nietzsche-beyond",
+          "title": "Beyond Good and Evil",
+          "year": 1886,
+          "inspiredLocationName": "Sils-Maria",
+          "lat": 46.433,
+          "lng": 9.77,
+          "summary": "Completed during the summers he spent in Sils-Maria."
+        },
+        {
+          "id": "work-nietzsche-ecce",
+          "title": "Ecce Homo",
+          "year": 1888,
+          "inspiredLocationName": "Turin",
+          "lat": 45.0703,
+          "lng": 7.6869,
+          "summary": "His autobiographical last book, written in Turin in the autumn of 1888."
+        }
+      ]
+    },
+    {
+      "id": "fig-beethoven",
+      "categoryId": "composer",
+      "name": "Ludwig van Beethoven",
+      "birthYear": 1770,
+      "deathYear": 1827,
+      "bio": "German composer born in Bonn who spent his working life in Vienna. The Pastoral symphony grew out of walks through the villages just north of the city, especially Heiligenstadt.",
+      "locations": [
+        { "placeName": "Bonn", "startYear": 1770, "endYear": 1792, "lat": 50.7374, "lng": 7.0982 },
+        { "placeName": "Vienna", "startYear": 1792, "endYear": 1827, "lat": 48.2082, "lng": 16.3738 }
+      ],
+      "works": [
+        {
+          "id": "work-beethoven-eroica",
+          "title": "Symphony No. 3, Eroica",
+          "year": 1804,
+          "inspiredLocationName": "Vienna",
+          "lat": 48.2082,
+          "lng": 16.3738,
+          "summary": "Composed in Vienna and first performed there in 1805."
+        },
+        {
+          "id": "work-beethoven-fidelio",
+          "title": "Fidelio",
+          "year": 1805,
+          "inspiredLocationName": "Vienna",
+          "lat": 48.2006,
+          "lng": 16.369,
+          "summary": "His only opera, premiered at the Theater an der Wien."
+        },
+        {
+          "id": "work-beethoven-pastoral",
+          "title": "Symphony No. 6, Pastoral",
+          "year": 1808,
+          "inspiredLocationName": "Heiligenstadt",
+          "lat": 48.255,
+          "lng": 16.36,
+          "summary": "A musical walk through the countryside at Heiligenstadt, on the edge of Vienna."
+        },
+        {
+          "id": "work-beethoven-ninth",
+          "title": "Symphony No. 9",
+          "year": 1824,
+          "inspiredLocationName": "Vienna",
+          "lat": 48.2082,
+          "lng": 16.369,
+          "summary": "Premiered at the Kärntnertor Theater in Vienna in May 1824."
+        }
+      ]
+    }
+  ]
+}

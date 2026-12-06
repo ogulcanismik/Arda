@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f4f1ea;
+  color: #1c1917;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #e7e2d8;
+  font-family: inherit;
+}
+
+.leaflet-marker-icon.arda-pin,
+.leaflet-marker-icon.arda-work {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(251, 250, 246, 0.88) !important;
+  color: #57534e !important;
+}
+
+.work-pin {
+  filter: drop-shadow(0 0 6px rgba(180, 83, 9, 0.9));
+  animation: arda-pulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes arda-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-pin {
+    animation: none;
+  }
+}
+
+.year-slider {
+  accent-color: #0f766e;
+  height: 1.6rem;
+}
