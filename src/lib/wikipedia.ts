@@ -1,3 +1,5 @@
+import { fetchWithBackoff } from './http.ts'
+
 export interface WikiSummary {
   title: string
   extract: string
@@ -23,12 +25,6 @@ export class DisambiguationError extends Error {
   }
 }
 
-function linkSignals(signal: AbortSignal | undefined, timeoutMs: number): AbortSignal {
-  const timeout = AbortSignal.timeout(timeoutMs)
-  if (!signal) return timeout
-  return AbortSignal.any([signal, timeout])
-}
-
 export async function searchWikipedia(query: string, signal?: AbortSignal): Promise<string[]> {
   const url = new URL('https://en.wikipedia.org/w/api.php')
   url.searchParams.set('action', 'opensearch')
@@ -36,7 +32,7 @@ export async function searchWikipedia(query: string, signal?: AbortSignal): Prom
   url.searchParams.set('origin', '*')
   url.searchParams.set('limit', '8')
   url.searchParams.set('search', query)
-  const response = await fetch(url, { signal: linkSignals(signal, 12000) })
+  const response = await fetchWithBackoff(url, {}, { timeoutMs: 12000, signal })
   if (!response.ok) throw new Error(`Wikipedia search failed (${response.status})`)
   const data: unknown = await response.json()
   if (!Array.isArray(data) || !Array.isArray(data[1])) return []
@@ -91,7 +87,7 @@ export async function fetchArticleLinks(
   parseUrl.searchParams.set('redirects', '1')
   parseUrl.searchParams.set('page', title)
   parseUrl.searchParams.set('prop', 'links')
-  const parseResponse = await fetch(parseUrl, { signal: linkSignals(signal, 12000) })
+  const parseResponse = await fetchWithBackoff(parseUrl, {}, { timeoutMs: 12000, signal })
   if (!parseResponse.ok) throw new Error(`Wikipedia links failed (${parseResponse.status})`)
   const parsed = (await parseResponse.json()) as ParseResponse
   const titles = (parsed.parse?.links ?? [])
@@ -108,7 +104,11 @@ export async function fetchArticleLinks(
   queryUrl.searchParams.set('titles', titles.join('|'))
   queryUrl.searchParams.set('prop', 'pageprops')
   queryUrl.searchParams.set('ppprop', 'wikibase_item')
-  const queryResponse = await fetch(queryUrl, { signal: linkSignals(signal, 12000) })
+  const queryResponse = await fetchWithBackoff(
+    queryUrl,
+    {},
+    { timeoutMs: 12000, signal },
+  )
   if (!queryResponse.ok) throw new Error(`Wikipedia links failed (${queryResponse.status})`)
   const data = (await queryResponse.json()) as LinksQueryResponse
   const qidByTitle = new Map<string, string>()
@@ -128,10 +128,11 @@ export async function fetchArticleLinks(
 
 export async function fetchSummary(title: string, signal?: AbortSignal): Promise<WikiSummary> {
   const slug = encodeURIComponent(title.trim().replace(/ /g, '_'))
-  const response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`, {
-    signal: linkSignals(signal, 12000),
-    headers: { Accept: 'application/json' },
-  })
+  const response = await fetchWithBackoff(
+    `https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`,
+    { headers: { Accept: 'application/json' } },
+    { timeoutMs: 12000, signal },
+  )
   if (response.status === 404) throw new Error(`No Wikipedia page found for “${title}”.`)
   if (!response.ok) throw new Error(`Wikipedia summary failed (${response.status})`)
   const data = (await response.json()) as SummaryResponse

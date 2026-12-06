@@ -5,6 +5,7 @@ import { getCategoryIcon } from '../../lib/icons.tsx'
 import type { FigureDraft, FigureLocation, Work } from '../../types.ts'
 import { RelatedPeople } from '../RelatedPeople.tsx'
 import { PlaceSearch } from './PlaceSearch.tsx'
+import { TraitPicker } from './TraitPicker.tsx'
 
 const fieldClass =
   'h-10 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm outline-none focus:border-teal-700'
@@ -136,6 +137,12 @@ export function ReviewModal({
               />
             </label>
           </div>
+
+          <TraitPicker
+            categoryId={draft.categoryId}
+            traitIds={draft.traitIds}
+            onChange={(traitIds) => onChange({ ...draft, traitIds })}
+          />
 
           <section>
             <h3 className="font-serif text-lg text-stone-900">Places lived</h3>

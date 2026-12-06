@@ -1,3 +1,5 @@
+import { fetchWithBackoff } from './http.ts'
+
 export interface GeocodeHit {
   placeName: string
   lat: number
@@ -28,10 +30,11 @@ export function geocodePlace(query: string, signal?: AbortSignal): Promise<Geoco
     url.searchParams.set('format', 'jsonv2')
     url.searchParams.set('q', trimmed)
     url.searchParams.set('limit', '5')
-    const response = await fetch(url, {
-      signal,
-      headers: { 'Accept-Language': 'en' },
-    })
+    const response = await fetchWithBackoff(
+      url,
+      { headers: { 'Accept-Language': 'en' } },
+      { timeoutMs: 12000, signal },
+    )
     if (!response.ok) throw new Error(`Place search failed (${response.status})`)
     const data = (await response.json()) as NominatimHit[]
     return data.flatMap((hit) => {

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useFigures } from '../../context/FiguresContext.tsx'
 import { formatLifespan, formatYearSpan, initials } from '../../lib/format.ts'
 import { getCategoryIcon } from '../../lib/icons.tsx'
+import { traitById } from '../../lib/traits.ts'
 import { locationAtYear } from '../../lib/timeline.ts'
 import type { HistoricalFigure, InfluenceLink } from '../../types.ts'
 import { RelatedPeople } from '../RelatedPeople.tsx'
@@ -97,6 +98,19 @@ export function FigureDrawer({ figure }: { figure: HistoricalFigure }) {
                 <Icon size={12} />
                 {category.name}
               </p>
+            )}
+            {(figure.traitIds?.length ?? 0) > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1">
+                {figure.traitIds?.map((id) => {
+                  const trait = traitById(id)
+                  if (!trait) return null
+                  return (
+                    <span key={id} className="rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-600">
+                      {trait.name}
+                    </span>
+                  )
+                })}
+              </div>
             )}
           </div>
         </div>

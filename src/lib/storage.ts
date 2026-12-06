@@ -1,15 +1,78 @@
+import rawExtraAuthors from '../data/extraAuthors.json' with { type: 'json' }
+import rawAssignments from '../data/traitAssignments.json' with { type: 'json' }
+import rawKnowledge from '../data/knowledgeTraits.json' with { type: 'json' }
 import rawLegacy from '../data/legacySix.json' with { type: 'json' }
 import rawSeed from '../data/seedData.json' with { type: 'json' }
 import type { Category, Dataset, FigureLocation, HistoricalFigure, RelatedPerson, Work } from '../types.ts'
 import { namesMatch } from './format.ts'
 import { isInfluenceLink } from './influence.ts'
+import { normalizeTraitIds } from './traits.ts'
 
 const STORAGE_KEY = 'arda.figures.v1'
+const traitAssignments = rawAssignments as Record<string, string[]>
+const knowledgeTraits = rawKnowledge as Record<string, string[]>
 
 export const seedData: Dataset = rawSeed
 
+type AuthorRow = [string, number, number | null]
+
+function authorSlug(name: string): string {
+  const base = name
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return base || 'author'
+}
+
+/** Kept outside the main seed file so a full rewrite of that file does not drop the author list. */
+export function appendExtraAuthors(figures: HistoricalFigure[]): HistoricalFigure[] {
+  const names = new Set(figures.map((figure) => figure.name.trim().toLocaleLowerCase()))
+  const ids = new Set(figures.map((figure) => figure.id))
+  const next = [...figures]
+  for (const row of rawExtraAuthors as AuthorRow[]) {
+    const [name, birthYear, deathYear] = row
+    const key = name.trim().toLocaleLowerCase()
+    if (names.has(key)) continue
+    let id = `author-${authorSlug(name)}`
+    let n = 2
+    while (ids.has(id)) {
+      id = `author-${authorSlug(name)}-${n}`
+      n += 1
+    }
+    ids.add(id)
+    names.add(key)
+    next.push({
+      id,
+      categoryId: 'author',
+      name,
+      birthYear,
+      deathYear,
+      bio: '',
+      locations: [],
+      works: [],
+    })
+  }
+  return next
+}
+
 export function cloneSeed(): Dataset {
-  return JSON.parse(JSON.stringify(rawSeed)) as Dataset
+  const data = JSON.parse(JSON.stringify(rawSeed)) as Dataset
+  data.figures = appendExtraAuthors(data.figures).map(withAssignedTraits)
+  return data
+}
+
+function withAssignedTraits(figure: HistoricalFigure): HistoricalFigure {
+  if (figure.traitIds != null) {
+    const traitIds = normalizeTraitIds(figure.traitIds) ?? []
+    return { ...figure, traitIds }
+  }
+  if (!figure.wikidataId) return figure
+  const source = Object.prototype.hasOwnProperty.call(knowledgeTraits, figure.wikidataId)
+    ? knowledgeTraits[figure.wikidataId]
+    : traitAssignments[figure.wikidataId]
+  const assigned = normalizeTraitIds(source)
+  return assigned ? { ...figure, traitIds: assigned } : figure
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -90,6 +153,9 @@ export function isFigure(value: unknown): value is HistoricalFigure {
   if (value.influenced != null && (!Array.isArray(value.influenced) || !value.influenced.every(isInfluenceLink))) {
     return false
   }
+  if (value.traitIds != null && (!Array.isArray(value.traitIds) || value.traitIds.some((id) => typeof id !== 'string' || id.length === 0))) {
+    return false
+  }
   if (!Array.isArray(value.locations) || !value.locations.every(isLocation)) return false
   if (!Array.isArray(value.works) || !value.works.every(isWork)) return false
   return true
@@ -164,12 +230,15 @@ function mergeCategories(stored: Category[], catalog: Category[]): Category[] {
 }
 
 function enrichFromCatalog(figure: HistoricalFigure, catalog: HistoricalFigure | undefined): HistoricalFigure {
-  if (!catalog) return figure
-  const influencedBy = figure.influencedBy?.length ? figure.influencedBy : catalog.influencedBy
-  const influenced = figure.influenced?.length ? figure.influenced : catalog.influenced
+  const traitIds =
+    figure.traitIds != null ? (normalizeTraitIds(figure.traitIds) ?? []) : catalog?.traitIds
+  const base = traitIds ? { ...figure, traitIds } : figure
+  if (!catalog) return base
+  const influencedBy = base.influencedBy?.length ? base.influencedBy : catalog.influencedBy
+  const influenced = base.influenced?.length ? base.influenced : catalog.influenced
   return {
-    ...figure,
-    ...(figure.wikidataId || !catalog.wikidataId ? {} : { wikidataId: catalog.wikidataId }),
+    ...base,
+    ...(base.wikidataId || !catalog.wikidataId ? {} : { wikidataId: catalog.wikidataId }),
     ...(influencedBy?.length ? { influencedBy } : {}),
     ...(influenced?.length ? { influenced } : {}),
   }

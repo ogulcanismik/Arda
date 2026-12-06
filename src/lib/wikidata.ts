@@ -1,4 +1,7 @@
+import { fetchWithBackoff } from './http.ts'
 import { parseWktPoint, yearFromBinding } from './parsers.ts'
+import { roleQids } from './traits.ts'
+import type { TraitStatement } from './traits.ts'
 import type { FigureLocation, Work } from '../types.ts'
 
 export interface SparqlValue {
@@ -249,10 +252,11 @@ async function runSparql(query: string, signal?: AbortSignal): Promise<SparqlBin
   url.searchParams.set('origin', '*')
   url.searchParams.set('format', 'json')
   url.searchParams.set('query', query)
-  const response = await fetch(url, {
-    signal,
-    headers: { Accept: 'application/sparql-results+json' },
-  })
+  const response = await fetchWithBackoff(
+    url,
+    { headers: { Accept: 'application/sparql-results+json' } },
+    { timeoutMs: 25000, signal },
+  )
   if (!response.ok) throw new Error(`Wikidata failed (${response.status})`)
   const data = (await response.json()) as SparqlResponse
   return data.results?.bindings ?? []
@@ -299,6 +303,41 @@ export async function filterHumanIds(qids: string[], signal?: AbortSignal): Prom
     }
   }
   return humans
+}
+
+export async function fetchTraitStatements(qid: string, signal?: AbortSignal): Promise<TraitStatement[]> {
+  if (!/^Q[1-9]\d*$/.test(qid)) return []
+  const roles = roleQids().filter((id) => /^Q[1-9]\d*$/.test(id))
+  const roleValues = roles.map((id) => `wd:${id}`).join(' ')
+  const roleClause = roleValues
+    ? `UNION {
+    ?person wdt:P106|wdt:P39 ?direct .
+    ?direct wdt:P279? ?role .
+    FILTER(?role IN (${roleValues}))
+  }`
+    : ''
+  const query = `
+SELECT DISTINCT ?direct ?parent WHERE {
+  BIND(wd:${qid} AS ?person)
+  {
+    ?person wdt:P135|wdt:P1142|wdt:P136 ?direct .
+    OPTIONAL { ?direct wdt:P279 ?parent }
+  } UNION {
+    ?person wdt:P106|wdt:P101 ?direct .
+    ?direct wdt:P279 ?parent .
+  } ${roleClause}
+}`
+  const rows = await runSparql(query, withTimeout(signal, 20000))
+  const parents = new Map<string, Set<string>>()
+  for (const row of rows) {
+    const direct = qidOf(row.direct?.value)
+    if (!direct) continue
+    const bucket = parents.get(direct) ?? new Set<string>()
+    const parent = qidOf(row.parent?.value)
+    if (parent) bucket.add(parent)
+    parents.set(direct, bucket)
+  }
+  return [...parents.entries()].map(([direct, values]) => ({ direct, parents: [...values] }))
 }
 
 export async function fetchWikidataPerson(qid: string, signal?: AbortSignal): Promise<StructuredPerson> {

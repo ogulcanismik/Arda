@@ -5,6 +5,7 @@ import { influenceMarkers } from '../../lib/influence.ts'
 import { locationAtYear } from '../../lib/timeline.ts'
 import { CategoryPills } from './CategoryPills.tsx'
 import { FigureDrawer } from './FigureDrawer.tsx'
+import { TraitPills } from './TraitPills.tsx'
 import { MapView, type FigurePin } from './MapView.tsx'
 import { TimeSlider } from './TimeSlider.tsx'
 
@@ -14,11 +15,13 @@ export function ExploreView({ active }: { active: boolean }) {
     categories,
     year,
     categoryFilter,
+    traitFilter,
     selectedFigureId,
     selectedWorkId,
     flyToken,
     selectFigure,
     setCategoryFilter,
+    setTraitFilter,
   } = useFigures()
   const [search, setSearch] = useState('')
   const [hoveredId, setHoveredId] = useState<string | null>(null)
@@ -34,12 +37,12 @@ export function ExploreView({ active }: { active: boolean }) {
   }
 
   const alive = useMemo(
-    () => filterFigures(figures, { year, categoryId: categoryFilter, search: '' }),
-    [figures, year, categoryFilter],
+    () => filterFigures(figures, { year, categoryId: categoryFilter, traitId: traitFilter, search: '' }),
+    [figures, year, categoryFilter, traitFilter],
   )
   const visible = useMemo(
-    () => filterFigures(figures, { year, categoryId: categoryFilter, search }),
-    [figures, year, categoryFilter, search],
+    () => filterFigures(figures, { year, categoryId: categoryFilter, traitId: traitFilter, search }),
+    [figures, year, categoryFilter, traitFilter, search],
   )
 
   const pins = useMemo(() => {
@@ -88,6 +91,7 @@ export function ExploreView({ active }: { active: boolean }) {
     const figure = figures.find((item) => item.id === id)
     if (!figure) return
     if (categoryFilter !== 'all' && figure.categoryId !== categoryFilter) setCategoryFilter('all')
+    if (traitFilter !== 'all' && !(figure.traitIds ?? []).includes(traitFilter)) setTraitFilter('all')
     if (search.trim() && !figure.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())) setSearch('')
     selectFigure(id)
   }
@@ -110,6 +114,7 @@ export function ExploreView({ active }: { active: boolean }) {
           </p>
         </div>
         <CategoryPills />
+        <TraitPills />
         {unplaced > 0 && (
           <p className="text-xs text-stone-500">
             {unplaced === 1 ? '1 figure has' : `${unplaced} figures have`} no coordinates for {year}.
@@ -140,7 +145,7 @@ export function ExploreView({ active }: { active: boolean }) {
           )}
           {visible.length === 0 && (
             <p className="pointer-events-none absolute top-4 left-1/2 z-[500] -translate-x-1/2 rounded-full bg-white/95 px-3 py-1.5 text-sm text-stone-600 shadow">
-              {search.trim() || categoryFilter !== 'all'
+              {search.trim() || categoryFilter !== 'all' || traitFilter !== 'all'
                 ? `No one matches this filter in ${year}.`
                 : `No one in the library is on the map in ${year}.`}
             </p>

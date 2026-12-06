@@ -1,5 +1,6 @@
 import type { FigureDraft, FigureLocation, HistoricalFigure, InfluenceLink, Work } from '../types.ts'
 import { isInfluenceLink } from './influence.ts'
+import { normalizeTraitIds } from './traits.ts'
 
 export function figureToDraft(figure: HistoricalFigure): FigureDraft {
   return {
@@ -13,6 +14,7 @@ export function figureToDraft(figure: HistoricalFigure): FigureDraft {
     ...(figure.wikidataId ? { wikidataId: figure.wikidataId } : {}),
     ...(figure.influencedBy?.length ? { influencedBy: figure.influencedBy.map((link) => ({ ...link })) } : {}),
     ...(figure.influenced?.length ? { influenced: figure.influenced.map((link) => ({ ...link })) } : {}),
+    traitIds: [...(figure.traitIds ?? [])],
     locations: figure.locations.map((location) => ({ ...location })),
     works: figure.works.map((work) => ({ ...work })),
   }
@@ -122,6 +124,7 @@ export function draftToFigure(
   const wikidataId = draft.wikidataId && /^Q[1-9]\d*$/.test(draft.wikidataId) ? draft.wikidataId : undefined
   const influencedBy = cleanInfluence(draft.influencedBy)
   const influenced = cleanInfluence(draft.influenced)
+  const traitIds = normalizeTraitIds(draft.traitIds) ?? []
   return {
     ok: true,
     figure: {
@@ -135,6 +138,7 @@ export function draftToFigure(
       ...(wikidataId ? { wikidataId } : {}),
       ...(influencedBy ? { influencedBy } : {}),
       ...(influenced ? { influenced } : {}),
+      traitIds,
       locations,
       works,
     },

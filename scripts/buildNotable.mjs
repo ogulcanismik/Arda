@@ -9,6 +9,8 @@
  *   a birth place (wdt:P19) that has coordinates (wdt:P625), an English label,
  *   an English Wikipedia sitelink, and an optional death date (wdt:P570).
  * People are deduped by Q-id. The first occupation that returns someone wins their category.
+ * Author occupations are first: the old order filled the 1,000-person cap with
+ * philosophers, composers, painters, and scientists, so writers never got in.
  * Queries go to QLever's Wikidata SPARQL endpoint first (same query text) because the
  * official query service was returning 504s; on failure the same query is tried once
  * on https://query.wikidata.org/sparql, then that occupation is skipped.
@@ -36,6 +38,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 `
 
 const OCCUPATIONS = [
+  { id: 'Q36180', label: 'writer', categoryId: 'author' },
+  { id: 'Q49757', label: 'poet', categoryId: 'author' },
+  { id: 'Q6625963', label: 'novelist', categoryId: 'author' },
+  { id: 'Q214917', label: 'playwright', categoryId: 'author' },
   { id: 'Q4964182', label: 'philosopher', categoryId: 'philosopher' },
   { id: 'Q36834', label: 'composer', categoryId: 'composer' },
   { id: 'Q1028181', label: 'painter', categoryId: 'painter' },
@@ -51,10 +57,6 @@ const OCCUPATIONS = [
   { id: 'Q33999', label: 'actor', categoryId: 'performer' },
   { id: 'Q2526255', label: 'film director', categoryId: 'performer' },
   { id: 'Q177220', label: 'singer', categoryId: 'musician' },
-  { id: 'Q36180', label: 'writer', categoryId: 'author' },
-  { id: 'Q49757', label: 'poet', categoryId: 'author' },
-  { id: 'Q6625963', label: 'novelist', categoryId: 'author' },
-  { id: 'Q214917', label: 'playwright', categoryId: 'author' },
 ]
 
 const CATEGORIES = [

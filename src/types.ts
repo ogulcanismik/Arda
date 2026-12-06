@@ -48,6 +48,8 @@ export interface HistoricalFigure {
   wikidataId?: string
   influencedBy?: InfluenceLink[]
   influenced?: InfluenceLink[]
+  /** Movements, schools, ideologies, or roles such as Impressionism or feminism. */
+  traitIds?: string[]
   locations: FigureLocation[]
   works: Work[]
 }
@@ -68,6 +70,7 @@ export interface FigureDraft {
   wikidataId?: string
   influencedBy?: InfluenceLink[]
   influenced?: InfluenceLink[]
+  traitIds?: string[]
   locations: FigureLocation[]
   works: Work[]
 }

@@ -11,6 +11,7 @@ import {
 import { namesMatch } from '../lib/format.ts'
 import { cloneSeed, loadDataset, saveDataset } from '../lib/storage.ts'
 import { bestYearForFigure, busiestYear, calendarYear, yearBounds } from '../lib/timeline.ts'
+import { traitAppliesToCategory } from '../lib/traits.ts'
 import type { Category, Dataset, FigureDraft, HistoricalFigure, TabId } from '../types.ts'
 
 interface FiguresContextValue {
@@ -20,16 +21,16 @@ interface FiguresContextValue {
   year: number
   yearMin: number
   yearMax: number
-  playing: boolean
   categoryFilter: string
+  traitFilter: string
   selectedFigureId: string | null
   selectedWorkId: string | null
   flyToken: number
   setTab: (tab: TabId) => void
   setYear: (year: number) => void
   stepYear: (delta: number) => void
-  setPlaying: (playing: boolean) => void
   setCategoryFilter: (id: string) => void
+  setTraitFilter: (id: string) => void
   selectFigure: (id: string | null) => void
   selectWork: (figureId: string, workId: string) => void
   toggleWork: (figureId: string, workId: string) => void
@@ -68,8 +69,8 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
   const [categories, setCategories] = useState<Category[]>(initial.categories)
   const [figures, setFigures] = useState<HistoricalFigure[]>(initial.figures)
   const [tab, setTabState] = useState<TabId>(readTab)
-  const [playing, setPlaying] = useState(false)
-  const [categoryFilter, setCategoryFilter] = useState('all')
+  const [categoryFilter, setCategoryFilterState] = useState('all')
+  const [traitFilter, setTraitFilter] = useState('all')
   const [selectedFigureId, setSelectedFigureId] = useState<string | null>(null)
   const [selectedWorkId, setSelectedWorkId] = useState<string | null>(null)
   const [flyToken, setFlyToken] = useState(0)
@@ -114,6 +115,14 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
   )
 
   const clearReviewRequest = useCallback(() => setReviewRequest(null), [])
+
+  const setCategoryFilter = useCallback((id: string) => {
+    setCategoryFilterState(id)
+    setTraitFilter((current) => {
+      if (current === 'all' || id === 'all') return current
+      return traitAppliesToCategory(current, id) ? current : 'all'
+    })
+  }, [])
 
   const setYear = useCallback(
     (value: number) => {
@@ -189,8 +198,8 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     setYearState(busiestYear(data.figures, nextBounds.min, nextBounds.max))
     setSelectedFigureId(null)
     setSelectedWorkId(null)
-    setPlaying(false)
-    setCategoryFilter('all')
+    setCategoryFilterState('all')
+    setTraitFilter('all')
   }, [])
 
   const replaceDataset = useCallback(
@@ -208,8 +217,8 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     (id: string, known?: HistoricalFigure) => {
       const figure = figures.find((item) => item.id === id) ?? (known?.id === id ? known : undefined)
       if (!figure) return
-      setCategoryFilter('all')
-      setPlaying(false)
+      setCategoryFilterState('all')
+      setTraitFilter('all')
       setYear(bestYearForFigure(figure, calendarYear()))
       setSelectedFigureId(id)
       setSelectedWorkId(null)
@@ -231,16 +240,16 @@ export function FiguresProvider({ children }: { children: ReactNode }) {
     year,
     yearMin: bounds.min,
     yearMax: bounds.max,
-    playing,
     categoryFilter,
+    traitFilter,
     selectedFigureId,
     selectedWorkId,
     flyToken,
     setTab,
     setYear,
     stepYear,
-    setPlaying,
     setCategoryFilter,
+    setTraitFilter,
     selectFigure,
     selectWork,
     toggleWork,
