@@ -6,6 +6,7 @@ import {
   isAlive,
   locationAtYear,
   offsetCoincidentPoints,
+  searchPresence,
   yearBounds,
 } from './timeline.ts'
 
@@ -67,6 +68,28 @@ describe('timeline', () => {
 
   it('opens a figure on a year that has a residence', () => {
     expect(bestYearForFigure(subject, 2026)).toBe(1870)
+  })
+
+  it('marks the years a searched person can be found', () => {
+    const dated = figure({
+      id: 'dated',
+      name: 'Dated Person',
+      birthYear: 1800,
+      deathYear: 1900,
+      locations: [
+        { placeName: 'Early', startYear: 1800, endYear: 1810, lat: 1, lng: 1 },
+        { placeName: 'Late', startYear: 1850, endYear: 1860, lat: 2, lng: 2 },
+      ],
+    })
+    const nowhere = figure({ id: 'nowhere', name: 'Dated Ghost', birthYear: 1800, deathYear: 1900 })
+    expect(searchPresence([subject, dated, nowhere], 'dated', { min: 1700, max: 2000 }, { categoryIds: ['author'] })).toEqual([
+      { start: 1800, end: 1810, names: ['Dated Person'] },
+      { start: 1850, end: 1860, names: ['Dated Person'] },
+    ])
+    expect(searchPresence([subject], 'a', { min: 1800, max: 1900 }, { categoryIds: ['author'] })).toEqual([
+      { start: 1850, end: 1890, names: ['a'] },
+    ])
+    expect(searchPresence([subject], '', { min: 1800, max: 1900 }, { categoryIds: ['author'] })).toEqual([])
   })
 
   it('spreads pins that share a coordinate', () => {

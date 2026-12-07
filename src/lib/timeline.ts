@@ -40,6 +40,75 @@ export function locationAtYear(figure: HistoricalFigure, year: number): FigureLo
   return timeless[0] ?? null
 }
 
+export interface YearSpan {
+  start: number
+  end: number
+  names: string[]
+}
+
+/** Years a person can appear on the map: alive, and a place to put them. */
+export function presenceSpans(figure: HistoricalFigure, maxYear: number): YearSpan[] {
+  const end = figure.deathYear ?? maxYear
+  if (end < figure.birthYear) return []
+  const located = figure.locations.filter(
+    (location) => Number.isFinite(location.lat) && Number.isFinite(location.lng),
+  )
+  if (located.length === 0) return []
+  const names = [figure.name]
+  const timeless = located.some((location) => location.startYear == null && location.endYear == null)
+  if (timeless) return [{ start: figure.birthYear, end, names }]
+
+  const spans: YearSpan[] = []
+  for (const location of located) {
+    const start = Math.max(figure.birthYear, location.startYear ?? figure.birthYear)
+    const stop = Math.min(end, location.endYear ?? end)
+    if (start <= stop) spans.push({ start, end: stop, names })
+  }
+  return mergeYearSpans(spans)
+}
+
+export function mergeYearSpans(spans: YearSpan[]): YearSpan[] {
+  const sorted = spans
+    .filter((span) => span.start <= span.end)
+    .sort((a, b) => a.start - b.start || a.end - b.end)
+  const merged: YearSpan[] = []
+  for (const span of sorted) {
+    const last = merged.at(-1)
+    if (last && span.start <= last.end + 1) {
+      last.end = Math.max(last.end, span.end)
+      for (const name of span.names) {
+        if (!last.names.includes(name)) last.names.push(name)
+      }
+    } else {
+      merged.push({ start: span.start, end: span.end, names: [...span.names] })
+    }
+  }
+  return merged
+}
+
+/** Life spans of people whose names match, ignoring the slider's current year. */
+export function searchPresence(
+  figures: HistoricalFigure[],
+  query: string,
+  bounds: { min: number; max: number },
+  filters: { categoryIds: readonly string[]; traitId?: string } = { categoryIds: [] },
+): YearSpan[] {
+  const needle = query.trim().toLocaleLowerCase()
+  if (!needle) return []
+  const spans: YearSpan[] = []
+  for (const figure of figures) {
+    if (!figure.name.toLocaleLowerCase().includes(needle)) continue
+    if (!filters.categoryIds.includes(figure.categoryId)) continue
+    if (filters.traitId && filters.traitId !== 'all' && !(figure.traitIds ?? []).includes(filters.traitId)) continue
+    for (const span of presenceSpans(figure, bounds.max)) {
+      const start = Math.max(span.start, bounds.min)
+      const end = Math.min(span.end, bounds.max)
+      if (start <= end) spans.push({ start, end, names: span.names })
+    }
+  }
+  return mergeYearSpans(spans)
+}
+
 export function yearBounds(
   figures: HistoricalFigure[],
   currentYear: number,

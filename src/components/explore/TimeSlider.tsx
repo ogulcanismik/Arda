@@ -1,8 +1,12 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useFigures } from '../../context/FiguresContext.tsx'
+import type { YearSpan } from '../../lib/timeline.ts'
 
-export function TimeSlider({ aliveCount }: { aliveCount: number }) {
+const THUMB = 16
+
+export function TimeSlider({ aliveCount, presence }: { aliveCount: number; presence: YearSpan[] }) {
   const { year, yearMin, yearMax, setYear, stepYear } = useFigures()
+  const span = Math.max(yearMax - yearMin, 1)
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -27,16 +31,38 @@ export function TimeSlider({ aliveCount }: { aliveCount: number }) {
           <ChevronRight size={18} />
         </button>
       </div>
-      <input
-        className="year-slider block h-6 w-full min-w-0 flex-1 basis-0"
-        type="range"
-        min={yearMin}
-        max={yearMax}
-        value={year}
-        aria-label="Year"
-        aria-valuetext={String(year)}
-        onChange={(event) => setYear(Number(event.target.value))}
-      />
+      <div className="relative h-6 min-w-0 flex-1 basis-0">
+        <div className="pointer-events-none absolute top-1/2 right-2 left-2 h-1 -translate-y-1/2 rounded-full bg-stone-300" />
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          {presence.map((mark) => {
+            const start = (Math.min(Math.max(mark.start, yearMin), yearMax) - yearMin) / span
+            const end = (Math.min(Math.max(mark.end, yearMin), yearMax) - yearMin) / span
+            const names = mark.names.length > 3 ? `${mark.names.slice(0, 3).join(', ')} and ${mark.names.length - 3} more` : mark.names.join(', ')
+            const years = mark.start === mark.end ? String(mark.start) : `${mark.start}–${mark.end}`
+            return (
+              <span
+                key={`${mark.start}-${mark.end}-${names}`}
+                title={`${names}, ${years}`}
+                className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-teal-700"
+                style={{
+                  left: `calc(${start * 100}% - ${start * THUMB}px)`,
+                  width: `calc(${(end - start) * 100}% - ${(end - start) * THUMB}px + ${THUMB}px)`,
+                }}
+              />
+            )
+          })}
+        </div>
+        <input
+          className="year-slider relative z-10 block w-full"
+          type="range"
+          min={yearMin}
+          max={yearMax}
+          value={year}
+          aria-label="Year"
+          aria-valuetext={presence.length > 0 ? `${year}. Matching people are marked on the slider.` : String(year)}
+          onChange={(event) => setYear(Number(event.target.value))}
+        />
+      </div>
       <p className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600">
         {aliveCount} alive
       </p>

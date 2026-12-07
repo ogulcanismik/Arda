@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFigures } from '../../context/FiguresContext.tsx'
 import { filterFigures } from '../../lib/exploreFilter.ts'
 import { influenceMarkers } from '../../lib/influence.ts'
-import { locationAtYear } from '../../lib/timeline.ts'
+import { locationAtYear, searchPresence } from '../../lib/timeline.ts'
 import type { HistoricalFigure } from '../../types.ts'
 import { CategoryPills } from './CategoryPills.tsx'
 import { FigureDrawer } from './FigureDrawer.tsx'
@@ -15,6 +15,8 @@ export function ExploreView({ active }: { active: boolean }) {
     figures,
     categories,
     year,
+    yearMin,
+    yearMax,
     enabledCategoryIds,
     traitFilter,
     selectedFigureId,
@@ -36,6 +38,12 @@ export function ExploreView({ active }: { active: boolean }) {
     }
     hoverTimer.current = window.setTimeout(() => setHoveredId(null), 350)
   }
+
+  const presence = useMemo(
+    () =>
+      searchPresence(figures, search, { min: yearMin, max: yearMax }, { categoryIds: enabledCategoryIds, traitId: traitFilter }),
+    [figures, search, yearMin, yearMax, enabledCategoryIds, traitFilter],
+  )
 
   const alive = useMemo(
     () => filterFigures(figures, { year, categoryIds: enabledCategoryIds, traitId: traitFilter, search: '' }),
@@ -118,7 +126,7 @@ export function ExploreView({ active }: { active: boolean }) {
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-col">
       <div className="shrink-0 space-y-2.5 border-b border-stone-200/80 bg-[#fbfaf6]/95 px-4 py-3">
-        <TimeSlider aliveCount={alive.length} />
+        <TimeSlider aliveCount={alive.length} presence={presence} />
         <div className="flex flex-wrap items-center gap-2">
           <input
             type="search"
