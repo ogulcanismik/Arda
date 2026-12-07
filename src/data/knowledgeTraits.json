@@ -1,242 +1,747 @@
 {
-  "Q296": ["impressionism"],
-  "Q34618": ["realism"],
-  "Q34661": ["symbolism", "art-nouveau"],
-  "Q37571": ["abstract-expressionism"],
-  "Q34013": ["post-impressionism"],
-  "Q9319": ["mannerism"],
-  "Q9440": ["renaissance"],
-  "Q9342": ["renaissance"],
-  "Q37562": ["renaissance"],
-  "Q9348": ["mannerism"],
-  "Q37693": ["post-impressionism", "symbolism"],
-  "Q33978": ["modernism"],
-  "Q35548": ["post-impressionism"],
-  "Q301": ["mannerism"],
-  "Q41406": ["expressionism", "symbolism"],
-  "Q40599": ["impressionism", "realism"],
-  "Q297": ["baroque"],
-  "Q120993": ["modernism"],
-  "Q122382": ["romanticism"],
-  "Q42207": ["baroque"],
-  "Q39931": ["impressionism"],
-  "Q5589": ["fauvism"],
-  "Q159566": ["abstract-expressionism"],
-  "Q5599": ["baroque"],
-  "Q5577": ["surrealism"],
-  "Q5547": ["neoclassicism"],
-  "Q160252": ["neoclassicism"],
-  "Q5597": ["renaissance"],
-  "Q104884": ["romanticism"],
-  "Q5592": ["renaissance"],
-  "Q5593": ["cubism"],
-  "Q160538": ["baroque"],
-  "Q157183": ["cubism"],
-  "Q157194": ["surrealism"],
-  "Q365068": ["impressionism"],
-  "Q5582": ["post-impressionism"],
-  "Q33981": ["expressionism"],
-  "Q44054": ["expressionism"],
-  "Q157578": ["cubism"],
-  "Q160448": ["modernism"],
-  "Q161143": ["expressionism"],
-  "Q162105": ["expressionism"],
-  "Q123071": ["symbolism"],
-  "Q6682": ["romanticism"],
-  "Q241732": ["realism"],
-  "Q466477": ["feminism"],
-  "Q117012": ["conceptual-art", "feminism"],
-  "Q241185": ["conceptual-art", "contemporary-art"],
-  "Q159409": ["surrealism", "contemporary-art"],
-  "Q153739": ["dada", "surrealism"],
-  "Q83158": ["surrealism"],
-  "Q448845": ["pop-art"],
-  "Q83578": ["expressionism"],
-  "Q75858": ["expressionism", "contemporary-art"],
-  "Q67231": ["expressionism", "contemporary-art"],
-  "Q158099": ["contemporary-art"],
-  "Q112856": ["symbolism"],
-  "Q84250": ["art-nouveau"],
-  "Q86346": ["art-nouveau"],
-  "Q118798": ["modernism"],
-  "Q4724": ["modernism"],
-  "Q78884": ["postmodernism"],
-  "Q159612": ["modernism"],
-  "Q930": ["modernism"],
-  "Q113775": ["modernism"],
-  "Q76426": ["abstract-expressionism"],
-  "Q67053": ["abstract-expressionism"],
-  "Q118431": ["abstract-expressionism"],
-  "Q123454": ["minimalism", "modernism"],
-  "Q115873": ["minimalism"],
-  "Q38785": ["modernism"],
-  "Q160422": ["modernism"],
-  "Q65693": ["expressionism"],
-  "Q156890": ["expressionism"],
-  "Q95917": ["expressionism"],
-  "Q89311": ["expressionism"],
-  "Q121692": ["expressionism"],
-  "Q67036": ["romanticism"],
-  "Q69651": ["romanticism"],
-  "Q66123": ["realism"],
-  "Q64633": ["realism"],
-  "Q114405": ["realism"],
-  "Q120582": ["realism"],
-  "Q40150": ["baroque"],
-  "Q153619": ["baroque"],
-  "Q176694": ["mannerism"],
-  "Q114357": ["mannerism"],
-  "Q283279": ["mannerism"],
-  "Q64881": ["renaissance"],
-  "Q177213": ["renaissance"],
-  "Q195655": ["renaissance"],
-  "Q379714": ["baroque"],
-  "Q500465": ["baroque"],
-  "Q84305": ["baroque"],
-  "Q78710": ["baroque"],
-  "Q68157": ["rococo"],
-  "Q118538": ["neoclassicism"],
-  "Q51989": ["neoclassicism"],
-  "Q75147": ["romanticism"],
-  "Q117543": ["neoclassicism"],
-  "Q178279": ["romanticism"],
-  "Q117887": ["impressionism"],
-  "Q70193": ["contemporary-art"],
-  "Q78841": ["contemporary-art"],
-  "Q241927": ["contemporary-art"],
-  "Q158080": ["contemporary-art"],
-  "Q156736": ["contemporary-art"],
-  "Q7531": ["contemporary-art"],
-  "Q127266": ["contemporary-art"],
-  "Q123487": ["contemporary-art"],
-  "Q122006": ["contemporary-art"],
-  "Q75532": ["contemporary-art"],
+  "Q296": [
+    "impressionism"
+  ],
+  "Q34618": [
+    "realism"
+  ],
+  "Q34661": [
+    "symbolism",
+    "art-nouveau"
+  ],
+  "Q37571": [
+    "abstract-expressionism"
+  ],
+  "Q34013": [
+    "post-impressionism"
+  ],
+  "Q9319": [
+    "mannerism"
+  ],
+  "Q9440": [
+    "renaissance"
+  ],
+  "Q9342": [
+    "renaissance"
+  ],
+  "Q37562": [
+    "renaissance"
+  ],
+  "Q9348": [
+    "mannerism"
+  ],
+  "Q37693": [
+    "post-impressionism",
+    "symbolism"
+  ],
+  "Q33978": [
+    "modernism"
+  ],
+  "Q35548": [
+    "post-impressionism"
+  ],
+  "Q301": [
+    "mannerism"
+  ],
+  "Q41406": [
+    "expressionism",
+    "symbolism"
+  ],
+  "Q40599": [
+    "impressionism",
+    "realism"
+  ],
+  "Q297": [
+    "baroque"
+  ],
+  "Q120993": [
+    "modernism"
+  ],
+  "Q122382": [
+    "romanticism"
+  ],
+  "Q42207": [
+    "baroque"
+  ],
+  "Q39931": [
+    "impressionism"
+  ],
+  "Q5589": [
+    "fauvism"
+  ],
+  "Q159566": [
+    "abstract-expressionism"
+  ],
+  "Q5599": [
+    "baroque"
+  ],
+  "Q5577": [
+    "surrealism"
+  ],
+  "Q5547": [
+    "neoclassicism"
+  ],
+  "Q160252": [
+    "neoclassicism"
+  ],
+  "Q5597": [
+    "renaissance"
+  ],
+  "Q104884": [
+    "romanticism"
+  ],
+  "Q5592": [
+    "renaissance"
+  ],
+  "Q5593": [
+    "cubism"
+  ],
+  "Q160538": [
+    "baroque"
+  ],
+  "Q157183": [
+    "cubism"
+  ],
+  "Q157194": [
+    "surrealism"
+  ],
+  "Q365068": [
+    "impressionism"
+  ],
+  "Q5582": [
+    "post-impressionism"
+  ],
+  "Q33981": [
+    "expressionism"
+  ],
+  "Q44054": [
+    "expressionism"
+  ],
+  "Q157578": [
+    "cubism"
+  ],
+  "Q160448": [
+    "modernism"
+  ],
+  "Q161143": [
+    "expressionism"
+  ],
+  "Q162105": [
+    "expressionism"
+  ],
+  "Q123071": [
+    "symbolism"
+  ],
+  "Q6682": [
+    "romanticism"
+  ],
+  "Q241732": [
+    "realism"
+  ],
+  "Q466477": [
+    "feminism"
+  ],
+  "Q117012": [
+    "conceptual-art",
+    "feminism"
+  ],
+  "Q241185": [
+    "conceptual-art",
+    "contemporary-art"
+  ],
+  "Q159409": [
+    "surrealism",
+    "contemporary-art"
+  ],
+  "Q153739": [
+    "dada",
+    "surrealism"
+  ],
+  "Q83158": [
+    "surrealism"
+  ],
+  "Q448845": [
+    "pop-art"
+  ],
+  "Q83578": [
+    "expressionism"
+  ],
+  "Q75858": [
+    "expressionism",
+    "contemporary-art"
+  ],
+  "Q67231": [
+    "expressionism",
+    "contemporary-art"
+  ],
+  "Q158099": [
+    "contemporary-art"
+  ],
+  "Q112856": [
+    "symbolism"
+  ],
+  "Q84250": [
+    "art-nouveau"
+  ],
+  "Q86346": [
+    "art-nouveau"
+  ],
+  "Q118798": [
+    "modernism"
+  ],
+  "Q4724": [
+    "modernism"
+  ],
+  "Q78884": [
+    "postmodernism"
+  ],
+  "Q159612": [
+    "modernism"
+  ],
+  "Q930": [
+    "modernism"
+  ],
+  "Q113775": [
+    "modernism"
+  ],
+  "Q76426": [
+    "abstract-expressionism"
+  ],
+  "Q67053": [
+    "abstract-expressionism"
+  ],
+  "Q118431": [
+    "abstract-expressionism"
+  ],
+  "Q123454": [
+    "minimalism",
+    "modernism"
+  ],
+  "Q115873": [
+    "minimalism"
+  ],
+  "Q38785": [
+    "modernism"
+  ],
+  "Q160422": [
+    "modernism"
+  ],
+  "Q65693": [
+    "expressionism"
+  ],
+  "Q156890": [
+    "expressionism"
+  ],
+  "Q95917": [
+    "expressionism"
+  ],
+  "Q89311": [
+    "expressionism"
+  ],
+  "Q121692": [
+    "expressionism"
+  ],
+  "Q67036": [
+    "romanticism"
+  ],
+  "Q69651": [
+    "romanticism"
+  ],
+  "Q66123": [
+    "realism"
+  ],
+  "Q64633": [
+    "realism"
+  ],
+  "Q114405": [
+    "realism"
+  ],
+  "Q120582": [
+    "realism"
+  ],
+  "Q40150": [
+    "baroque"
+  ],
+  "Q153619": [
+    "baroque"
+  ],
+  "Q176694": [
+    "mannerism"
+  ],
+  "Q114357": [
+    "mannerism"
+  ],
+  "Q283279": [
+    "mannerism"
+  ],
+  "Q64881": [
+    "renaissance"
+  ],
+  "Q177213": [
+    "renaissance"
+  ],
+  "Q195655": [
+    "renaissance"
+  ],
+  "Q379714": [
+    "baroque"
+  ],
+  "Q500465": [
+    "baroque"
+  ],
+  "Q84305": [
+    "baroque"
+  ],
+  "Q78710": [
+    "baroque"
+  ],
+  "Q68157": [
+    "rococo"
+  ],
+  "Q118538": [
+    "neoclassicism"
+  ],
+  "Q51989": [
+    "neoclassicism"
+  ],
+  "Q75147": [
+    "romanticism"
+  ],
+  "Q117543": [
+    "neoclassicism"
+  ],
+  "Q178279": [
+    "romanticism"
+  ],
+  "Q117887": [
+    "impressionism"
+  ],
+  "Q70193": [
+    "contemporary-art"
+  ],
+  "Q78841": [
+    "contemporary-art"
+  ],
+  "Q241927": [
+    "contemporary-art"
+  ],
+  "Q158080": [
+    "contemporary-art"
+  ],
+  "Q156736": [
+    "contemporary-art"
+  ],
+  "Q7531": [
+    "contemporary-art"
+  ],
+  "Q127266": [
+    "contemporary-art"
+  ],
+  "Q123487": [
+    "contemporary-art"
+  ],
+  "Q122006": [
+    "contemporary-art"
+  ],
+  "Q75532": [
+    "contemporary-art"
+  ],
   "Q180727": [],
   "Q76518": [],
   "Q41223": [],
-  "Q859": ["platonism"],
-  "Q73527": ["platonism"],
-  "Q11362": ["aristotelianism"],
-  "Q448": ["materialism", "enlightenment"],
-  "Q76519": ["positivism", "analytic-philosophy"],
-  "Q62309": ["analytic-philosophy"],
-  "Q67007": ["analytic-philosophy"],
-  "Q75377": ["analytic-philosophy"],
-  "Q76521": ["phenomenology"],
-  "Q57255": ["phenomenology"],
-  "Q57497": ["phenomenology"],
-  "Q989": ["phenomenology"],
-  "Q76709": ["kantianism"],
-  "Q65075": ["kantianism"],
-  "Q72151": ["kantianism"],
-  "Q62315": ["hegelianism"],
-  "Q62221": ["hegelianism"],
-  "Q72950": ["hegelianism"],
-  "Q64623": ["hegelianism"],
-  "Q75784": ["socialism"],
-  "Q75786": ["socialism"],
-  "Q76583": ["materialism"],
-  "Q62831": ["materialism"],
-  "Q76571": ["materialism"],
-  "Q73200": ["marxism"],
-  "Q65157": ["marxism"],
-  "Q63195": ["marxism", "critical-theory"],
-  "Q62239": ["critical-theory"],
-  "Q75353": ["anarchism"],
-  "Q9049": ["anarchism"],
-  "Q75220": ["liberalism"],
-  "Q72913": ["feminism"],
-  "Q41513": ["romanticism"],
-  "Q75889": ["romanticism", "idealism"],
-  "Q57281": ["romanticism"],
-  "Q62053": ["romanticism"],
-  "Q64272": ["scholasticism"],
-  "Q63428": ["scholasticism"],
-  "Q63081": ["empiricism", "enlightenment"],
-  "Q72306": ["enlightenment"],
-  "Q63500": ["enlightenment"],
-  "Q63340": ["enlightenment"],
-  "Q76442": ["enlightenment"],
-  "Q72887": ["rationalism", "enlightenment"],
-  "Q73646": ["pragmatism"],
-  "Q307": ["empiricism"],
-  "Q11104": ["empiricism"],
-  "Q41980": ["materialism"],
-  "Q935": ["empiricism"],
-  "Q7286": ["rationalism", "enlightenment"],
-  "Q60024": ["empiricism"],
-  "Q61885": ["positivism"],
-  "Q20012": ["positivism"],
-  "Q57554": ["enlightenment"],
-  "Q41284": ["empiricism"],
-  "Q991": ["existentialism", "realism"],
-  "Q535": ["romanticism"],
-  "Q982838": ["realism"],
-  "Q254": ["classical-period", "opera"],
-  "Q255": ["classical-period", "romanticism"],
-  "Q46096": ["romanticism"],
-  "Q41309": ["romanticism"],
-  "Q1151": ["romanticism"],
-  "Q45682": ["romanticism"],
-  "Q48173": ["romanticism"],
-  "Q41555": ["opera"],
-  "Q1178": ["impressionism"],
-  "Q55524": ["baroque", "opera"],
-  "Q1145": ["baroque", "opera"],
-  "Q25872": ["romanticism"],
-  "Q55010": ["romanticism", "opera"],
-  "Q55004": ["modernism"],
-  "Q48184": ["modernism"],
-  "Q48363": ["opera"],
-  "Q258329": ["romanticism", "opera"],
-  "Q26931": ["baroque"],
-  "Q48345": ["baroque"],
-  "Q252297": ["classical-period"],
-  "Q392": ["folk", "rock"],
-  "Q6078": ["hip-hop"],
-  "Q6107": ["hip-hop"],
-  "Q41076": ["pop"],
-  "Q6096": ["hip-hop"],
-  "Q1203": ["rock"],
-  "Q557": ["punk", "rock"],
-  "Q40096": ["hip-hop"],
-  "Q636": ["pop"],
-  "Q633": ["rock"],
-  "Q45667": ["hip-hop"],
-  "Q46755": ["jazz"],
-  "Q42775": ["folk"],
-  "Q47875": ["pop"],
-  "Q42493": ["pop"],
-  "Q42025": ["hip-hop"],
-  "Q47447": ["pop"],
-  "Q48187": ["blues", "rock"],
-  "Q2831": ["pop"],
-  "Q714": ["pop"],
-  "Q42455": ["electronic"],
-  "Q47122": ["pop"],
-  "Q41594": ["pop"],
-  "Q41173": ["pop"],
-  "Q43932": ["rock"],
-  "Q26695": ["pop"],
-  "Q49009": ["electronic"],
-  "Q44122": ["jazz"],
-  "Q26933": ["rock"],
-  "Q30449": ["pop", "rock"],
-  "Q44301": ["rock"],
-  "Q252248": ["rock"],
-  "Q45909": ["rock"],
-  "Q39224": ["hip-hop"],
-  "Q48959": ["pop"],
-  "Q49319": ["pop"],
-  "Q23923": ["electronic"],
-  "Q49277": ["electronic"],
-  "Q318374": ["blues", "folk"],
-  "Q45610": ["jazz"],
-  "Q46132": ["rock"],
-  "Q48999": ["rock"],
-  "Q46976": ["rock"],
-  "Q25106": ["folk"],
-  "Q25147": ["pop"],
-  "Q6527": ["enlightenment"],
-  "Q33550": ["enlightenment"]
+  "Q859": [
+    "platonism"
+  ],
+  "Q73527": [
+    "platonism"
+  ],
+  "Q11362": [
+    "aristotelianism"
+  ],
+  "Q448": [
+    "materialism",
+    "enlightenment"
+  ],
+  "Q76519": [
+    "positivism",
+    "analytic-philosophy"
+  ],
+  "Q62309": [
+    "analytic-philosophy"
+  ],
+  "Q67007": [
+    "analytic-philosophy"
+  ],
+  "Q75377": [
+    "analytic-philosophy"
+  ],
+  "Q76521": [
+    "phenomenology"
+  ],
+  "Q57255": [
+    "phenomenology"
+  ],
+  "Q57497": [
+    "phenomenology"
+  ],
+  "Q989": [
+    "phenomenology"
+  ],
+  "Q76709": [
+    "kantianism"
+  ],
+  "Q65075": [
+    "kantianism"
+  ],
+  "Q72151": [
+    "kantianism"
+  ],
+  "Q62315": [
+    "hegelianism"
+  ],
+  "Q62221": [
+    "hegelianism"
+  ],
+  "Q72950": [
+    "hegelianism"
+  ],
+  "Q64623": [
+    "hegelianism"
+  ],
+  "Q75784": [
+    "socialism"
+  ],
+  "Q75786": [
+    "socialism"
+  ],
+  "Q76583": [
+    "materialism"
+  ],
+  "Q62831": [
+    "materialism"
+  ],
+  "Q76571": [
+    "materialism"
+  ],
+  "Q73200": [
+    "marxism"
+  ],
+  "Q65157": [
+    "marxism"
+  ],
+  "Q63195": [
+    "marxism",
+    "critical-theory"
+  ],
+  "Q62239": [
+    "critical-theory"
+  ],
+  "Q75353": [
+    "anarchism"
+  ],
+  "Q9049": [
+    "anarchism"
+  ],
+  "Q75220": [
+    "liberalism"
+  ],
+  "Q72913": [
+    "feminism"
+  ],
+  "Q41513": [
+    "romanticism"
+  ],
+  "Q75889": [
+    "romanticism",
+    "idealism"
+  ],
+  "Q57281": [
+    "romanticism"
+  ],
+  "Q62053": [
+    "romanticism"
+  ],
+  "Q64272": [
+    "scholasticism"
+  ],
+  "Q63428": [
+    "scholasticism"
+  ],
+  "Q63081": [
+    "empiricism",
+    "enlightenment"
+  ],
+  "Q72306": [
+    "enlightenment"
+  ],
+  "Q63500": [
+    "enlightenment"
+  ],
+  "Q63340": [
+    "enlightenment"
+  ],
+  "Q76442": [
+    "enlightenment"
+  ],
+  "Q72887": [
+    "rationalism",
+    "enlightenment"
+  ],
+  "Q73646": [
+    "pragmatism"
+  ],
+  "Q307": [
+    "empiricism"
+  ],
+  "Q11104": [
+    "empiricism"
+  ],
+  "Q41980": [
+    "materialism"
+  ],
+  "Q935": [
+    "empiricism"
+  ],
+  "Q7286": [
+    "rationalism",
+    "enlightenment"
+  ],
+  "Q60024": [
+    "empiricism"
+  ],
+  "Q61885": [
+    "positivism"
+  ],
+  "Q20012": [
+    "positivism"
+  ],
+  "Q57554": [
+    "enlightenment"
+  ],
+  "Q41284": [
+    "empiricism"
+  ],
+  "Q991": [
+    "existentialism",
+    "realism"
+  ],
+  "Q535": [
+    "romanticism"
+  ],
+  "Q982838": [
+    "realism"
+  ],
+  "Q254": [
+    "classical-period",
+    "opera"
+  ],
+  "Q255": [
+    "classical-period",
+    "romanticism"
+  ],
+  "Q46096": [
+    "romanticism"
+  ],
+  "Q41309": [
+    "romanticism"
+  ],
+  "Q1151": [
+    "romanticism"
+  ],
+  "Q45682": [
+    "romanticism"
+  ],
+  "Q48173": [
+    "romanticism"
+  ],
+  "Q41555": [
+    "opera"
+  ],
+  "Q1178": [
+    "impressionism"
+  ],
+  "Q55524": [
+    "baroque",
+    "opera"
+  ],
+  "Q1145": [
+    "baroque",
+    "opera"
+  ],
+  "Q25872": [
+    "romanticism"
+  ],
+  "Q55010": [
+    "romanticism",
+    "opera"
+  ],
+  "Q55004": [
+    "modernism"
+  ],
+  "Q48184": [
+    "modernism"
+  ],
+  "Q48363": [
+    "opera"
+  ],
+  "Q258329": [
+    "romanticism",
+    "opera"
+  ],
+  "Q26931": [
+    "baroque"
+  ],
+  "Q48345": [
+    "baroque"
+  ],
+  "Q252297": [
+    "classical-period"
+  ],
+  "Q392": [
+    "folk",
+    "rock"
+  ],
+  "Q6078": [
+    "hip-hop"
+  ],
+  "Q6107": [
+    "hip-hop"
+  ],
+  "Q41076": [
+    "pop"
+  ],
+  "Q6096": [
+    "hip-hop"
+  ],
+  "Q1203": [
+    "rock"
+  ],
+  "Q557": [
+    "punk",
+    "rock"
+  ],
+  "Q40096": [
+    "hip-hop"
+  ],
+  "Q636": [
+    "pop"
+  ],
+  "Q633": [
+    "rock"
+  ],
+  "Q45667": [
+    "hip-hop"
+  ],
+  "Q46755": [
+    "jazz"
+  ],
+  "Q42775": [
+    "folk"
+  ],
+  "Q47875": [
+    "pop"
+  ],
+  "Q42493": [
+    "pop"
+  ],
+  "Q42025": [
+    "hip-hop"
+  ],
+  "Q47447": [
+    "pop"
+  ],
+  "Q48187": [
+    "blues",
+    "rock"
+  ],
+  "Q2831": [
+    "pop"
+  ],
+  "Q714": [
+    "pop"
+  ],
+  "Q42455": [
+    "electronic"
+  ],
+  "Q47122": [
+    "pop"
+  ],
+  "Q41594": [
+    "pop"
+  ],
+  "Q41173": [
+    "pop"
+  ],
+  "Q43932": [
+    "rock"
+  ],
+  "Q26695": [
+    "pop"
+  ],
+  "Q49009": [
+    "electronic"
+  ],
+  "Q44122": [
+    "jazz"
+  ],
+  "Q26933": [
+    "rock"
+  ],
+  "Q30449": [
+    "pop",
+    "rock"
+  ],
+  "Q44301": [
+    "rock"
+  ],
+  "Q252248": [
+    "rock"
+  ],
+  "Q45909": [
+    "rock"
+  ],
+  "Q39224": [
+    "hip-hop"
+  ],
+  "Q48959": [
+    "pop"
+  ],
+  "Q49319": [
+    "pop"
+  ],
+  "Q23923": [
+    "electronic"
+  ],
+  "Q49277": [
+    "electronic"
+  ],
+  "Q318374": [
+    "blues",
+    "folk"
+  ],
+  "Q45610": [
+    "jazz"
+  ],
+  "Q46132": [
+    "rock"
+  ],
+  "Q48999": [
+    "rock"
+  ],
+  "Q46976": [
+    "rock"
+  ],
+  "Q25106": [
+    "folk"
+  ],
+  "Q25147": [
+    "pop"
+  ],
+  "Q6527": [
+    "enlightenment"
+  ],
+  "Q33550": [
+    "enlightenment"
+  ],
+  "Q9358": []
 }
