@@ -61,13 +61,17 @@ export function getCategoryIcon(name: string): LucideIcon {
   return ICON_OPTIONS.find((option) => option.name === name)?.icon ?? BookOpen
 }
 
-export function figurePinHtml(iconName: string, color: string, selected: boolean): string {
+export function figurePinHtml(iconName: string, color: string, selected: boolean, compact = false): string {
   const Icon = getCategoryIcon(iconName)
-  const svg = renderToStaticMarkup(<Icon size={16} color="#fffaf3" strokeWidth={2.25} absoluteStrokeWidth />)
-  const size = selected ? 40 : 32
+  const size = compact ? 22 : selected ? 40 : 32
+  const svg = renderToStaticMarkup(
+    <Icon size={compact ? 12 : 16} color="#fffaf3" strokeWidth={2.25} absoluteStrokeWidth />,
+  )
   const ring = selected
     ? `box-shadow:0 0 0 3px #fffaf3, 0 0 0 6px ${color}`
-    : 'box-shadow:0 6px 14px rgba(28,25,23,0.28)'
+    : compact
+      ? 'box-shadow:0 2px 6px rgba(28,25,23,0.22)'
+      : 'box-shadow:0 6px 14px rgba(28,25,23,0.28)'
   return `<div style="width:${size}px;height:${size}px;border-radius:999px;background:${color};display:grid;place-items:center;${ring}">${svg}</div>`
 }
 

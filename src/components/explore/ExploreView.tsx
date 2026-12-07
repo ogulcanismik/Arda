@@ -3,6 +3,7 @@ import { useFigures } from '../../context/FiguresContext.tsx'
 import { filterFigures } from '../../lib/exploreFilter.ts'
 import { influenceMarkers } from '../../lib/influence.ts'
 import { locationAtYear } from '../../lib/timeline.ts'
+import type { HistoricalFigure } from '../../types.ts'
 import { CategoryPills } from './CategoryPills.tsx'
 import { FigureDrawer } from './FigureDrawer.tsx'
 import { TraitPills } from './TraitPills.tsx'
@@ -45,26 +46,37 @@ export function ExploreView({ active }: { active: boolean }) {
     [figures, year, enabledCategoryIds, traitFilter, search],
   )
 
+  const focusId = hoveredId ?? selectedFigureId
+  const focusMode: 'hover' | 'selected' | null =
+    focusId == null ? null : selectedFigureId != null && (hoveredId == null || hoveredId === selectedFigureId) ? 'selected' : 'hover'
+
   const pins = useMemo(() => {
     const next: FigurePin[] = []
     for (const figure of visible) {
       const location = locationAtYear(figure, year)
       if (!location) continue
-      const category = categories.find((item) => item.id === figure.categoryId)
-      next.push({
-        id: figure.id,
-        name: figure.name,
-        lat: location.lat,
-        lng: location.lng,
-        color: category?.color ?? '#44403c',
-        icon: category?.icon ?? 'BookOpen',
-        selected: figure.id === selectedFigureId,
-      })
+      next.push(toPin(figure, categories, location, figure.id === selectedFigureId, false))
+    }
+
+    const focus = figures.find((figure) => figure.id === focusId)
+    const placed = new Map(next.map((pin) => [pin.id, { lat: pin.lat, lng: pin.lng }]))
+    const linked = focus ? influenceMarkers(focus, figures, year, placed) : []
+    const seen = new Set(next.map((pin) => pin.id))
+    const addAway = (figure: HistoricalFigure, compact: boolean) => {
+      if (seen.has(figure.id)) return
+      const location = placeOf(figure, year)
+      if (!location) return
+      seen.add(figure.id)
+      next.push(toPin(figure, categories, location, figure.id === selectedFigureId, compact))
+    }
+    if (focus) addAway(focus, false)
+    for (const marker of linked) {
+      const figure = figures.find((item) => item.id === marker.id)
+      if (figure) addAway(figure, true)
     }
     return next
-  }, [visible, year, categories, selectedFigureId])
+  }, [visible, year, categories, selectedFigureId, figures, focusId])
 
-  const focusId = hoveredId ?? selectedFigureId
   const circles = useMemo(() => {
     const focus = figures.find((figure) => figure.id === focusId)
     if (!focus) return []
@@ -78,14 +90,21 @@ export function ExploreView({ active }: { active: boolean }) {
     selectedWork?.lat != null && selectedWork.lng != null
       ? { lat: selectedWork.lat, lng: selectedWork.lng }
       : null
-  const unplaced = visible.length - pins.length
+  const unplaced = visible.filter((figure) => locationAtYear(figure, year) == null).length
 
   useEffect(() => {
     if (!selectedFigureId) return
     const figure = figures.find((item) => item.id === selectedFigureId)
-    const stillVisible = figure != null && visible.some((item) => item.id === figure.id)
-    if (!stillVisible) selectFigure(null)
-  }, [selectedFigureId, figures, visible, selectFigure])
+    if (!figure) {
+      selectFigure(null)
+      return
+    }
+    const query = search.trim().toLocaleLowerCase()
+    const hiddenBySearch = query.length > 0 && !figure.name.toLocaleLowerCase().includes(query)
+    const hiddenByKind = !enabledCategoryIds.includes(figure.categoryId)
+    const hiddenByTrait = traitFilter !== 'all' && !(figure.traitIds ?? []).includes(traitFilter)
+    if (hiddenBySearch || hiddenByKind || hiddenByTrait) selectFigure(null)
+  }, [selectedFigureId, figures, search, enabledCategoryIds, traitFilter, selectFigure])
 
   function selectFromCircle(id: string) {
     const figure = figures.find((item) => item.id === id)
@@ -127,6 +146,7 @@ export function ExploreView({ active }: { active: boolean }) {
             pins={pins}
             circles={circles}
             focusId={focusId}
+            focusMode={focusMode}
             work={workPoint}
             drawerOpen={selected != null}
             flyToken={flyToken}
@@ -156,4 +176,32 @@ export function ExploreView({ active }: { active: boolean }) {
       </div>
     </div>
   )
+}
+
+function placeOf(figure: HistoricalFigure, year: number) {
+  const atYear = locationAtYear(figure, year)
+  if (atYear) return atYear
+  return (
+    figure.locations.find((location) => Number.isFinite(location.lat) && Number.isFinite(location.lng)) ?? null
+  )
+}
+
+function toPin(
+  figure: HistoricalFigure,
+  categories: { id: string; color: string; icon: string }[],
+  location: { lat: number; lng: number },
+  selected: boolean,
+  compact: boolean,
+): FigurePin {
+  const category = categories.find((item) => item.id === figure.categoryId)
+  return {
+    id: figure.id,
+    name: figure.name,
+    lat: location.lat,
+    lng: location.lng,
+    color: category?.color ?? '#44403c',
+    icon: category?.icon ?? 'BookOpen',
+    selected,
+    ...(compact ? { compact: true } : {}),
+  }
 }

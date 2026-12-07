@@ -1,6 +1,6 @@
 import L from 'leaflet'
 import { useEffect, useMemo, useRef } from 'react'
-import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { figurePinHtml, workPinHtml } from '../../lib/icons.tsx'
 import type { InfluenceMarker } from '../../lib/influence.ts'
 import { offsetCoincidentPoints } from '../../lib/timeline.ts'
@@ -13,6 +13,7 @@ export interface FigurePin {
   color: string
   icon: string
   selected: boolean
+  compact?: boolean
 }
 
 interface Point {
@@ -28,10 +29,10 @@ const workIcon = L.divIcon({
 })
 
 function pinIcon(pin: FigurePin): L.DivIcon {
-  const size = pin.selected ? 40 : 32
+  const size = pin.compact ? 22 : pin.selected ? 40 : 32
   return L.divIcon({
     className: 'arda-pin',
-    html: figurePinHtml(pin.icon, pin.color, pin.selected),
+    html: figurePinHtml(pin.icon, pin.color, pin.selected, pin.compact),
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   })
@@ -111,6 +112,7 @@ export function MapView({
   pins,
   circles,
   focusId,
+  focusMode,
   work,
   drawerOpen,
   flyToken,
@@ -123,6 +125,7 @@ export function MapView({
   pins: FigurePin[]
   circles: InfluenceMarker[]
   focusId: string | null
+  focusMode: 'hover' | 'selected' | null
   work: Point | null
   drawerOpen: boolean
   flyToken: number
@@ -183,46 +186,27 @@ export function MapView({
           )
         })}
       {placed.map((pin) => {
-        const related = showLinks && (pin.id === focus.id || linked.has(pin.id))
-        const faded = showLinks && !related
+        const related = focus != null && (pin.id === focus.id || linked.has(pin.id))
+        if (focusMode === 'selected' && focus != null && !related) return null
+        const faded = focusMode === 'hover' && focus != null && !related
         return (
           <Marker
             key={pin.id}
             position={[pin.lat, pin.lng]}
             icon={pinIcon(pin)}
             title={pin.name}
-            opacity={faded ? 0.18 : 1}
-            zIndexOffset={pin.selected ? 800 : related ? 500 : 0}
+            opacity={faded ? 0.08 : 1}
+            zIndexOffset={pin.selected ? 800 : pin.compact ? 620 : related ? 500 : 0}
             eventHandlers={{
-              click: () => onSelect(pin.id),
-              mouseover: () => onHover(pin.id),
+              click: () => (pin.compact ? onSelectCircle(pin.id) : onSelect(pin.id)),
+              mouseover: () => (pin.compact ? onLinkHover() : onHover(pin.id)),
               mouseout: () => onHover(null),
             }}
-          />
+          >
+            {pin.compact && <Tooltip>{pin.name}</Tooltip>}
+          </Marker>
         )
       })}
-      {showLinks &&
-        circles
-          .filter((circle) => !placed.some((pin) => pin.id === circle.id))
-          .map((circle) => (
-            <CircleMarker
-              key={`node-${circle.role}-${circle.id}`}
-              center={[circle.lat, circle.lng]}
-              radius={7}
-              pathOptions={{
-                color: '#fffaf3',
-                weight: 2,
-                fillColor: circle.role === 'inspiredBy' ? '#0f766e' : '#78716c',
-                fillOpacity: 1,
-              }}
-              eventHandlers={{
-                click: () => onSelectCircle(circle.id),
-                mouseover: () => onLinkHover(),
-              }}
-            >
-              <Tooltip>{circle.name}</Tooltip>
-            </CircleMarker>
-          ))}
       {workPoint && (
         <Marker position={[workPoint.lat, workPoint.lng]} icon={workIcon} interactive={false} zIndexOffset={900} />
       )}
